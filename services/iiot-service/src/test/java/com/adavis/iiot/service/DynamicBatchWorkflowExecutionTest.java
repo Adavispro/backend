@@ -81,7 +81,7 @@ public class DynamicBatchWorkflowExecutionTest {
                 .append("stageCode", "APPROVAL")
                 .append("sequence", 3)
                 .append("stageType", "FINAL")
-                .append("assignedRole", "QA_APPROVER")
+                .append("assignedRole", "FINAL_REVIEWER")
                 .append("allowedActionCodes", List.of("APPROVE", "REQUEST_ADDITIONAL_INFO", "DEFER", "REJECT"));
 
         sendForReviewAction = new Document("actionCode", "SEND_FOR_REVIEW")
@@ -103,7 +103,7 @@ public class DynamicBatchWorkflowExecutionTest {
         approveAction = new Document("actionCode", "APPROVE")
                 .append("displayName", "Approve")
                 .append("actionType", "APPROVE")
-                .append("applicableRole", "QA_APPROVER")
+                .append("applicableRole", "FINAL_REVIEWER")
                 .append("requiresEsign", true)
                 .append("requiresComment", true)
                 .append("requiresJustification", false);
@@ -214,7 +214,7 @@ public class DynamicBatchWorkflowExecutionTest {
 
         DynamicWorkflowEngine.ActionExecutionRequest request = DynamicWorkflowEngine.ActionExecutionRequest.builder()
                 .userId("USR-0001")
-                .userRole("QA_APPROVER")
+                .userRole("FINAL_REVIEWER")
                 .batchNo("B-2026-001")
                 .lotNo("01 of 05")
                 .equipmentCode("G5RMG")
@@ -333,7 +333,7 @@ public class DynamicBatchWorkflowExecutionTest {
 
         DynamicWorkflowEngine.ActionExecutionRequest request = DynamicWorkflowEngine.ActionExecutionRequest.builder()
                 .userId("USR-0003")
-                .userRole("QA_APPROVER")
+                .userRole("FINAL_REVIEWER")
                 .batchNo("B-2026-001")
                 .lotNo("01 of 05")
                 .equipmentCode("G5RMG")
@@ -367,7 +367,7 @@ public class DynamicBatchWorkflowExecutionTest {
         Document deferAction = new Document("actionCode", "DEFER")
                 .append("displayName", "Defer")
                 .append("actionType", "DEFER")
-                .append("applicableRole", "QA_APPROVER")
+                .append("applicableRole", "FINAL_REVIEWER")
                 .append("requiresEsign", true)
                 .append("requiresComment", true)
                 .append("requiresJustification", true);
@@ -383,7 +383,7 @@ public class DynamicBatchWorkflowExecutionTest {
                 .append("stages", List.of(new Document("equipmentCode", "G5RMG")
                         .append("approval", new Document("status", "REVIEWER_REVIEWED"))));
 
-        Document authCreds = new Document("userId", "QA_APPROVER_01")
+        Document authCreds = new Document("userId", "FINAL_REVIEWER_01")
                 .append("passwordHash", validPasswordHash);
 
         when(mongoTemplate.findOne(any(Query.class), eq(WorkflowInstance.class), eq("iiot_workflow_instances")))
@@ -402,8 +402,8 @@ public class DynamicBatchWorkflowExecutionTest {
                 .thenAnswer(inv -> inv.getArgument(0));
 
         DynamicWorkflowEngine.ActionExecutionRequest request = DynamicWorkflowEngine.ActionExecutionRequest.builder()
-                .userId("QA_APPROVER_01")
-                .userRole("QA_APPROVER")
+                .userId("FINAL_REVIEWER_01")
+                .userRole("FINAL_REVIEWER")
                 .batchNo("B-2026-002")
                 .lotNo("01 of 05")
                 .equipmentCode("G5RMG")
@@ -425,7 +425,7 @@ public class DynamicBatchWorkflowExecutionTest {
         @SuppressWarnings("unchecked")
         java.util.Map<String, Object> app = (java.util.Map<String, Object>) stage0.get("approval");
         assertEquals("DEFERRED", app.get("status"));
-        assertEquals("QA_APPROVER_01", app.get("deferredBy"));
+        assertEquals("FINAL_REVIEWER_01", app.get("deferredBy"));
         assertEquals("Awaiting lab OOS investigation report before release.", app.get("deferralReason"));
     }
 
@@ -444,7 +444,7 @@ public class DynamicBatchWorkflowExecutionTest {
         Document reqInfoAction = new Document("actionCode", "REQUEST_ADDITIONAL_INFO")
                 .append("displayName", "Request Additional Information")
                 .append("actionType", "RETURN")
-                .append("applicableRole", "QA_APPROVER")
+                .append("applicableRole", "FINAL_REVIEWER")
                 .append("requiresEsign", true)
                 .append("requiresComment", true)
                 .append("requiresAdditionalInfo", true);
@@ -461,7 +461,7 @@ public class DynamicBatchWorkflowExecutionTest {
                 .append("stages", List.of(new Document("equipmentCode", "G5RMG")
                         .append("approval", new Document("status", "REVIEWER_REVIEWED"))));
 
-        Document authCreds = new Document("userId", "QA_APPROVER_01")
+        Document authCreds = new Document("userId", "FINAL_REVIEWER_01")
                 .append("passwordHash", validPasswordHash);
 
         when(mongoTemplate.findOne(any(Query.class), eq(WorkflowInstance.class), eq("iiot_workflow_instances")))
@@ -480,8 +480,8 @@ public class DynamicBatchWorkflowExecutionTest {
                 .thenAnswer(inv -> inv.getArgument(0));
 
         DynamicWorkflowEngine.ActionExecutionRequest request = DynamicWorkflowEngine.ActionExecutionRequest.builder()
-                .userId("QA_APPROVER_01")
-                .userRole("QA_APPROVER")
+                .userId("FINAL_REVIEWER_01")
+                .userRole("FINAL_REVIEWER")
                 .batchNo("B-2026-003")
                 .lotNo("01 of 05")
                 .equipmentCode("G5RMG")
@@ -502,7 +502,7 @@ public class DynamicBatchWorkflowExecutionTest {
         @SuppressWarnings("unchecked")
         java.util.Map<String, Object> app = (java.util.Map<String, Object>) stage0.get("approval");
         assertEquals("RETURNED_TO_OPERATOR", app.get("status"));
-        assertEquals("QA_APPROVER_01", app.get("additionalInfoRequestedBy"));
+        assertEquals("FINAL_REVIEWER_01", app.get("additionalInfoRequestedBy"));
         assertEquals("Please provide clarification on granulation moisture spike observed at 10:15.", app.get("additionalInformation"));
     }
 
@@ -523,7 +523,7 @@ public class DynamicBatchWorkflowExecutionTest {
                 .append("stages", List.of(new Document("equipmentCode", "G5RMG")
                         .append("approval", new Document("status", "APPROVED"))));
 
-        Document authCreds = new Document("userId", "QA_APPROVER_02")
+        Document authCreds = new Document("userId", "FINAL_REVIEWER_02")
                 .append("passwordHash", validPasswordHash);
 
         when(mongoTemplate.findOne(any(Query.class), eq(WorkflowInstance.class), eq("iiot_workflow_instances")))
@@ -540,8 +540,8 @@ public class DynamicBatchWorkflowExecutionTest {
                 .thenReturn(batchSummary);
 
         DynamicWorkflowEngine.ActionExecutionRequest request = DynamicWorkflowEngine.ActionExecutionRequest.builder()
-                .userId("QA_APPROVER_02")
-                .userRole("QA_APPROVER")
+                .userId("FINAL_REVIEWER_02")
+                .userRole("FINAL_REVIEWER")
                 .batchNo("B-2026-004")
                 .lotNo("01 of 05")
                 .equipmentCode("G5RMG")

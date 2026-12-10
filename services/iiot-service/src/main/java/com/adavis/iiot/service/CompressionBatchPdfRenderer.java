@@ -26,6 +26,25 @@ final class CompressionBatchPdfRenderer {
             writer.setPageEvent(new PdfPageEventHelper() {
                 @Override
                 public void onEndPage(PdfWriter w, com.lowagie.text.Document d) {
+                    try {
+                        PdfContentByte under = w.getDirectContentUnder();
+                        under.saveState();
+                        PdfGState gs = new PdfGState();
+                        gs.setFillOpacity(0.08f);
+                        under.setGState(gs);
+                        under.beginText();
+                        BaseFont bf = BaseFont.createFont(BaseFont.HELVETICA_BOLD, BaseFont.WINANSI, BaseFont.NOT_EMBEDDED);
+                        under.setFontAndSize(bf, 32);
+                        under.setColorFill(new java.awt.Color(100, 116, 139));
+                        float x = (d.left() + d.right()) / 2f;
+                        float y = (d.top() + d.bottom()) / 2f;
+                        under.showTextAligned(Element.ALIGN_CENTER, "OFFICIAL REGULATORY RECORD", x, y, 45f);
+                        under.setFontAndSize(bf, 13);
+                        under.showTextAligned(Element.ALIGN_CENTER, "21 CFR PART 11 VALIDATED • SEJONG PRESS", x, y - 26f, 45f);
+                        under.endText();
+                        under.restoreState();
+                    } catch (Exception ignored) {}
+
                     ColumnText.showTextAligned(w.getDirectContent(), Element.ALIGN_LEFT,
                             new Phrase(batchNo + " / " + equipmentCode + " | QA APPROVED | Batch Print", VALUE), d.left(), 24, 0);
                     ColumnText.showTextAligned(w.getDirectContent(), Element.ALIGN_RIGHT,
@@ -135,7 +154,7 @@ final class CompressionBatchPdfRenderer {
                     row(tablets, key.toUpperCase(Locale.ROOT), text(counters, key + ".count"), text(counters, key + ".raw"));
                 pdf.add(tablets);
                 heading(pdf, "Lot QA Approval");
-                PdfPTable approvals = table("Lot", "Status", "QA Approver", "QA Approved At");
+                PdfPTable approvals = table("Lot", "Status", "Final Reviewer", "Final Reviewed At");
                 Document approval = approval(lot, equipmentCode);
                 row(approvals, lot.lotNo(), lot.status(), text(approval, "approvedBy"), text(approval, "approvedAt"));
                 pdf.add(approvals);
@@ -146,7 +165,7 @@ final class CompressionBatchPdfRenderer {
             pdf.newPage();
             header(pdf, logo, batchNo, "ALL LOTS", "WORKFLOW CHANGES SUMMARY", generatedAt);
             heading(pdf, "Consolidated Derived Lots Summary");
-            PdfPTable overview = table("Lot", "Station", "Source Report Time", "QA Status", "QA Approver", "QA Approved At");
+            PdfPTable overview = table("Lot", "Station", "Source Report Time", "QA Status", "Final Reviewer", "Final Reviewed At");
             for (BatchPdfGeneratorService.CompressionLot lot : lots) {
                 Document details = child(lot.sample(), "compression_details");
                 Document qa = approval(lot, equipmentCode);

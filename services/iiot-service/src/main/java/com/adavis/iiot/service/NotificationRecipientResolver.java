@@ -43,7 +43,7 @@ public class NotificationRecipientResolver {
      */
     public Set<String> resolveShiftSupervisors(String tenantId, String plantId, String assignedSupervisor, String excludeActorUserId) {
         Set<String> recipients = resolveUsersByRoleCodes(
-                Set.of("SHIFT_SUPERVISOR", "SUPERVISOR", "PRODUCTION_SUPERVISOR", "QA_APPROVER"),
+                Set.of("SHIFT_SUPERVISOR", "SUPERVISOR", "PRODUCTION_SUPERVISOR", "FINAL_REVIEWER"),
                 tenantId,
                 plantId,
                 excludeActorUserId

@@ -54,7 +54,7 @@ public class EffectivePrintAccessResponse {
     private Set<String> deniedActions = new HashSet<>();
 
     /**
-     * Provenance/Traceability of each action: e.g. "VIEW" -> "ROLE:ROLE-0017 (QA Approver)", "PRINT" -> "USER_OVERRIDE (Granted)"
+     * Provenance/Traceability of each action: e.g. "VIEW" -> "ROLE:ROLE-0017 (Final Reviewer)", "PRINT" -> "USER_OVERRIDE (Granted)"
      */
     @Builder.Default
     private Map<String, String> actionSources = new HashMap<>();

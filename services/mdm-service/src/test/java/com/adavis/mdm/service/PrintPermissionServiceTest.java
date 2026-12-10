@@ -48,7 +48,7 @@ public class PrintPermissionServiceTest {
     private static final String TENANT_ID = "TNT-0001";
     private static final String SUPER_ADMIN_USER = "SUPER_ADMIN";
     private static final String ADMIN_USER = "IT_ADMIN";
-    private static final String QA_USER = "QA_APPROVER_01";
+    private static final String QA_USER = "FINAL_REVIEWER_01";
     private static final String QA_ROLE_ID = "ROLE-0017";
 
     @BeforeEach
@@ -80,11 +80,11 @@ public class PrintPermissionServiceTest {
                 .tenantId(TENANT_ID)
                 .targetType("ROLE")
                 .targetId(QA_ROLE_ID)
-                .targetName("QA Approver")
+                .targetName("Final Reviewer")
                 .module("IIOT")
                 .reportType("BATCH_DOSSIER")
                 .allowedActions(Set.of("VIEW", "PRINT", "REPRINT"))
-                .remarks("Granted QA Approver batch dossier print access")
+                .remarks("Granted Final Reviewer batch dossier print access")
                 .build();
 
         PrintPermission result = printPermissionService.savePrintPermission(request, SUPER_ADMIN_USER);

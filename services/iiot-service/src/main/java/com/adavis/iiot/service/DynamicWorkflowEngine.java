@@ -50,7 +50,7 @@ public class DynamicWorkflowEngine {
     public static final String ROLE_ADMIN = "PLATFORM_SUPER_ADMIN";
     public static final String ROLE_OPERATOR = "PRODUCTION_OPERATOR";
     public static final String ROLE_REVIEWER = "PRODUCTION_REVIEWER";
-    public static final String ROLE_APPROVER = "QA_APPROVER";
+    public static final String ROLE_APPROVER = "FINAL_REVIEWER";
     public static final String ROLE_SUPERVISOR = "SHIFT_SUPERVISOR";
 
     public static class AllowedActionDto {
@@ -182,6 +182,9 @@ public class DynamicWorkflowEngine {
         private String responseNotes;
         private String supervisorName;
         private String esignatureReason;
+        private String legalStatement;
+        private String clientIp;
+        private String userAgent;
 
         public ActionExecutionRequest() {}
 
@@ -203,6 +206,9 @@ public class DynamicWorkflowEngine {
             private String responseNotes;
             private String supervisorName;
             private String esignatureReason;
+            private String legalStatement;
+            private String clientIp;
+            private String userAgent;
 
             public ActionExecutionRequestBuilder userId(String v) { this.userId = v; return this; }
             public ActionExecutionRequestBuilder userRole(String v) { this.userRole = v; return this; }
@@ -219,6 +225,9 @@ public class DynamicWorkflowEngine {
             public ActionExecutionRequestBuilder responseNotes(String v) { this.responseNotes = v; return this; }
             public ActionExecutionRequestBuilder supervisorName(String v) { this.supervisorName = v; return this; }
             public ActionExecutionRequestBuilder esignatureReason(String v) { this.esignatureReason = v; return this; }
+            public ActionExecutionRequestBuilder legalStatement(String v) { this.legalStatement = v; return this; }
+            public ActionExecutionRequestBuilder clientIp(String v) { this.clientIp = v; return this; }
+            public ActionExecutionRequestBuilder userAgent(String v) { this.userAgent = v; return this; }
 
             public ActionExecutionRequest build() {
                 ActionExecutionRequest r = new ActionExecutionRequest();
@@ -237,6 +246,9 @@ public class DynamicWorkflowEngine {
                 r.responseNotes = this.responseNotes;
                 r.supervisorName = this.supervisorName;
                 r.esignatureReason = this.esignatureReason;
+                r.legalStatement = this.legalStatement;
+                r.clientIp = this.clientIp;
+                r.userAgent = this.userAgent;
                 return r;
             }
         }
@@ -271,6 +283,12 @@ public class DynamicWorkflowEngine {
         public void setSupervisorName(String supervisorName) { this.supervisorName = supervisorName; }
         public String getEsignatureReason() { return esignatureReason; }
         public void setEsignatureReason(String esignatureReason) { this.esignatureReason = esignatureReason; }
+        public String getLegalStatement() { return legalStatement; }
+        public void setLegalStatement(String legalStatement) { this.legalStatement = legalStatement; }
+        public String getClientIp() { return clientIp; }
+        public void setClientIp(String clientIp) { this.clientIp = clientIp; }
+        public String getUserAgent() { return userAgent; }
+        public void setUserAgent(String userAgent) { this.userAgent = userAgent; }
     }
 
     public static class BulkActionItem {
@@ -322,6 +340,9 @@ public class DynamicWorkflowEngine {
         private String responseNotes;
         private String supervisorName;
         private String esignatureReason;
+        private String legalStatement;
+        private String clientIp;
+        private String userAgent;
         private List<BulkActionItem> items;
 
         public BulkActionExecutionRequest() {}
@@ -341,6 +362,9 @@ public class DynamicWorkflowEngine {
             private String responseNotes;
             private String supervisorName;
             private String esignatureReason;
+            private String legalStatement;
+            private String clientIp;
+            private String userAgent;
             private List<BulkActionItem> items;
 
             public BulkActionExecutionRequestBuilder userId(String v) { this.userId = v; return this; }
@@ -355,6 +379,9 @@ public class DynamicWorkflowEngine {
             public BulkActionExecutionRequestBuilder responseNotes(String v) { this.responseNotes = v; return this; }
             public BulkActionExecutionRequestBuilder supervisorName(String v) { this.supervisorName = v; return this; }
             public BulkActionExecutionRequestBuilder esignatureReason(String v) { this.esignatureReason = v; return this; }
+            public BulkActionExecutionRequestBuilder legalStatement(String v) { this.legalStatement = v; return this; }
+            public BulkActionExecutionRequestBuilder clientIp(String v) { this.clientIp = v; return this; }
+            public BulkActionExecutionRequestBuilder userAgent(String v) { this.userAgent = v; return this; }
             public BulkActionExecutionRequestBuilder items(List<BulkActionItem> v) { this.items = v; return this; }
 
             public BulkActionExecutionRequest build() {
@@ -371,6 +398,9 @@ public class DynamicWorkflowEngine {
                 req.responseNotes = this.responseNotes;
                 req.supervisorName = this.supervisorName;
                 req.esignatureReason = this.esignatureReason;
+                req.legalStatement = this.legalStatement;
+                req.clientIp = this.clientIp;
+                req.userAgent = this.userAgent;
                 req.items = this.items;
                 return req;
             }
@@ -400,6 +430,12 @@ public class DynamicWorkflowEngine {
         public void setSupervisorName(String supervisorName) { this.supervisorName = supervisorName; }
         public String getEsignatureReason() { return esignatureReason; }
         public void setEsignatureReason(String esignatureReason) { this.esignatureReason = esignatureReason; }
+        public String getLegalStatement() { return legalStatement; }
+        public void setLegalStatement(String legalStatement) { this.legalStatement = legalStatement; }
+        public String getClientIp() { return clientIp; }
+        public void setClientIp(String clientIp) { this.clientIp = clientIp; }
+        public String getUserAgent() { return userAgent; }
+        public void setUserAgent(String userAgent) { this.userAgent = userAgent; }
         public List<BulkActionItem> getItems() { return items; }
         public void setItems(List<BulkActionItem> items) { this.items = items; }
     }
@@ -631,7 +667,7 @@ public class DynamicWorkflowEngine {
                 if ("REVIEW".equalsIgnoreCase(currentStageCode)) {
                     applicableRole = "PRODUCTION_REVIEWER";
                 } else if ("APPROVAL".equalsIgnoreCase(currentStageCode)) {
-                    applicableRole = "QA_APPROVER";
+                    applicableRole = "FINAL_REVIEWER";
                 }
             }
             if (applicableRole == null) applicableRole = "";
@@ -916,7 +952,7 @@ public class DynamicWorkflowEngine {
         String targetStatus = targetAction.getResultingStatus();
         String nextStageCode = targetAction.getToStageCode();
 
-        // Handle Return Routing for Provide Additional Information (Stage 2A to Reviewer vs Stage 3A to QA Approver)
+        // Handle Return Routing for Provide Additional Information (Stage 2A to Reviewer vs Stage 3A to Final Reviewer)
         if ("SUBMIT_RESPONSE".equalsIgnoreCase(actionCode) || "SUBMIT_JUSTIFICATION".equalsIgnoreCase(actionCode) || "PROVIDE_ADDITIONAL_INFO".equalsIgnoreCase(actionCode)) {
             String returnedFrom = approval.getString("returnedFromStage");
             if ("APPROVAL".equalsIgnoreCase(returnedFrom)) {
@@ -969,7 +1005,7 @@ public class DynamicWorkflowEngine {
                 targetStage.put("supervisorName", supervisorName);
             }
         } else if ("REVIEWER_REVIEWED".equalsIgnoreCase(targetStatus) || "PENDING_APPROVAL".equalsIgnoreCase(targetStatus)) {
-            approval.put("assignedRole", "QA_APPROVER");
+            approval.put("assignedRole", "FINAL_REVIEWER");
             approval.put("reviewedBy", userId);
             approval.put("reviewedAt", now);
             approval.remove("assignedTo");
@@ -1001,6 +1037,62 @@ public class DynamicWorkflowEngine {
             approval.put("rejectionReason", !additionalInfo.isEmpty() ? additionalInfo : effectiveComment);
         }
 
+        // Resolve authoritative performer name and designation/title from user profile
+        String performerFullName = userId;
+        String performerTitle = userRole;
+        try {
+            Query uq = new Query(new Criteria().orOperator(
+                    Criteria.where("userId").regex("^" + java.util.regex.Pattern.quote(userId.trim()) + "$", "i"),
+                    Criteria.where("username").regex("^" + java.util.regex.Pattern.quote(userId.trim()) + "$", "i")
+            ));
+            Document profile = mongoTemplate.findOne(uq, Document.class, "mdm_user_profiles");
+            if (profile != null) {
+                String f = profile.getString("firstName");
+                String l = profile.getString("lastName");
+                String desig = profile.getString("designation");
+                if ((f != null && !f.isBlank()) || (l != null && !l.isBlank())) {
+                    performerFullName = ((f != null ? f : "") + " " + (l != null ? l : "")).trim();
+                }
+                if (desig != null && !desig.isBlank()) {
+                    performerTitle = desig;
+                }
+            } else {
+                Document authUser = mongoTemplate.findOne(uq, Document.class, "auth_users");
+                if (authUser != null) {
+                    String fn = authUser.getString("fullName");
+                    if (fn != null && !fn.isBlank()) {
+                        performerFullName = fn;
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            log.warn("Could not resolve profile for user '{}': {}", userId, ex.getMessage());
+        }
+
+        boolean isEsign = Boolean.TRUE.equals(targetAction.getRequiresEsign());
+        String legalStatement = request.getLegalStatement();
+        if (isEsign && (legalStatement == null || legalStatement.isBlank())) {
+            legalStatement = "I, " + performerFullName + " (" + userId + "), hereby certify that I am the author/reviewer/approver of this electronic record entry. Under penalty of law and 21 CFR Part 11 regulations, this electronic signature represents my legally binding commitment equivalent to a traditional handwritten signature.";
+        }
+
+        // Snapshot hash representing immutable stage state at moment of signature
+        String snapshotPayload = batchNo + "|" + lotNo + "|" + equipmentCode + "|" + previousStatus + "|" + targetStatus + "|" + (targetStage != null ? targetStage.toJson() : "") + "|" + now.toInstant().toString();
+        String stageSnapshotHash = computeSha256(snapshotPayload);
+
+        if (isEsign) {
+            approval.put("esignatureVerified", true);
+            approval.put("legalStatement", legalStatement);
+            approval.put("stageSnapshotHash", stageSnapshotHash);
+            approval.put("signerFullName", performerFullName);
+            approval.put("signerTitle", performerTitle);
+            if (request.getClientIp() != null && !request.getClientIp().isBlank()) {
+                approval.put("clientIp", request.getClientIp());
+            }
+            if (request.getUserAgent() != null && !request.getUserAgent().isBlank()) {
+                approval.put("userAgent", request.getUserAgent());
+            }
+        }
+
         targetStage.put("approval", approval);
 
         // Derive overall status
@@ -1029,7 +1121,7 @@ public class DynamicWorkflowEngine {
             mongoTemplate.save(instance, INSTANCE_COLLECTION);
         }
 
-        // Record Workflow Action History
+        // Record Workflow Action History with 21 CFR Part 11 Non-repudiation Data
         WorkflowActionHistory history = WorkflowActionHistory.builder()
                 .historyId("HIST-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase())
                 .instanceId(instance != null ? instance.getInstanceId() : "")
@@ -1046,12 +1138,17 @@ public class DynamicWorkflowEngine {
                 .previousStatus(previousStatus)
                 .newStatus(targetStatus)
                 .performedBy(userId)
-                .performerName(userId)
+                .performerName(performerFullName)
                 .performerRole(userRole)
+                .signerTitle(performerTitle)
                 .comments(effectiveComment)
                 .justification(justification)
-                .esignatureVerified(true)
+                .esignatureVerified(isEsign)
                 .esignatureReason(request.getEsignatureReason() != null ? request.getEsignatureReason() : "Workflow Transition Approval")
+                .legalStatement(legalStatement)
+                .stageSnapshotHash(stageSnapshotHash)
+                .clientIp(request.getClientIp())
+                .userAgent(request.getUserAgent())
                 .tenantId(tenantId)
                 .plantId(plantId != null ? plantId : summary.getString("plantId"))
                 .timestamp(now.toInstant())
@@ -1101,7 +1198,8 @@ public class DynamicWorkflowEngine {
         // Emit Immutable 21 CFR Part 11 Audit Trail Event
         emitWorkflowAuditEvent(tenantId, batchNo, lotNo, equipmentCode,
                 previousStatus, targetStatus, actionCode, userId, userRole,
-                effectiveComment, now);
+                effectiveComment, now, legalStatement, stageSnapshotHash,
+                request.getClientIp(), performerFullName, performerTitle);
 
         // Emit notifications
         String effectivePlantId = summary.getString("plantId");
@@ -1171,6 +1269,9 @@ public class DynamicWorkflowEngine {
                     .responseNotes(request.getResponseNotes())
                     .supervisorName(request.getSupervisorName())
                     .esignatureReason(request.getEsignatureReason())
+                    .legalStatement(request.getLegalStatement())
+                    .clientIp(request.getClientIp())
+                    .userAgent(request.getUserAgent())
                     .build();
 
             try {
@@ -2090,7 +2191,7 @@ public class DynamicWorkflowEngine {
         for (WorkflowActionHistory h : list) {
             String fromStage = h.getFromStageCode() != null ? h.getFromStageCode().toUpperCase(Locale.ROOT) : "";
             String role = h.getPerformerRole() != null ? h.getPerformerRole().toUpperCase(Locale.ROOT) : "";
-            // Only consider actors who submitted as operator or reviewed as reviewer (excluding QA Approvers)
+            // Only consider actors who submitted as operator or reviewed as reviewer (excluding Final Reviewers)
             if ("SUBMISSION".equals(fromStage) || "REVIEW".equals(fromStage) || role.contains("OPERATOR") || role.contains("REVIEWER")) {
                 if (h.getPerformedBy() != null && !h.getPerformedBy().isBlank() && !role.contains("APPROVER")) {
                     actors.add(h.getPerformedBy().toUpperCase(Locale.ROOT));
@@ -2228,6 +2329,17 @@ public class DynamicWorkflowEngine {
             String equipmentCode, String previousStatus,
             String newStatus, String action, String userId,
             String userRole, String comments, Date timestamp) {
+        emitWorkflowAuditEvent(tenantId, batchNo, lotNo, equipmentCode, previousStatus, newStatus,
+                action, userId, userRole, comments, timestamp, null, null, null, userId, userRole);
+    }
+
+    private void emitWorkflowAuditEvent(
+            String tenantId, String batchNo, String lotNo,
+            String equipmentCode, String previousStatus,
+            String newStatus, String action, String userId,
+            String userRole, String comments, Date timestamp,
+            String legalStatement, String stageSnapshotHash,
+            String clientIp, String performerFullName, String performerTitle) {
 
         Document auditEvent = new Document();
         auditEvent.put("tenantId", tenantId);
@@ -2239,17 +2351,46 @@ public class DynamicWorkflowEngine {
         auditEvent.put("action", action != null ? action : (previousStatus + "_TO_" + newStatus));
         auditEvent.put("userId", userId);
         auditEvent.put("userRole", userRole);
+        auditEvent.put("performerFullName", performerFullName != null ? performerFullName : userId);
+        auditEvent.put("signerTitle", performerTitle != null ? performerTitle : userRole);
         auditEvent.put("comments", comments);
         auditEvent.put("timestamp", timestamp);
         auditEvent.put("createdAt", timestamp);
         auditEvent.put("esignatureVerified", true);
         auditEvent.put("regulatoryStatement", "Electronic Signature executed in compliance with 21 CFR Part 11 / EU Annex 11.");
+        if (legalStatement != null && !legalStatement.isBlank()) {
+            auditEvent.put("legalStatement", legalStatement);
+        }
+        if (stageSnapshotHash != null && !stageSnapshotHash.isBlank()) {
+            auditEvent.put("stageSnapshotHash", stageSnapshotHash);
+        }
+        if (clientIp != null && !clientIp.isBlank()) {
+            auditEvent.put("clientIp", clientIp);
+        }
 
         try {
             mongoTemplate.insert(auditEvent, AUDIT_COLLECTION);
         } catch (Exception e) {
             log.error("Failed to persist workflow audit event for batch={} stage={}: {}",
                     batchNo, equipmentCode, e.getMessage());
+        }
+    }
+
+    private String computeSha256(String input) {
+        if (input == null) return "";
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] hash = md.digest(input.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : hash) {
+                String hex = Integer.toHexString(0xff & b);
+                if (hex.length() == 1) hexString.append('0');
+                hexString.append(hex);
+            }
+            return hexString.toString();
+        } catch (Exception ex) {
+            log.warn("Failed to compute SHA-256: {}", ex.getMessage());
+            return "";
         }
     }
 

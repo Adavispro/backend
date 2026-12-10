@@ -40,7 +40,7 @@ public class BatchWorkflowService {
     // Role codes that map to permission groups
     public static final String ROLE_OPERATOR = "PRODUCTION_OPERATOR";
     public static final String ROLE_REVIEWER = "PRODUCTION_REVIEWER";
-    public static final String ROLE_APPROVER = "QA_APPROVER";
+    public static final String ROLE_APPROVER = "FINAL_REVIEWER";
     public static final String ROLE_SUPERVISOR = "SHIFT_SUPERVISOR";
     public static final String ROLE_ADMIN = "PLATFORM_SUPER_ADMIN";
 
@@ -202,7 +202,7 @@ public class BatchWorkflowService {
                 map.put("email", userProfile.getString("email"));
                 map.put("title", userProfile.getString("title"));
                 map.put("tenantId", userTenant);
-                map.put("roleName", isReviewerTarget ? "Production / QA Reviewer" : "Shift Supervisor / QA Approver");
+                map.put("roleName", isReviewerTarget ? "Production / QA Reviewer" : "Shift Supervisor / Final Reviewer");
                 result.add(map);
             }
         }

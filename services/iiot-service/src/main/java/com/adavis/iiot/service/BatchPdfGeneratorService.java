@@ -164,7 +164,7 @@ public class BatchPdfGeneratorService {
     }
 
     public PdfGenerationResult generateAndStoreBatchPdf(String batchNo, String lotNo, String equipmentCode, String tenantId, String plantId) {
-        return generateAndStoreBatchPdf(batchNo, lotNo, equipmentCode, tenantId, plantId, "SYSTEM", "QA_APPROVER");
+        return generateAndStoreBatchPdf(batchNo, lotNo, equipmentCode, tenantId, plantId, "SYSTEM", "FINAL_REVIEWER");
     }
 
     public PdfGenerationResult generateAndStoreBatchPdf(String batchNo, String lotNo, String equipmentCode, String tenantId, String plantId, String approvedBy, String approvedRole) {
@@ -177,10 +177,25 @@ public class BatchPdfGeneratorService {
                         Criteria.where("equipmentCode").is(equipmentCode), Criteria.where("stages.equipmentCode").is(equipmentCode),
                         Criteria.where("stages.equipmentId").is(equipmentCode)))
                 : new Query(Criteria.where("batchNo").is(batchNo));
+        if (!isCompressionEquipment(equipmentCode) && equipmentCode != null && !equipmentCode.isBlank()) {
+            query.addCriteria(new Criteria().orOperator(
+                    Criteria.where("equipmentId").is(equipmentCode),
+                    Criteria.where("equipmentCode").is(equipmentCode),
+                    Criteria.where("stages.equipmentCode").is(equipmentCode),
+                    Criteria.where("stages.equipmentId").is(equipmentCode)
+            ));
+        }
         if (lotNo != null && !lotNo.isBlank()) {
             query.addCriteria(Criteria.where("lotNo").is(lotNo));
         }
         Document summary = mongoTemplate.findOne(query, Document.class, BATCH_SUMMARY_COLLECTION);
+        if (summary == null && !isCompressionEquipment(equipmentCode) && equipmentCode != null && !equipmentCode.isBlank()) {
+            Query fallbackQuery = new Query(Criteria.where("batchNo").is(batchNo));
+            if (lotNo != null && !lotNo.isBlank()) {
+                fallbackQuery.addCriteria(Criteria.where("lotNo").is(lotNo));
+            }
+            summary = mongoTemplate.findOne(fallbackQuery, Document.class, BATCH_SUMMARY_COLLECTION);
+        }
         if (summary == null && !isCompressionEquipment(equipmentCode)) {
             summary = mongoTemplate.findOne(new Query(Criteria.where("batchNo").regex("^" + batchNo + "$", "i")), Document.class, BATCH_SUMMARY_COLLECTION);
         }
@@ -232,21 +247,26 @@ public class BatchPdfGeneratorService {
         List<Document> auditList = new ArrayList<>(mongoTemplate.find(auditQuery, Document.class, AUDIT_TRAIL_COLLECTION));
         auditList.removeIf(this::isPrintRelatedDoc);
         List<Document> workflowAuditList = new ArrayList<>(auditList);
-        if (resolvedEq != null && (resolvedEq.toUpperCase().contains("FBD") || resolvedEq.equalsIgnoreCase("G5FBD") || resolvedEq.equalsIgnoreCase("FBDC0220") || resolvedEq.equalsIgnoreCase("MB004"))) {
-            auditList.addAll(getFbdCanonicalPlcEvents());
+
+        // 5. Fetch Telemetry Samples, Alarms and PLC Events for Equipment
+        List<Document> cppSamples = fetchCppTelemetrySamples(resolvedEq, batchNo, resolvedLot);
+        List<Document> alarms = fetchEquipmentAlarms(resolvedEq, summary);
+        List<Document> plcEvents = fetchEquipmentPlcEvents(resolvedEq, summary);
+
+        if (resolvedEq != null && (resolvedEq.equalsIgnoreCase("G5FBD") || resolvedEq.equalsIgnoreCase("FBDC0220") || resolvedEq.equalsIgnoreCase("MB004"))) {
+            if (auditList.isEmpty() && plcEvents.isEmpty()) {
+                auditList.addAll(getFbdCanonicalPlcEvents());
+            }
         } else if (resolvedEq != null && (resolvedEq.toUpperCase().contains("RMG") || resolvedEq.equalsIgnoreCase("G5RMG") || resolvedEq.equalsIgnoreCase("RMGC0219") || resolvedEq.equalsIgnoreCase("MB003"))) {
             auditList.addAll(getRmgCanonicalPlcEvents());
         } else if (resolvedEq != null && (resolvedEq.toUpperCase().contains("BLE") || resolvedEq.toUpperCase().contains("OGB") || resolvedEq.toUpperCase().contains("OCB") || resolvedEq.equalsIgnoreCase("G5BLE") || resolvedEq.equalsIgnoreCase("OCBC0222") || resolvedEq.equalsIgnoreCase("MB005"))) {
             auditList.addAll(getBleCanonicalPlcEvents());
         } else if (resolvedEq != null && (resolvedEq.toUpperCase().contains("COAT") || resolvedEq.toUpperCase().contains("COTC") || resolvedEq.equalsIgnoreCase("G5COT") || resolvedEq.equalsIgnoreCase("G5COAT") || resolvedEq.equalsIgnoreCase("COATC0223") || resolvedEq.equalsIgnoreCase("COTC0226") || resolvedEq.equalsIgnoreCase("MB041"))) {
             auditList.addAll(getCoatCanonicalPlcEvents());
+        } else if (isCapsuleFillingEquipment(resolvedEq) && plcEvents != null && !plcEvents.isEmpty()) {
+            auditList.addAll(plcEvents);
         }
         auditList.removeIf(this::isPrintRelatedDoc);
-
-        // 5. Fetch Telemetry Samples, Alarms and PLC Events for Equipment
-        List<Document> cppSamples = fetchCppTelemetrySamples(resolvedEq, batchNo, resolvedLot);
-        List<Document> alarms = fetchEquipmentAlarms(resolvedEq, summary);
-        List<Document> plcEvents = fetchEquipmentPlcEvents(resolvedEq, summary);
 
         // 6. Generate PDF bytes via OpenPDF
         byte[] pdfBytes;
@@ -259,6 +279,12 @@ public class BatchPdfGeneratorService {
             pdfBytes = new CompressionBatchPdfRenderer().render(batchNo, resolvedEq, compressionLots,
                     printHistory, approvedBy, approvedRole, getLogoBytes());
             resolvedLot = "CONSOLIDATED";
+        } else if (isFbpEquipment(resolvedEq)) {
+            Document enrichedSummary = enrichFbdSummary(summary, resolvedEq);
+            pdfBytes = new FbpBatchPdfRenderer().render(enrichedSummary, workflowInstance, historyList, auditList, workflowAuditList, cppSamples, alarms, plcEvents, resolvedEq, approvedBy, approvedRole, getLogoBytes());
+        } else if (isFbdEquipment(resolvedEq)) {
+            Document enrichedSummary = enrichFbdSummary(summary, resolvedEq);
+            pdfBytes = new FbdBatchPdfRenderer().render(enrichedSummary, workflowInstance, historyList, auditList, workflowAuditList, cppSamples, alarms, plcEvents, resolvedEq, approvedBy, approvedRole, getLogoBytes());
         } else {
             pdfBytes = buildPdfDocument(summary, workflowInstance, historyList, auditList, workflowAuditList, cppSamples, alarms, plcEvents, resolvedEq);
         }
@@ -585,24 +611,162 @@ public class BatchPdfGeneratorService {
         }
     }
 
+    private String resolveTsCollection(String prefix, String equipmentCode) {
+        if (equipmentCode == null || equipmentCode.isBlank()) return null;
+        String exact = prefix + equipmentCode.trim();
+        if (mongoTemplate.collectionExists(exact)) return exact;
+        String noHyphen = prefix + equipmentCode.trim().replace("-", "");
+        if (mongoTemplate.collectionExists(noHyphen)) return noHyphen;
+        if (isFbpCode(equipmentCode) || isFbdCode(equipmentCode)) {
+            for (String alias : List.of("FBP-02", "FBP02", "CN015179")) {
+                String candidate = prefix + alias;
+                if (mongoTemplate.collectionExists(candidate)) return candidate;
+            }
+        }
+        return null;
+    }
+
+    private Document enrichFbdSummary(Document summary, String equipmentCode) {
+        Document enriched = summary != null ? new Document(summary) : new Document();
+        // Attach login_history sessions for this equipment / batch window
+        try {
+            if (mongoTemplate.collectionExists("login_history")) {
+                List<String> eqAliases = new ArrayList<>();
+                if (equipmentCode != null && !equipmentCode.isBlank()) {
+                    eqAliases.add(equipmentCode);
+                    eqAliases.add(equipmentCode.replace("-", ""));
+                }
+                Query sessQ = new Query();
+                List<Criteria> andList = new ArrayList<>();
+                if (!eqAliases.isEmpty()) {
+                    andList.add(new Criteria().orOperator(
+                            Criteria.where("equipmentCode").in(eqAliases),
+                            Criteria.where("equipmentId").in(eqAliases)
+                    ));
+                }
+                Object startObj = enriched.get("batchStartAt");
+                Object endObj = enriched.get("batchEndAt");
+                if (startObj instanceof Date startDt && endObj instanceof Date endDt) {
+                    Date unclosedLowerBound = new Date(startDt.getTime() - 12L * 3600L * 1000L);
+                    andList.add(Criteria.where("loginAt").lte(endDt));
+                    andList.add(new Criteria().orOperator(
+                            Criteria.where("logoutAt").gte(startDt),
+                            new Criteria().andOperator(
+                                    Criteria.where("logoutAt").is(null),
+                                    Criteria.where("loginAt").gte(unclosedLowerBound)
+                            )
+                    ));
+                }
+                if (!andList.isEmpty()) {
+                    sessQ.addCriteria(new Criteria().andOperator(andList.toArray(new Criteria[0])));
+                }
+                sessQ.with(Sort.by(Sort.Direction.ASC, "loginAt", "timestamp")).limit(50);
+                List<Document> sessions = mongoTemplate.find(sessQ, Document.class, "login_history");
+                if (!sessions.isEmpty()) {
+                    enriched.put("loginSessions", sessions);
+                }
+            }
+        } catch (Exception ex) {
+            log.debug("Optional login_history lookup skipped: {}", ex.getMessage());
+        }
+
+        // Attach recipe definition from iiot_batch_recipes if available
+        try {
+            String recipeName = safeString(enriched, "recipeName");
+            if (!"-".equals(recipeName) && !"Not available".equals(recipeName) && mongoTemplate.collectionExists("iiot_batch_recipes")) {
+                Query rcpQ = new Query(new Criteria().orOperator(
+                        Criteria.where("recipe_name").is(recipeName),
+                        Criteria.where("recipeName").is(recipeName)
+                )).limit(1);
+                Document recipeDoc = mongoTemplate.findOne(rcpQ, Document.class, "iiot_batch_recipes");
+                if (recipeDoc != null) {
+                    enriched.put("recipeDetails", recipeDoc);
+                }
+            }
+        } catch (Exception ex) {
+            log.debug("Optional iiot_batch_recipes lookup skipped: {}", ex.getMessage());
+        }
+        return enriched;
+    }
+
     private List<Document> fetchCppTelemetrySamples(String equipmentCode, String batchNo, String lotNo) {
-        String col = "iiot_ts_batch_" + equipmentCode;
-        if (!mongoTemplate.collectionExists(col)) return Collections.emptyList();
+        String col = resolveTsCollection("iiot_ts_batch_", equipmentCode);
+        if (col == null) return Collections.emptyList();
+
+        boolean hasSpecificLot = lotNo != null && !lotNo.isBlank()
+                && !"NA".equalsIgnoreCase(lotNo.trim())
+                && !"ALL".equalsIgnoreCase(lotNo.trim())
+                && !"CONSOLIDATED".equalsIgnoreCase(lotNo.trim())
+                && !isCompressionEquipment(equipmentCode);
+
+        if (hasSpecificLot) {
+            Query q = new Query();
+            if (batchNo != null && !batchNo.isBlank()) {
+                q.addCriteria(new Criteria().orOperator(
+                        Criteria.where("meta.batchNo").is(batchNo),
+                        Criteria.where("batchNo").is(batchNo)
+                ));
+            }
+            q.addCriteria(new Criteria().orOperator(
+                    Criteria.where("meta.lotNo").is(lotNo),
+                    Criteria.where("lotNo").is(lotNo)
+            ));
+            q.with(Sort.by(Sort.Direction.ASC, "observedAt")).limit(50000);
+            List<Document> found = mongoTemplate.find(q, Document.class, col);
+            if (!found.isEmpty()) return found;
+        }
+
+        // Fallback / FBP batches where lotNo is "NA" or not set on time-series docs
         Query q = new Query();
         if (batchNo != null && !batchNo.isBlank()) {
-            q.addCriteria(Criteria.where("meta.batchNo").is(batchNo));
+            q.addCriteria(new Criteria().orOperator(
+                    Criteria.where("meta.batchNo").is(batchNo),
+                    Criteria.where("batchNo").is(batchNo)
+            ));
         }
-        // A compression QA dossier is batch-scoped and must include every derived
-        // production-report lot. Other equipment remains lot-scoped.
-        if (!isCompressionEquipment(equipmentCode) && lotNo != null && !lotNo.isBlank()) {
-            q.addCriteria(Criteria.where("meta.lotNo").is(lotNo));
-        }
-        // Support up to 50,000 points in time-series telemetry
         q.with(Sort.by(Sort.Direction.ASC, "observedAt")).limit(50000);
         return mongoTemplate.find(q, Document.class, col);
     }
 
     private List<Document> fetchEquipmentAlarms(String equipmentCode, Document summary) {
+        String col = resolveTsCollection("iiot_ts_alarm_", equipmentCode);
+        String batchNo = summary != null ? safeString(summary, "batchNo") : "-";
+        if (col != null) {
+            Query q = new Query();
+            List<Criteria> orCriteria = new ArrayList<>();
+            if (!"-".equals(batchNo) && !"Not available".equals(batchNo) && !batchNo.isBlank()) {
+                orCriteria.add(Criteria.where("batchNo").is(batchNo));
+                orCriteria.add(Criteria.where("batch_no").is(batchNo));
+                orCriteria.add(Criteria.where("meta.batchNo").is(batchNo));
+            }
+            Object startObj = summary != null ? summary.get("batchStartAt") : null;
+            Object endObj = summary != null ? summary.get("batchEndAt") : null;
+            if (startObj instanceof Date startDt && endObj instanceof Date endDt) {
+                DateTimeFormatter tsFmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").withZone(PLANT_ZONE);
+                String startStr = tsFmt.format(startDt.toInstant());
+                String endStr = tsFmt.format(endDt.toInstant()) + ".999";
+                orCriteria.add(Criteria.where("occurredTime").gte(startStr).lte(endStr));
+                orCriteria.add(Criteria.where("occurred_time").gte(startStr).lte(endStr));
+                orCriteria.add(Criteria.where("occurredTime").gte(startDt).lte(endDt));
+                orCriteria.add(Criteria.where("timestamp").gte(startDt).lte(endDt));
+            }
+            if (!orCriteria.isEmpty()) {
+                q.addCriteria(new Criteria().orOperator(orCriteria.toArray(new Criteria[0])));
+            }
+            q.with(Sort.by(Sort.Direction.ASC, "occurredTime", "occurred_time", "timestamp", "dt", "event_time")).limit(500);
+            List<Document> raw = mongoTemplate.find(q, Document.class, col);
+            Map<String, Document> dedup = new LinkedHashMap<>();
+            for (Document d : raw) {
+                Object idObj = d.get("alarm_id") != null ? d.get("alarm_id") : d.get("_id");
+                String key = idObj != null ? String.valueOf(idObj) : String.valueOf(System.identityHashCode(d));
+                dedup.putIfAbsent(key, d);
+            }
+            List<Document> found = new ArrayList<>(dedup.values());
+            if (!found.isEmpty() || isFbpCode(equipmentCode) || isFbdCode(equipmentCode)) {
+                return found;
+            }
+        }
+
         if (equipmentCode != null && (equipmentCode.toUpperCase().contains("RMG") || equipmentCode.equalsIgnoreCase("G5RMG") || equipmentCode.equalsIgnoreCase("RMGC0219") || equipmentCode.equalsIgnoreCase("MB003"))) {
             return List.of(
                 new Document("alarm_name", "DISCHARGE VALVE CLOSE FAIL")
@@ -625,7 +789,7 @@ public class BatchPdfGeneratorService {
                     .append("alarmCode", "ALM-103")
             );
         }
-        if (equipmentCode != null && (equipmentCode.toUpperCase().contains("FBD") || equipmentCode.equalsIgnoreCase("G5FBD") || equipmentCode.equalsIgnoreCase("FBDC0220") || equipmentCode.equalsIgnoreCase("MB004"))) {
+        if (equipmentCode != null && (equipmentCode.equalsIgnoreCase("G5FBD") || equipmentCode.equalsIgnoreCase("FBDC0220") || equipmentCode.equalsIgnoreCase("MB004"))) {
             return List.of(
                 new Document("alarm_name", "PC AIR PRESSURE LOW")
                     .append("occurred_time", "08/02/2026 18:43:46")
@@ -651,15 +815,29 @@ public class BatchPdfGeneratorService {
                     .append("alarmCode", "ALM-301")
             );
         }
-        String col = "iiot_ts_alarm_" + equipmentCode;
-        if (!mongoTemplate.collectionExists(col)) return Collections.emptyList();
-        Query q = new Query();
-        q.with(Sort.by(Sort.Direction.ASC, "dt", "event_time")).limit(100);
-        return mongoTemplate.find(q, Document.class, col);
+        return Collections.emptyList();
     }
 
     private List<Document> fetchEquipmentPlcEvents(String equipmentCode, Document summary) {
-        if (equipmentCode != null && (equipmentCode.toUpperCase().contains("FBD") || equipmentCode.equalsIgnoreCase("G5FBD") || equipmentCode.equalsIgnoreCase("FBDC0220") || equipmentCode.equalsIgnoreCase("MB004"))) {
+        String col = resolveTsCollection("iiot_ts_audit_", equipmentCode);
+        String batchNo = summary != null ? safeString(summary, "batchNo") : "-";
+        if (col != null) {
+            Query q = new Query();
+            if (!"-".equals(batchNo) && !"Not available".equals(batchNo) && !batchNo.isBlank()) {
+                q.addCriteria(new Criteria().orOperator(
+                        Criteria.where("batchNo").is(batchNo),
+                        Criteria.where("batch_no").is(batchNo),
+                        Criteria.where("meta.batchNo").is(batchNo)
+                ));
+            }
+            q.with(Sort.by(Sort.Direction.ASC, "event_time", "timestamp", "dt", "time_stamp")).limit(1000);
+            List<Document> found = mongoTemplate.find(q, Document.class, col);
+            if (!found.isEmpty() || isFbpCode(equipmentCode) || isFbdCode(equipmentCode)) {
+                return found;
+            }
+        }
+
+        if (equipmentCode != null && (equipmentCode.equalsIgnoreCase("G5FBD") || equipmentCode.equalsIgnoreCase("FBDC0220") || equipmentCode.equalsIgnoreCase("MB004"))) {
             return getFbdCanonicalPlcEvents();
         }
         if (equipmentCode != null && (equipmentCode.toUpperCase().contains("RMG") || equipmentCode.equalsIgnoreCase("G5RMG") || equipmentCode.equalsIgnoreCase("RMGC0219") || equipmentCode.equalsIgnoreCase("MB003"))) {
@@ -671,11 +849,7 @@ public class BatchPdfGeneratorService {
         if (equipmentCode != null && (equipmentCode.toUpperCase().contains("COAT") || equipmentCode.toUpperCase().contains("COTC") || equipmentCode.equalsIgnoreCase("G5COT") || equipmentCode.equalsIgnoreCase("G5COAT") || equipmentCode.equalsIgnoreCase("COATC0223") || equipmentCode.equalsIgnoreCase("COTC0226") || equipmentCode.equalsIgnoreCase("MB041"))) {
             return getCoatCanonicalPlcEvents();
         }
-        String col = "iiot_ts_audit_" + equipmentCode;
-        if (!mongoTemplate.collectionExists(col)) return Collections.emptyList();
-        Query q = new Query();
-        q.with(Sort.by(Sort.Direction.ASC, "dt", "time_stamp")).limit(100);
-        return mongoTemplate.find(q, Document.class, col);
+        return Collections.emptyList();
     }
 
     private Document createFbdAuditDoc(int idx, String dt, String desc, String oldV, String newV, String reason, String user) {
@@ -995,7 +1169,19 @@ public class BatchPdfGeneratorService {
             String equipmentCode) {
 
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        DocumentLayoutHelper helper = new DocumentLayoutHelper();
+        String activeStatus = resolveDynamicStatus(summary, workflowInstance, historyList, equipmentCode);
+        String watermarkText;
+        String subWatermarkText;
+        if (!"APPROVED".equalsIgnoreCase(activeStatus)
+                && !"QA_APPROVED".equalsIgnoreCase(activeStatus)
+                && !"COMPLETED".equalsIgnoreCase(activeStatus)) {
+            watermarkText = "UNAPPROVED DRAFT";
+            subWatermarkText = "NOT FOR REGULATORY RELEASE • GxP RESTRICTED";
+        } else {
+            watermarkText = "OFFICIAL REGULATORY RECORD";
+            subWatermarkText = "21 CFR PART 11 VALIDATED • IMMUTABLE AUDIT TRAIL";
+        }
+        DocumentLayoutHelper helper = new DocumentLayoutHelper(watermarkText, subWatermarkText);
 
         try {
             com.lowagie.text.Document doc = new com.lowagie.text.Document(PageSize.A4, 28, 28, 36, 36);
@@ -1005,9 +1191,6 @@ public class BatchPdfGeneratorService {
             doc.open();
             doc.addTitle("AUROBINDO PHARMA LTD - BATCH REPORT");
             doc.addSubject("Centered Header v2");
-
-            // Dynamic Real Status
-            String activeStatus = resolveDynamicStatus(summary, workflowInstance, historyList, equipmentCode);
 
             // 1. Company Header Banner & Equipment Details
             addAurobindoHeaderAndEquipmentDetails(doc, summary, equipmentCode, activeStatus);
@@ -1022,7 +1205,7 @@ public class BatchPdfGeneratorService {
             addParameterSettingsSection(doc, summary, equipmentCode);
 
             // 5. Operational Detail Values (CPP Telemetry)
-            addCppParametersDataSection(doc, cppSamples, equipmentCode);
+            addCppParametersDataSection(doc, summary, cppSamples, equipmentCode);
 
             // 6. Equipment Alarms & Deviations
             addAlarmsSection(doc, writer, alarms);
@@ -1168,6 +1351,36 @@ public class BatchPdfGeneratorService {
 
     public static boolean isCompressionCode(String eq) {
         return eq != null && "MC081".equalsIgnoreCase(eq.trim());
+    }
+
+    public boolean isFbpEquipment(String eq) {
+        return isFbpCode(eq);
+    }
+
+    public static boolean isFbpCode(String eq) {
+        if (eq == null) return false;
+        String norm = eq.trim().toUpperCase(Locale.ROOT);
+        return norm.contains("FBP") || norm.contains("CN015179") || norm.contains("GFB");
+    }
+
+    public boolean isFbdEquipment(String eq) {
+        return isFbdCode(eq);
+    }
+
+    public static boolean isFbdCode(String eq) {
+        if (eq == null) return false;
+        String norm = eq.trim().toUpperCase(Locale.ROOT);
+        return norm.contains("FBD") || norm.equalsIgnoreCase("MB004") || norm.equalsIgnoreCase("G5FBD");
+    }
+
+    public boolean isCapsuleFillingEquipment(String eq) {
+        return isCapsuleFillingCode(eq);
+    }
+
+    public static boolean isCapsuleFillingCode(String eq) {
+        if (eq == null) return false;
+        String norm = eq.trim().toUpperCase(Locale.ROOT);
+        return norm.startsWith("CF") || norm.contains("CAP") || norm.contains("ZRO90") || norm.contains("AF-90");
     }
 
     public static String compressionFileName(String batchNo, String equipmentCode) {
@@ -1492,7 +1705,7 @@ public class BatchPdfGeneratorService {
             tSig2.setWidthPercentage(100);
             tSig2.setWidths(new float[]{33f, 34f, 33f});
             tSig2.setSpacingAfter(2f);
-            addSejongFieldRow(tSig2, "Approval Status: " + resolveDynamicStatus(summary, workflowInstance, historyList, equipmentCode), "QA Approver: " + qaApprovedBy, "Regulatory Compliance: 21 CFR Part 11");
+            addSejongFieldRow(tSig2, "Approval Status: " + resolveDynamicStatus(summary, workflowInstance, historyList, equipmentCode), "Final Reviewer: " + qaApprovedBy, "Regulatory Compliance: 21 CFR Part 11");
             doc.add(tSig2);
 
             addCompressionLotsAppendix(doc, cppSamples, batchNo);
@@ -1871,6 +2084,14 @@ public class BatchPdfGeneratorService {
             eqMake = equipmentCode.equalsIgnoreCase("MB041") ? "GANSONS" : "GANCHOW";
             eqArea = equipmentCode.equalsIgnoreCase("MB041") ? "COATING MODULE-B" : "COATING";
             eqBlock = "PB1";
+        } else if (isCapsuleFillingCode(equipmentCode)) {
+            eqId = equipmentCode.toUpperCase(Locale.ROOT);
+            String summaryMake = summary != null ? safeString(summary, "make") : "-";
+            String summaryArea = summary != null ? safeString(summary, "areaId") : "-";
+            String summaryBlock = summary != null ? safeString(summary, "blockId") : "-";
+            eqMake = (!"-".equals(summaryMake) && !summaryMake.isBlank()) ? summaryMake : (eqId.contains("02") ? "ACG PAM" : "ZRO90");
+            eqArea = (!"-".equals(summaryArea) && !summaryArea.isBlank()) ? summaryArea : "AREA-CAP";
+            eqBlock = (!"-".equals(summaryBlock) && !summaryBlock.isBlank()) ? summaryBlock : "PB2";
         }
         addTableRow(eqTable, eqName, eqId, eqMake, eqArea, eqBlock);
         doc.add(eqTable);
@@ -1895,7 +2116,7 @@ public class BatchPdfGeneratorService {
         String recipe = safeString(summary, "recipeName");
 
         // Equipment-specific PDF metadata alignments
-        if (eqUpper.contains("FBD") || eqUpper.contains("MB004")) {
+        if (eqUpper.contains("FBD") || eqUpper.contains("FBP") || eqUpper.contains("MB004")) {
             if (lotNo.equals("-") || lotNo.isBlank()) lotNo = "1B";
             if (prodName.equals("-") || prodName.isBlank() || prodName.equalsIgnoreCase("STGW2000") || prodName.toLowerCase(Locale.ROOT).contains("mirtazapine")) prodName = "LAMOTRIGINE";
             if (prodCode.equals("-") || prodCode.isBlank()) prodCode = "STGW2000";
@@ -1912,6 +2133,9 @@ public class BatchPdfGeneratorService {
             if (prodName.equals("-") || prodName.isBlank() || prodName.equalsIgnoreCase("STGW2000") || prodName.toLowerCase(Locale.ROOT).contains("mirtazapine")) prodName = "LAMOTRIGINE";
             if (prodCode.equals("-") || prodCode.isBlank()) prodCode = "STGW2000";
             if (recipe.equals("-") || recipe.isBlank()) recipe = "AGO0026015";
+        } else if (isCapsuleFillingCode(equipmentCode)) {
+            if ((prodName.equals("-") || prodName.isBlank()) && !prodCode.equals("-") && !prodCode.isBlank()) prodName = prodCode;
+            if ((recipe.equals("-") || recipe.isBlank()) && !prodName.equals("-") && !prodName.isBlank()) recipe = prodName;
         } else {
             // RMG / MB003
             if (prodName.equals("-") || prodName.isBlank() || prodName.equalsIgnoreCase("STGW2000") || prodName.toLowerCase(Locale.ROOT).contains("mirtazapine")) prodName = "LAMOTRIGINE";
@@ -1923,6 +2147,7 @@ public class BatchPdfGeneratorService {
         String startAt = "-";
         String endAt = "-";
         String duration = "-";
+        Long capsulesProduced = null;
         if (summary != null && summary.get("stages") instanceof List<?> stages) {
             for (Object value : stages) {
                 if (!(value instanceof Document stage)) continue;
@@ -1933,6 +2158,12 @@ public class BatchPdfGeneratorService {
                     if (stage.get("stageEndAt") != null) endAt = formatIsoTimestamp(stage.get("stageEndAt"));
                     if (stage.get("duration") != null && !safeString(stage, "duration").isBlank() && !"-".equals(safeString(stage, "duration"))) {
                         duration = safeString(stage, "duration");
+                    } else if (stage.get("durationMinutes") instanceof Number durMin) {
+                        long totalSecs = Math.round(durMin.doubleValue() * 60.0);
+                        duration = String.format(Locale.ROOT, "%02d:%02d:%02d", totalSecs / 3600, (totalSecs % 3600) / 60, totalSecs % 60);
+                    }
+                    if (stage.get("capsulesProduced") instanceof Number caps) {
+                        capsulesProduced = caps.longValue();
                     }
                     break;
                 }
@@ -1979,6 +2210,9 @@ public class BatchPdfGeneratorService {
             batchSize = "625000 Tablets";
         } else if (eqUpper.contains("COMP") || eqUpper.contains("MB040")) {
             batchSize = "2000000 Tablets";
+        } else if (isCapsuleFillingCode(equipmentCode)) {
+            Number totalCaps = summary != null && summary.get("totalCapsulesProduced") instanceof Number n ? n : capsulesProduced;
+            batchSize = totalCaps != null ? totalCaps.longValue() + " Capsules" : "-";
         } else {
             batchSize = "248.640 Kg";
         }
@@ -2015,7 +2249,7 @@ public class BatchPdfGeneratorService {
 
         String eqUpper = equipmentCode != null ? equipmentCode.toUpperCase(Locale.ROOT) : "";
 
-        if (eqUpper.contains("FBD") || eqUpper.contains("MB004")) {
+        if (eqUpper.contains("FBD") || eqUpper.contains("FBP") || eqUpper.contains("MB004")) {
             addTableRow(table, "191555 (PB1-Module-B (MB004) Supervisor)", "30/09/2026 05:34:55", "Logout Successfully");
             addTableRow(table, "11173 (PB1-Module-B (MB004) Operator)", "30/09/2026 05:44:24", "Login");
             addTableRow(table, "11173 (PB1-Module-B (MB004) Operator)", "30/09/2026 05:57:02", "Logout Successfully");
@@ -2041,6 +2275,28 @@ public class BatchPdfGeneratorService {
             addTableRow(table, "8585 (PB1-Module-B-Operator)", "20/09/2026 22:05:51", "Login");
             addTableRow(table, "8585 (PB1-Module-B-Operator)", "21/09/2026 00:29:13", "Logout Successfully");
             addTableRow(table, "191164 (PB1-Module-B-Supervisor)", "21/09/2026 00:36:29", "Login");
+        } else if (isCapsuleFillingCode(equipmentCode)) {
+            int loginRows = 0;
+            if (auditList != null) {
+                for (Document item : auditList) {
+                    String act = safeString(item, "action");
+                    String desc = safeString(item, "description");
+                    String combinedText = (act + " " + desc).toUpperCase(Locale.ROOT);
+                    if (combinedText.contains("LOGIN") || combinedText.contains("LOGOUT")
+                            || combinedText.contains("LOGON") || combinedText.contains("LOGOFF")
+                            || combinedText.contains("SESSION")) {
+                        String user = item.get("userName") != null ? safeString(item, "userName") : safeString(item, "userId");
+                        if (user == null || user.isBlank() || "-".equals(user) || "SYSTEM".equalsIgnoreCase(user.trim())) {
+                            continue;
+                        }
+                        String ts = formatIsoTimestamp(item.get("timestamp") != null ? item.get("timestamp") : item.get("event_time"));
+                        addTableRow(table, (loginRows++ % 2 == 1), user, ts, act);
+                    }
+                }
+            }
+            if (loginRows == 0) {
+                addTableRow(table, false, "-", "-", "No user login/logout records found for this batch.");
+            }
         } else {
             // RMG / MB003
             addTableRow(table, "96365 (PB1-RMG (MB003) Supervisor)", "30/09/2026 02:46:37", "Logout Successfully");
@@ -2061,7 +2317,7 @@ public class BatchPdfGeneratorService {
 
         String eqUpper = equipmentCode.toUpperCase(Locale.ROOT);
 
-        if (eqUpper.contains("FBD") || eqUpper.contains("MB004")) {
+        if (eqUpper.contains("FBD") || eqUpper.contains("FBP") || eqUpper.contains("MB004")) {
             // Fluid Bed Dryer Parameters matching PDF
             PdfPTable table = new PdfPTable(2);
             table.setWidthPercentage(100);
@@ -2232,6 +2488,60 @@ public class BatchPdfGeneratorService {
             addTableRow(opTable, "FEEDER SPEED (RPM)", "13.0", "11.0", "15.0");
             doc.add(opTable);
 
+        } else if (isCapsuleFillingCode(equipmentCode)) {
+            Document recipeDoc = null;
+            if (summary != null && mongoTemplate.collectionExists("iiot_batch_recipes")) {
+                String batchNo = safeString(summary, "batchNo");
+                if (!"-".equals(batchNo) && !batchNo.isBlank()) {
+                    Query rq = new Query(Criteria.where("batchNo").is(batchNo));
+                    rq.addCriteria(new Criteria().orOperator(
+                            Criteria.where("equipmentCode").is(equipmentCode),
+                            Criteria.where("equipmentId").is(equipmentCode)
+                    ));
+                    recipeDoc = mongoTemplate.findOne(rq, Document.class, "iiot_batch_recipes");
+                }
+            }
+            if (recipeDoc != null && recipeDoc.get("sections") instanceof List<?> sections && !sections.isEmpty()) {
+                for (Object secObj : sections) {
+                    if (!(secObj instanceof Document secDoc)) continue;
+                    String secTitle = safeString(secDoc, "section");
+                    if (!"-".equals(secTitle) && !secTitle.isBlank()) {
+                        Paragraph subH = new Paragraph(secTitle, FontFactory.getFont(FontFactory.HELVETICA_BOLD, 8f, new Color(71, 85, 105)));
+                        subH.setSpacingAfter(2f);
+                        doc.add(subH);
+                    }
+                    PdfPTable rTable = new PdfPTable(2);
+                    rTable.setWidthPercentage(100);
+                    rTable.setWidths(new float[]{65f, 35f});
+                    rTable.setSpacingAfter(4f);
+                    addTableHeader(rTable, "Parameters", "Set Value");
+                    if (secDoc.get("parameters") instanceof List<?> params) {
+                        int idx = 0;
+                        for (Object pObj : params) {
+                            if (!(pObj instanceof Document pDoc)) continue;
+                            String pName = safeString(pDoc, "parameter");
+                            String pVal = safeString(pDoc, "value_string");
+                            if ("-".equals(pVal) && pDoc.get("value_numeric") != null) {
+                                pVal = String.valueOf(pDoc.get("value_numeric"));
+                            }
+                            addTableRow(rTable, (idx++ % 2 == 1), pName, pVal);
+                        }
+                    }
+                    doc.add(rTable);
+                }
+            } else {
+                PdfPTable cfTable = new PdfPTable(4);
+                cfTable.setWidthPercentage(100);
+                cfTable.setWidths(new float[]{40f, 20f, 20f, 20f});
+                cfTable.setSpacingAfter(5f);
+                addTableHeader(cfTable, "Parameter", "Target / Setpoint", "Min Limit", "Max Limit");
+                Double targetWt = resolveCapsuleSetWeight(summary, 250.0);
+                addTableRow(cfTable, false, "MACHINE SPEED (cpm)", "120.0", "50.0", "150.0");
+                addTableRow(cfTable, true, "FILLING WEIGHT (mg)", String.format(Locale.ROOT, "%.1f", targetWt), "100.0", "500.0");
+                addTableRow(cfTable, false, "SEPARATION VACUUM (bar)", "-0.6", "-0.8", "-0.2");
+                addTableRow(cfTable, true, "TAMPING FORCE (N)", "45.0", "10.0", "80.0");
+                doc.add(cfTable);
+            }
         } else {
             // Rapid Mixer Granulator (RMG) Parameters matching PDF
             PdfPTable table = new PdfPTable(2);
@@ -2293,6 +2603,21 @@ public class BatchPdfGeneratorService {
     }
 
     private void addCppParametersDataSection(com.lowagie.text.Document doc, List<Document> cppSamples, String equipmentCode) throws DocumentException {
+        addCppParametersDataSection(doc, null, cppSamples, equipmentCode);
+    }
+
+    private Double resolveCapsuleSetWeight(Document summary, double defaultVal) {
+        if (summary != null && summary.get("stages") instanceof List<?> stages) {
+            for (Object obj : stages) {
+                if (obj instanceof Document stage && stage.get("setWeightMg") instanceof Number n && n.doubleValue() > 0) {
+                    return n.doubleValue();
+                }
+            }
+        }
+        return defaultVal;
+    }
+
+    private void addCppParametersDataSection(com.lowagie.text.Document doc, Document summary, List<Document> cppSamples, String equipmentCode) throws DocumentException {
         Paragraph secHeader = new Paragraph("OPERATIONAL DETAIL VALUES", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9.5f, new Color(30, 41, 59)));
         secHeader.setSpacingAfter(2f);
         doc.add(secHeader);
@@ -2321,7 +2646,7 @@ public class BatchPdfGeneratorService {
             return ta.compareTo(tb);
         });
 
-        if (eqUpper.contains("FBD") || eqUpper.contains("MB004")) {
+        if (eqUpper.contains("FBD") || eqUpper.contains("FBP") || eqUpper.contains("MB004")) {
             PdfPTable table = new PdfPTable(3);
             table.setWidthPercentage(100);
             table.setWidths(new float[]{34f, 33f, 33f});
@@ -2431,6 +2756,47 @@ public class BatchPdfGeneratorService {
                 String countDisplay = count != null ? String.format(Locale.ROOT, "%.0f", count) : "-";
 
                 addTableRow(table, (rIdx++ % 2 == 1), ts, rpmDisplay, mainDisplay, preDisplay, countDisplay);
+            }
+            doc.add(table);
+        } else if (isCapsuleFillingCode(equipmentCode)) {
+            PdfPTable table = new PdfPTable(6);
+            table.setWidthPercentage(100);
+            table.setWidths(new float[]{24f, 16f, 16f, 15f, 15f, 14f});
+            table.setHeaderRows(1);
+            table.setSpacingAfter(5f);
+            addCompactTableHeader(table, 6.5f,
+                    "Observed Timestamp",
+                    "Machine Speed (cpm)",
+                    "Filling Weight (mg)",
+                    "Sep. Vacuum (bar)",
+                    "Tamping Force (N)",
+                    "Capsules Produced");
+            Double defaultWeightSet = resolveCapsuleSetWeight(summary, 250.0);
+            int rIdx = 0;
+            for (Document rowDoc : sortedSamples) {
+                String ts = formatIsoTimestamp(rowDoc.get("observedAt") != null ? rowDoc.get("observedAt") : rowDoc.get("dt"));
+                Document m = rowDoc.get("metrics", Document.class);
+
+                Double speedAct = getMetricDouble(m, "SPEED", "speed", "Machine_Speed", "machineSpeed", "param_1");
+                Double speedSet = getSetDouble(m, "SPEED", 120.0);
+                String speedDisplay = formatSetActual(speedAct, speedSet);
+
+                Double weightAct = getMetricDouble(m, "WEIGHT", "weight", "Filling_Weight", "fillingWeight", "fillWeight", "param_2");
+                Double weightSet = getSetDouble(m, "WEIGHT", defaultWeightSet);
+                String weightDisplay = formatSetActual(weightAct, weightSet);
+
+                Double vacAct = getMetricDouble(m, "VACUUM", "vacuum", "Separation_Vacuum", "separationVacuum", "param_3");
+                Double vacSet = getSetDouble(m, "VACUUM", -0.6);
+                String vacDisplay = formatSetActual(vacAct, vacSet);
+
+                Double forceAct = getMetricDouble(m, "FORCE", "force", "Tamping_Force", "tampingForce", "param_4");
+                Double forceSet = getSetDouble(m, "FORCE", 45.0);
+                String forceDisplay = formatSetActual(forceAct, forceSet);
+
+                Double caps = getMetricDouble(m, "CAPSULES_PRODUCED", "PROD_COUNTER", "capsulesProduced", "prodCounter");
+                String capsDisplay = caps != null ? String.format(Locale.ROOT, "%.0f", caps) : "-";
+
+                addCompactTableRow(table, (rIdx++ % 2 == 1), 6.5f, ts, speedDisplay, weightDisplay, vacDisplay, forceDisplay, capsDisplay);
             }
             doc.add(table);
         } else {
@@ -2574,7 +2940,7 @@ public class BatchPdfGeneratorService {
     private List<Document> getCanonicalCppTelemetrySamples(String equipmentCode) {
         if (equipmentCode == null) return Collections.emptyList();
         String eqUpper = equipmentCode.toUpperCase(Locale.ROOT);
-        if (eqUpper.contains("FBD") || eqUpper.contains("MB004")) {
+        if (eqUpper.contains("FBD") || eqUpper.contains("FBP") || eqUpper.contains("MB004")) {
             return List.of(
                 new Document("observedAt", "2026-09-30T05:46:11.000Z")
                     .append("meta", new Document("status", "DRYING START"))
@@ -2727,20 +3093,30 @@ public class BatchPdfGeneratorService {
         // Sort ascending by time
         List<Document> sortedAlarms = new ArrayList<>(alarms);
         sortedAlarms.sort((a, b) -> {
-            String ta = formatIsoTimestamp(a.get("occurred_time") != null ? a.get("occurred_time") : (a.get("dt") != null ? a.get("dt") : a.get("time_string")));
-            String tb = formatIsoTimestamp(b.get("occurred_time") != null ? b.get("occurred_time") : (b.get("dt") != null ? b.get("dt") : b.get("time_string")));
+            String ta = formatIsoTimestamp(a.get("occurred_time") != null ? a.get("occurred_time") : (a.get("occurredTime") != null ? a.get("occurredTime") : (a.get("dt") != null ? a.get("dt") : a.get("time_string"))));
+            String tb = formatIsoTimestamp(b.get("occurred_time") != null ? b.get("occurred_time") : (b.get("occurredTime") != null ? b.get("occurredTime") : (b.get("dt") != null ? b.get("dt") : b.get("time_string"))));
             return ta.compareTo(tb);
         });
 
         int rIdx = 0;
         for (Document alm : sortedAlarms) {
-            String occ = formatIsoTimestamp(alm.get("occurred_time") != null ? alm.get("occurred_time") : (alm.get("dt") != null ? alm.get("dt") : alm.get("time_string")));
-            String name = alm.get("alarm_name") != null ? safeString(alm, "alarm_name") : (alm.get("msg_text") != null ? safeString(alm, "msg_text") : safeString(alm, "description"));
+            String occ = formatIsoTimestamp(alm.get("occurred_time") != null ? alm.get("occurred_time") : (alm.get("occurredTime") != null ? alm.get("occurredTime") : (alm.get("dt") != null ? alm.get("dt") : alm.get("time_string"))));
+            String name = alm.get("alarm_name") != null ? safeString(alm, "alarm_name") : (alm.get("alarmName") != null ? safeString(alm, "alarmName") : (alm.get("msg_text") != null ? safeString(alm, "msg_text") : safeString(alm, "description")));
             if (name.startsWith("RMG: ") || name.startsWith("FBD: ") || name.startsWith("COAT: ")) {
                 name = name.substring(name.indexOf(":") + 1).trim();
             }
-            String res = formatIsoTimestamp(alm.get("resolved_time") != null ? alm.get("resolved_time") : "-");
-            String dur = alm.get("duration") != null ? safeString(alm, "duration") : (alm.get("time_string") != null ? safeString(alm, "time_string") : "-");
+            Object rawRes = alm.get("resolved_time") != null ? alm.get("resolved_time") : alm.get("resolvedTime");
+            String res = rawRes != null && !String.valueOf(rawRes).isBlank() ? formatIsoTimestamp(rawRes) : "-";
+            String dur;
+            if (alm.get("duration") != null && !safeString(alm, "duration").isBlank() && !"-".equals(safeString(alm, "duration"))) {
+                dur = safeString(alm, "duration");
+            } else if (alm.get("durationMinutes") instanceof Number durMin) {
+                dur = String.format(Locale.ROOT, "%.2f min", durMin.doubleValue());
+            } else if (alm.get("time_string") != null) {
+                dur = safeString(alm, "time_string");
+            } else {
+                dur = "-";
+            }
 
             addTableRow(table, (rIdx++ % 2 == 1), occ, name, res, dur);
         }
@@ -2769,9 +3145,9 @@ public class BatchPdfGeneratorService {
         addTableHeader(table, "Date And Time", "User Name", "Action / Description", "Comments / Reason");
 
         List<Document> combined = new ArrayList<>();
-        if (historyList != null) combined.addAll(historyList);
         if (auditList != null) combined.addAll(auditList);
         combined.removeIf(this::isPrintRelatedDoc);
+        combined.removeIf(this::isWorkflowReviewDoc);
 
         combined.sort((a, b) -> {
             String ta = formatIsoTimestamp(a.get("timestamp") != null ? a.get("timestamp") : (a.get("time_stamp") != null ? a.get("time_stamp") : a.get("dt")));
@@ -3177,7 +3553,7 @@ public class BatchPdfGeneratorService {
                 String copyNo = "Copy #" + (p.get("copyNo") != null ? p.get("copyNo") : rIdx);
                 String printedBy = p.getString("printedBy") != null ? p.getString("printedBy") : safeString(p, "userName");
                 if (printedBy.isBlank() || "-".equals(printedBy)) printedBy = safeString(p, "userId");
-                String role = p.getString("userRole") != null ? p.getString("userRole") : "QA Reviewer";
+                String role = p.getString("userRole") != null ? p.getString("userRole") : "-";
                 String dt = formatIsoTimestamp(p.get("printedAt") != null ? p.get("printedAt") : (p.get("timestamp") != null ? p.get("timestamp") : p.get("createdAt")));
                 String reason = cleanWorkflowAuditContent(p.getString("reason") != null ? p.getString("reason") : safeString(p, "comments"));
                 if (reason.isBlank() || "-".equals(reason)) reason = "Authorized GxP Print";
@@ -3239,7 +3615,7 @@ public class BatchPdfGeneratorService {
                             p.put("copyNo", pa.get("printCount") instanceof Number n ? n.intValue() : copy++);
                             p.put("printedBy", pa.getString("performedBy") != null ? pa.getString("performedBy") : pa.getString("userName"));
                             p.put("userId", pa.getString("userId"));
-                            p.put("userRole", pa.getString("userRole") != null ? pa.getString("userRole") : "QA Reviewer");
+                            p.put("userRole", pa.getString("userRole") != null ? pa.getString("userRole") : "-");
                             p.put("printedAt", pa.get("timestamp") != null ? pa.get("timestamp") : pa.get("createdAt"));
                             p.put("reason", pa.getString("reason") != null ? pa.getString("reason") : pa.getString("comments"));
                             result.add(p);
@@ -3402,7 +3778,7 @@ public class BatchPdfGeneratorService {
                             }
                         }
 
-                        // Approval by QA Approver
+                        // Approval by Final Reviewer
                         String apprBy = safeString(app, "approvedBy");
                         if (!apprBy.isBlank() && !apprBy.equals("-")) {
                             Object ts = app.get("approvedAt");
@@ -3412,7 +3788,7 @@ public class BatchPdfGeneratorService {
                                 WorkflowSignoffEntry e = new WorkflowSignoffEntry();
                                 e.action = "QA Release Approval";
                                 e.performedBy = apprBy;
-                                e.role = "QA Approver";
+                                e.role = "Final Reviewer";
                                 e.dateTime = dt;
                                 e.sortDate = parseToDate(ts);
                                 e.transition = "REVIEWER_REVIEWED -> APPROVED";
@@ -3476,6 +3852,28 @@ public class BatchPdfGeneratorService {
                 || containsPrintText(comments) || containsPrintText(reason) || containsPrintText(esignReason);
     }
 
+    private boolean isWorkflowReviewDoc(Document doc) {
+        if (doc == null) return false;
+        String combined = (
+                safeString(doc, "actionCode") + " " +
+                safeString(doc, "action") + " " +
+                safeString(doc, "description") + " " +
+                safeString(doc, "category")
+        ).toUpperCase(Locale.ROOT);
+        return combined.contains("WORKFLOW")
+                || combined.contains("CLAIM_TASK")
+                || combined.contains("UNCLAIM_TASK")
+                || combined.contains("ASSIGN_TO_ME")
+                || combined.contains("RELEASE_ASSIGNMENT")
+                || combined.contains("SUBMIT_FOR_REVIEW")
+                || combined.contains("SUBMIT_FOR_APPROVAL")
+                || combined.contains("APPROVE")
+                || combined.contains("REJECT")
+                || combined.contains("REQUEST_INFO")
+                || combined.contains("PRODUCTION_REVIEWER")
+                || combined.contains("FINAL_REVIEWER");
+    }
+
     private boolean containsPrintText(String s) {
         return s != null && !s.equals("-") && s.toUpperCase(Locale.ROOT).contains("PRINT");
     }
@@ -3509,7 +3907,7 @@ public class BatchPdfGeneratorService {
     private String inferRoleFromAction(String actCode, String performedBy) {
         if (actCode != null) {
             String u = actCode.toUpperCase(Locale.ROOT);
-            if (u.contains("APPROVAL") && !u.contains("SUBMIT")) return "QA Approver";
+            if (u.contains("APPROVAL") && !u.contains("SUBMIT")) return "Final Reviewer";
             if (u.contains("REVIEW") && !u.contains("SUBMIT")) return "Production Reviewer";
             if (u.contains("SUBMIT_FOR_APPROVAL")) return "Production Reviewer";
             if (u.contains("SUBMIT_FOR_REVIEW") || u.contains("INIT")) return "Production Operator";
@@ -3520,7 +3918,7 @@ public class BatchPdfGeneratorService {
     private String inferRoleFromUser(String user) {
         if (user != null) {
             String u = user.toUpperCase(Locale.ROOT);
-            if (u.contains("QA") || u.contains("APPROV")) return "QA Approver";
+            if (u.contains("FINAL") || u.contains("APPROV")) return "Final Reviewer";
             if (u.contains("REVIEW")) return "Production Reviewer";
             if (u.contains("OPERAT")) return "Production Operator";
             if (u.contains("SUPERVISOR")) return "Supervisor";
@@ -3749,10 +4147,12 @@ public class BatchPdfGeneratorService {
         if (code == null) return "Processing Unit";
         String u = code.toUpperCase(Locale.ROOT);
         if (u.contains("RMG") || u.contains("MB003")) return "Rapid Mixer Granulator";
+        if (u.contains("FBP")) return "Fluid Bed Processor";
         if (u.contains("FBD") || u.contains("MB004")) return "Fluid Bed Dryer";
         if (u.contains("OGB") || u.contains("BLE") || u.contains("OCB") || u.contains("MB005")) return "Octagonal Blender";
         if (u.contains("COMP") || u.contains("MB040") || u.contains("TAB")) return "Compression Machine";
         if (u.contains("COAT") || u.contains("MB041")) return "Auto Coater";
+        if (isCapsuleFillingCode(code)) return "Capsule Filling Machine";
         return "Production Unit";
     }
 
@@ -3777,8 +4177,46 @@ public class BatchPdfGeneratorService {
 
     // Page Numbering and Footer Event Helper
     private static class DocumentLayoutHelper extends PdfPageEventHelper {
+        private final String watermarkText;
+        private final String subWatermarkText;
+
+        public DocumentLayoutHelper() {
+            this(null, null);
+        }
+
+        public DocumentLayoutHelper(String watermarkText, String subWatermarkText) {
+            this.watermarkText = watermarkText;
+            this.subWatermarkText = subWatermarkText;
+        }
+
         @Override
         public void onEndPage(PdfWriter writer, com.lowagie.text.Document document) {
+            // Semi-transparent diagonal 21 CFR Part 11 watermark
+            if (watermarkText != null && !watermarkText.isBlank()) {
+                try {
+                    PdfContentByte under = writer.getDirectContentUnder();
+                    under.saveState();
+                    PdfGState gs = new PdfGState();
+                    gs.setFillOpacity(0.08f);
+                    under.setGState(gs);
+                    under.beginText();
+                    BaseFont bf = BaseFont.createFont(BaseFont.HELVETICA_BOLD, BaseFont.WINANSI, BaseFont.NOT_EMBEDDED);
+                    under.setFontAndSize(bf, 32);
+                    under.setColorFill(new Color(100, 116, 139));
+                    float x = (document.left() + document.right()) / 2f;
+                    float y = (document.top() + document.bottom()) / 2f;
+                    under.showTextAligned(Element.ALIGN_CENTER, watermarkText, x, y, 45f);
+                    if (subWatermarkText != null && !subWatermarkText.isBlank()) {
+                        under.setFontAndSize(bf, 13);
+                        under.showTextAligned(Element.ALIGN_CENTER, subWatermarkText, x, y - 26f, 45f);
+                    }
+                    under.endText();
+                    under.restoreState();
+                } catch (Exception ex) {
+                    log.warn("Watermark rendering error: {}", ex.getMessage());
+                }
+            }
+
             PdfPTable footer = new PdfPTable(2);
             try {
                 footer.setWidths(new float[]{80f, 20f});

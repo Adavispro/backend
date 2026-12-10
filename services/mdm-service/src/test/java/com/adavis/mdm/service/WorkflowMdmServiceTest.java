@@ -111,7 +111,7 @@ public class WorkflowMdmServiceTest {
         stage2.setStageCode("APPROVAL");
         stage2.setSequence(2);
         stage2.setStageType("FINAL");
-        stage2.setAssignedRole("QA_APPROVER");
+        stage2.setAssignedRole("FINAL_REVIEWER");
         stage2.setAllowedActionCodes(List.of("APPROVE"));
 
         when(stageRepository.findByWorkflowCode("IIOT_BATCH_STAGE_WORKFLOW"))

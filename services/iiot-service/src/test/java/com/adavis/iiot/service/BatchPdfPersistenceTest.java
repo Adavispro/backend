@@ -102,7 +102,7 @@ public class BatchPdfPersistenceTest {
     @DisplayName("Should generate GxP PDF and persist into dms_documents even when local filesystem path fails")
     void testGenerateAndStoreBatchPdfWithDmsPersistence() {
         BatchPdfGeneratorService.PdfGenerationResult result = pdfGeneratorService.generateAndStoreBatchPdf(
-                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "PLNT-0001", "QA_APPROVER_01", "QA_APPROVER");
+                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "PLNT-0001", "FINAL_REVIEWER_01", "FINAL_REVIEWER");
 
         assertNotNull(result);
         assertNotNull(result.getDocumentId());
@@ -146,7 +146,7 @@ public class BatchPdfPersistenceTest {
     @DisplayName("Should generate PDF with QA APPROVED status and without CHECKED/REVIEWED BY footer")
     void testPdfVisualContentAndStatus() throws Exception {
         BatchPdfGeneratorService.PdfGenerationResult result = pdfGeneratorService.generateAndStoreBatchPdf(
-                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "PLNT-0001", "QA_APPROVER_01", "QA_APPROVER");
+                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "PLNT-0001", "FINAL_REVIEWER_01", "FINAL_REVIEWER");
 
         assertNotNull(result);
         assertNotNull(result.getPdfBytes());
@@ -198,7 +198,7 @@ public class BatchPdfPersistenceTest {
                 .thenReturn(List.of(first, second));
 
         BatchPdfGeneratorService.PdfGenerationResult result = pdfGeneratorService.generateAndStoreBatchPdf(
-                "NL0026008", "01 of 05", "MC081", "TNT-0001", "PLNT-0001", "QA-01", "QA_APPROVER");
+                "NL0026008", "01 of 05", "MC081", "TNT-0001", "PLNT-0001", "QA-01", "FINAL_REVIEWER");
 
         PdfReader reader = new PdfReader(result.getPdfBytes());
         PdfTextExtractor extractor = new PdfTextExtractor(reader);
@@ -212,7 +212,7 @@ public class BatchPdfPersistenceTest {
         assertTrue(text.toString().contains("NL0026008-LOT-20260930133357"));
         assertTrue(text.toString().contains("Tightness"));
         assertTrue(text.toString().contains("Tablet Checker"));
-        assertTrue(text.toString().contains("QA Approved At"));
+        assertTrue(text.toString().contains("Final Reviewed At"));
         assertTrue(text.toString().contains("Controlled Print Summary"));
     }
 
@@ -234,7 +234,7 @@ public class BatchPdfPersistenceTest {
     @DisplayName("Should serve existing stored PDF from dms_documents without regenerating")
     void testGetBatchPdfBytesServingExistingStoredDocument() {
         byte[] existingPdf = pdfGeneratorService.generateAndStoreBatchPdf(
-                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "PLNT-0001", "QA_APPROVER_01", "QA_APPROVER"
+                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "PLNT-0001", "FINAL_REVIEWER_01", "FINAL_REVIEWER"
         ).getPdfBytes();
         clearInvocations(mongoTemplate);
         String base64Content = Base64.getEncoder().encodeToString(existingPdf);
@@ -254,7 +254,7 @@ public class BatchPdfPersistenceTest {
                 .thenReturn(storedDoc);
 
         byte[] returnedBytes = iiotOperationsService.getBatchPdfBytes(
-                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "USER_01", "QA_APPROVER");
+                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "USER_01", "FINAL_REVIEWER");
 
         assertNotNull(returnedBytes);
         assertArrayEquals(existingPdf, returnedBytes);
@@ -271,7 +271,7 @@ public class BatchPdfPersistenceTest {
                 .thenReturn(null);
 
         byte[] returnedBytes = iiotOperationsService.getBatchPdfBytes(
-                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "USER_01", "QA_APPROVER");
+                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "USER_01", "FINAL_REVIEWER");
 
         assertNotNull(returnedBytes);
         assertTrue(returnedBytes.length >= 4);
@@ -288,7 +288,7 @@ public class BatchPdfPersistenceTest {
         assertThrows(IllegalArgumentException.class, () ->
             iiotOperationsService.controlledPrintBatchPdf(
                 "NL0026008", "01 of 05", "G5FBD", "   ", "validPassword",
-                "TNT-0001", "PLNT-0001", "USER_01", "QA_APPROVER"
+                "TNT-0001", "PLNT-0001", "USER_01", "FINAL_REVIEWER"
             )
         );
     }
@@ -303,7 +303,7 @@ public class BatchPdfPersistenceTest {
         assertThrows(BusinessException.class, () ->
             iiotOperationsService.controlledPrintBatchPdf(
                 "NL0026008", "01 of 05", "G5FBD", "Auditor Inspection Copy", "wrongPassword",
-                "TNT-0001", "PLNT-0001", "USER_01", "QA_APPROVER"
+                "TNT-0001", "PLNT-0001", "USER_01", "FINAL_REVIEWER"
             )
         );
     }
@@ -333,7 +333,7 @@ public class BatchPdfPersistenceTest {
 
         IiotOperationsService.ControlledPrintResult result = iiotOperationsService.controlledPrintBatchPdf(
                 "NL0026008", "01 of 05", "G5FBD", "Auditor Inspection Copy", "validPass123",
-                "TNT-0001", "PLNT-0001", "USER_01", "QA_APPROVER"
+                "TNT-0001", "PLNT-0001", "USER_01", "FINAL_REVIEWER"
         );
 
         assertNotNull(result);
@@ -404,7 +404,7 @@ public class BatchPdfPersistenceTest {
         // Execute print on BATCH-001
         IiotOperationsService.ControlledPrintResult resultA = iiotOperationsService.controlledPrintBatchPdf(
                 "BATCH-001", "01 of 05", "G5RMG", "QA Review Copy", "password123",
-                "TNT-0001", "PLNT-0001", "USER_QA", "QA_APPROVER"
+                "TNT-0001", "PLNT-0001", "USER_QA", "FINAL_REVIEWER"
         );
 
         // Assert BATCH-001 received increment to 6
@@ -468,7 +468,7 @@ public class BatchPdfPersistenceTest {
 
         IiotOperationsService.ControlledPrintResult result = iiotOperationsService.controlledPrintBatchPdf(
                 "BATCH-001", "01 of 05", "G5RMG", "Tenant 2 Audit Copy", "pass123",
-                "TNT-0002", "PLNT-0002", "USER_T2", "QA_APPROVER"
+                "TNT-0002", "PLNT-0002", "USER_T2", "FINAL_REVIEWER"
         );
 
         assertNotNull(result);
@@ -520,7 +520,7 @@ public class BatchPdfPersistenceTest {
         // Perform print for G5FBD
         IiotOperationsService.ControlledPrintResult result = iiotOperationsService.controlledPrintBatchPdf(
                 "NL0026008", "01 of 05", "G5FBD", "QA Inspection Copy", "validPass123",
-                "TNT-0001", "PLNT-0001", "QA_APPROVER_1", "QA_APPROVER"
+                "TNT-0001", "PLNT-0001", "FINAL_REVIEWER_1", "FINAL_REVIEWER"
         );
 
         assertNotNull(result);
@@ -563,7 +563,7 @@ public class BatchPdfPersistenceTest {
                 .thenReturn(summaryWithPrint);
 
         BatchPdfGeneratorService.PdfGenerationResult result = pdfGeneratorService.generateAndStoreBatchPdf(
-                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "PLNT-0001", "QA_APPROVER_01", "QA_APPROVER"
+                "NL0026008", "01 of 05", "G5FBD", "TNT-0001", "PLNT-0001", "FINAL_REVIEWER_01", "FINAL_REVIEWER"
         );
 
         assertNotNull(result);
@@ -590,7 +590,7 @@ public class BatchPdfPersistenceTest {
     @DisplayName("Workflow actions and Print Summary must never have orphan header when audit trail spans multiple pages")
     void testPdfWithManyAuditLogsWorkflowAndPrintSummaryNeverOrphaned() throws Exception {
         BatchPdfGeneratorService.PdfGenerationResult result = pdfGeneratorService.generateAndStoreBatchPdf(
-                "NL0026008", "01 of 05", "G5RMG", "TNT-0001", "PLNT-0001", "QA_APPROVER_01", "QA_APPROVER");
+                "NL0026008", "01 of 05", "G5RMG", "TNT-0001", "PLNT-0001", "FINAL_REVIEWER_01", "FINAL_REVIEWER");
 
         assertNotNull(result);
         assertNotNull(result.getPdfBytes());

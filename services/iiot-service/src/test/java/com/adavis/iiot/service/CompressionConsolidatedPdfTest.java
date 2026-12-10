@@ -78,7 +78,7 @@ class CompressionConsolidatedPdfTest {
         assertEquals(1, occurrences(output, "Shared batch alarm"));
         assertFalse(output.contains("Exclude this alarm"));
         for (String section : List.of("Tightness", "Tablet Checker", "WORKFLOW CHANGES SUMMARY", "Controlled Print Summary",
-                "actual-printer", "download-user", "QA APPROVED", "QA Approved At")) assertTrue(output.contains(section), section);
+                "actual-printer", "download-user", "QA APPROVED", "Final Reviewed At")) assertTrue(output.contains(section), section);
         ArgumentCaptor<Document> saved = ArgumentCaptor.forClass(Document.class);
         verify(mongo).save(saved.capture(), eq("dms_documents"));
         assertEquals("CONSOLIDATED", saved.getValue().get("lotNo"));

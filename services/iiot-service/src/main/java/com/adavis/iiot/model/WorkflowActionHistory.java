@@ -49,10 +49,15 @@ public class WorkflowActionHistory {
     private String performedBy;
     private String performerName;
     private String performerRole;
+    private String signerTitle;
     private String comments;
     private String justification;
     private Boolean esignatureVerified;
     private String esignatureReason;
+    private String legalStatement;
+    private String stageSnapshotHash;
+    private String clientIp;
+    private String userAgent;
     private String tenantId;
     private String plantId;
     private Instant timestamp;
@@ -82,10 +87,15 @@ public class WorkflowActionHistory {
         private String performedBy;
         private String performerName;
         private String performerRole;
+        private String signerTitle;
         private String comments;
         private String justification;
         private Boolean esignatureVerified;
         private String esignatureReason;
+        private String legalStatement;
+        private String stageSnapshotHash;
+        private String clientIp;
+        private String userAgent;
         private String tenantId;
         private String plantId;
         private Instant timestamp;
@@ -108,10 +118,15 @@ public class WorkflowActionHistory {
         public WorkflowActionHistoryBuilder performedBy(String v) { this.performedBy = v; return this; }
         public WorkflowActionHistoryBuilder performerName(String v) { this.performerName = v; return this; }
         public WorkflowActionHistoryBuilder performerRole(String v) { this.performerRole = v; return this; }
+        public WorkflowActionHistoryBuilder signerTitle(String v) { this.signerTitle = v; return this; }
         public WorkflowActionHistoryBuilder comments(String v) { this.comments = v; return this; }
         public WorkflowActionHistoryBuilder justification(String v) { this.justification = v; return this; }
         public WorkflowActionHistoryBuilder esignatureVerified(Boolean v) { this.esignatureVerified = v; return this; }
         public WorkflowActionHistoryBuilder esignatureReason(String v) { this.esignatureReason = v; return this; }
+        public WorkflowActionHistoryBuilder legalStatement(String v) { this.legalStatement = v; return this; }
+        public WorkflowActionHistoryBuilder stageSnapshotHash(String v) { this.stageSnapshotHash = v; return this; }
+        public WorkflowActionHistoryBuilder clientIp(String v) { this.clientIp = v; return this; }
+        public WorkflowActionHistoryBuilder userAgent(String v) { this.userAgent = v; return this; }
         public WorkflowActionHistoryBuilder tenantId(String v) { this.tenantId = v; return this; }
         public WorkflowActionHistoryBuilder plantId(String v) { this.plantId = v; return this; }
         public WorkflowActionHistoryBuilder timestamp(Instant v) { this.timestamp = v; return this; }
@@ -136,10 +151,15 @@ public class WorkflowActionHistory {
             h.performedBy = this.performedBy;
             h.performerName = this.performerName;
             h.performerRole = this.performerRole;
+            h.signerTitle = this.signerTitle;
             h.comments = this.comments;
             h.justification = this.justification;
             h.esignatureVerified = this.esignatureVerified;
             h.esignatureReason = this.esignatureReason;
+            h.legalStatement = this.legalStatement;
+            h.stageSnapshotHash = this.stageSnapshotHash;
+            h.clientIp = this.clientIp;
+            h.userAgent = this.userAgent;
             h.tenantId = this.tenantId;
             h.plantId = this.plantId;
             h.timestamp = this.timestamp;
@@ -183,6 +203,8 @@ public class WorkflowActionHistory {
     public void setPerformerName(String performerName) { this.performerName = performerName; }
     public String getPerformerRole() { return performerRole; }
     public void setPerformerRole(String performerRole) { this.performerRole = performerRole; }
+    public String getSignerTitle() { return signerTitle; }
+    public void setSignerTitle(String signerTitle) { this.signerTitle = signerTitle; }
     public String getComments() { return comments; }
     public void setComments(String comments) { this.comments = comments; }
     public String getJustification() { return justification; }
@@ -191,6 +213,14 @@ public class WorkflowActionHistory {
     public void setEsignatureVerified(Boolean esignatureVerified) { this.esignatureVerified = esignatureVerified; }
     public String getEsignatureReason() { return esignatureReason; }
     public void setEsignatureReason(String esignatureReason) { this.esignatureReason = esignatureReason; }
+    public String getLegalStatement() { return legalStatement; }
+    public void setLegalStatement(String legalStatement) { this.legalStatement = legalStatement; }
+    public String getStageSnapshotHash() { return stageSnapshotHash; }
+    public void setStageSnapshotHash(String stageSnapshotHash) { this.stageSnapshotHash = stageSnapshotHash; }
+    public String getClientIp() { return clientIp; }
+    public void setClientIp(String clientIp) { this.clientIp = clientIp; }
+    public String getUserAgent() { return userAgent; }
+    public void setUserAgent(String userAgent) { this.userAgent = userAgent; }
     public String getTenantId() { return tenantId; }
     public void setTenantId(String tenantId) { this.tenantId = tenantId; }
     public String getPlantId() { return plantId; }

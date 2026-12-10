@@ -32,7 +32,7 @@ public class IiotPrintAuthorizationTest {
 
     private static final String TENANT_ID = "TNT-0001";
     private static final String PLANT_ID = "PLNT-0001";
-    private static final String QA_USER = "QA_APPROVER_01";
+    private static final String QA_USER = "FINAL_REVIEWER_01";
     private static final String OPERATOR_USER = "OPERATOR_01";
 
     @Test
@@ -83,7 +83,7 @@ public class IiotPrintAuthorizationTest {
                 argThat(q -> q != null && q.toString().contains("ROLE")), eq(Document.class), eq("mdm_print_permissions"));
 
         PrintAuthorizationEvaluator.AuthorizationResult result = evaluator.checkAndAuditAccess(
-                TENANT_ID, PLANT_ID, QA_USER, "QA Approver",
+                TENANT_ID, PLANT_ID, QA_USER, "Final Reviewer",
                 "IIOT", "BATCH_DOSSIER", "VIEW", "BATCH-001", null, "Preview report"
         );
 
@@ -155,7 +155,7 @@ public class IiotPrintAuthorizationTest {
                 argThat(q -> q != null && q.toString().contains("USER")), eq(Document.class), eq("mdm_print_permissions"));
 
         PrintAuthorizationEvaluator.AuthorizationResult result = evaluator.checkAndAuditAccess(
-                TENANT_ID, PLANT_ID, QA_USER, "QA Approver",
+                TENANT_ID, PLANT_ID, QA_USER, "Final Reviewer",
                 "IIOT", "BATCH_DOSSIER", "PRINT", "BATCH-001", 1, "Print attempt"
         );
 

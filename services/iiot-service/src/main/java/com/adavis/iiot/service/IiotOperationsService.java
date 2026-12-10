@@ -1698,6 +1698,27 @@ public class IiotOperationsService {
         } else {
             enrichRootPrintHistory(summary, batchNo);
         }
+
+        // Attach authoritative recipe sections from iiot_batch_recipes if available
+        if (summary.get("recipeSections") == null && mongoTemplate.collectionExists("iiot_batch_recipes")) {
+            try {
+                String eq = summary.getString("equipmentCode");
+                if (eq == null || eq.isBlank()) eq = summary.getString("equipmentId");
+                Query rq = new Query(Criteria.where("batchNo").is(batchNo));
+                if (eq != null && !eq.isBlank()) {
+                    rq.addCriteria(new Criteria().orOperator(
+                            Criteria.where("equipmentCode").is(eq),
+                            Criteria.where("equipmentId").is(eq)
+                    ));
+                }
+                Document recipeDoc = mongoTemplate.findOne(rq, Document.class, "iiot_batch_recipes");
+                if (recipeDoc != null && recipeDoc.get("sections") instanceof List<?> sections && !sections.isEmpty()) {
+                    summary.put("recipeSections", sections);
+                }
+            } catch (Exception ex) {
+                log.debug("Optional iiot_batch_recipes attach skipped for batch={}: {}", batchNo, ex.getMessage());
+            }
+        }
     }
 
     private void enrichStagePrintHistory(String batchNo, Document stageDoc, String eqCode) {
@@ -1725,7 +1746,7 @@ public class IiotOperationsService {
                     p.put("equipmentCode", eqCode);
                     p.put("printedBy", a.getString("performedBy") != null ? a.getString("performedBy") : a.getString("userName"));
                     p.put("printedUserId", a.getString("userId"));
-                    p.put("userRole", a.getString("userRole") != null ? a.getString("userRole") : "QA Reviewer");
+                    p.put("userRole", a.getString("userRole") != null ? a.getString("userRole") : "-");
                     p.put("printedAt", a.get("timestamp") != null ? a.get("timestamp") : a.get("createdAt"));
                     p.put("reason", a.getString("reason") != null ? a.getString("reason") : a.getString("comments"));
                     p.put("regulatoryStatement", a.getString("regulatoryStatement") != null ? a.getString("regulatoryStatement") : "21 CFR Part 11 / EU Annex 11 compliant print authorization.");
@@ -1764,7 +1785,7 @@ public class IiotOperationsService {
                 p.put("batchNo", batchNo);
                 p.put("printedBy", a.getString("performedBy") != null ? a.getString("performedBy") : a.getString("userName"));
                 p.put("printedUserId", a.getString("userId"));
-                p.put("userRole", a.getString("userRole") != null ? a.getString("userRole") : "QA Reviewer");
+                p.put("userRole", a.getString("userRole") != null ? a.getString("userRole") : "-");
                 p.put("printedAt", a.get("timestamp") != null ? a.get("timestamp") : a.get("createdAt"));
                 p.put("reason", a.getString("reason") != null ? a.getString("reason") : a.getString("comments"));
                 p.put("regulatoryStatement", a.getString("regulatoryStatement") != null ? a.getString("regulatoryStatement") : "21 CFR Part 11 / EU Annex 11 compliant print authorization.");
@@ -1776,7 +1797,7 @@ public class IiotOperationsService {
                 fallback.put("batchNo", batchNo);
                 fallback.put("printedBy", summary.getString("lastPrintedBy"));
                 fallback.put("printedUserId", summary.getString("lastPrintedUserId"));
-                fallback.put("userRole", "QA Reviewer");
+                fallback.put("userRole", "-");
                 fallback.put("printedAt", summary.get("lastPrintedAt"));
                 fallback.put("reason", summary.getString("lastPrintReason"));
                 fallback.put("regulatoryStatement", "21 CFR Part 11 / EU Annex 11 compliant print authorization.");
@@ -1965,18 +1986,19 @@ public class IiotOperationsService {
             dynamicWorkflowEngine.verifyEsignature(effectiveUserId, password, "PRINT_BATCH_DOSSIER_PDF", effectiveTenantId);
         }
 
-        // Resolve authoritative display name
+        // Resolve authoritative display name & role
         String displayName = effectiveUserId;
+        Document authUserDoc = null;
         try {
             Query uQuery = new Query(new Criteria().orOperator(
-                    Criteria.where("userId").regex("^" + effectiveUserId + "$", "i"),
-                    Criteria.where("username").regex("^" + effectiveUserId + "$", "i"),
-                    Criteria.where("email").regex("^" + effectiveUserId + "$", "i")
+                    Criteria.where("userId").regex("^" + java.util.regex.Pattern.quote(effectiveUserId) + "$", "i"),
+                    Criteria.where("username").regex("^" + java.util.regex.Pattern.quote(effectiveUserId) + "$", "i"),
+                    Criteria.where("email").regex("^" + java.util.regex.Pattern.quote(effectiveUserId) + "$", "i")
             ));
-            Document userDoc = mongoTemplate.findOne(uQuery, Document.class, "auth_users");
-            if (userDoc != null) {
-                String fn = userDoc.getString("fullName");
-                String un = userDoc.getString("username");
+            authUserDoc = mongoTemplate.findOne(uQuery, Document.class, "auth_users");
+            if (authUserDoc != null) {
+                String fn = authUserDoc.getString("fullName");
+                String un = authUserDoc.getString("username");
                 if (fn != null && !fn.isBlank()) {
                     displayName = fn;
                 } else if (un != null && !un.isBlank()) {
@@ -1984,6 +2006,10 @@ public class IiotOperationsService {
                 }
             }
         } catch (Exception ignored) {}
+        String canonicalUserId = (authUserDoc != null && authUserDoc.getString("userId") != null && !authUserDoc.getString("userId").isBlank())
+                ? authUserDoc.getString("userId")
+                : effectiveUserId;
+        String effectiveUserRole = resolveAuthoritativeUserRole(canonicalUserId, authUserDoc, userRole);
 
         // Resolve batch summary context
         Query query = new Query();
@@ -2130,7 +2156,7 @@ public class IiotOperationsService {
             historyEntry.put("equipmentCode", effectiveEq);
             historyEntry.put("printedBy", displayName);
             historyEntry.put("printedUserId", effectiveUserId);
-            historyEntry.put("userRole", userRole != null && !userRole.isBlank() ? userRole : "QA Reviewer");
+            historyEntry.put("userRole", effectiveUserRole);
             historyEntry.put("printedAt", serverNow);
             historyEntry.put("reason", trimmedReason);
             historyEntry.put("regulatoryStatement", "Legally binding print authorization.");
@@ -2174,7 +2200,7 @@ public class IiotOperationsService {
             historyEntry.put("equipmentCode", effectiveEq);
             historyEntry.put("printedBy", displayName);
             historyEntry.put("printedUserId", effectiveUserId);
-            historyEntry.put("userRole", userRole != null && !userRole.isBlank() ? userRole : "QA Reviewer");
+            historyEntry.put("userRole", effectiveUserRole);
             historyEntry.put("printedAt", serverNow);
             historyEntry.put("reason", trimmedReason);
             historyEntry.put("regulatoryStatement", "Legally binding print authorization.");
@@ -2204,7 +2230,7 @@ public class IiotOperationsService {
         auditEvent.put("userId", effectiveUserId);
         auditEvent.put("userName", displayName);
         auditEvent.put("performedBy", displayName);
-        auditEvent.put("userRole", userRole != null && !userRole.isBlank() ? userRole : "USER");
+        auditEvent.put("userRole", effectiveUserRole);
         auditEvent.put("reason", trimmedReason);
         auditEvent.put("comments", "Controlled GxP PDF Printed: " + trimmedReason);
         auditEvent.put("timestamp", serverNow);
@@ -2223,7 +2249,7 @@ public class IiotOperationsService {
         byte[] pdfBytes = null;
         try {
             BatchPdfGeneratorService.PdfGenerationResult res = batchPdfGeneratorService.generateAndStoreBatchPdf(
-                    canonicalBatchNo, effectiveLot, effectiveEq, effectiveTenantId, effectivePlantId, effectiveUserId, userRole);
+                    canonicalBatchNo, effectiveLot, effectiveEq, effectiveTenantId, effectivePlantId, effectiveUserId, effectiveUserRole);
             if (res != null && res.getPdfBytes() != null && res.getPdfBytes().length > 0) {
                 pdfBytes = res.getPdfBytes();
             }
@@ -2248,6 +2274,99 @@ public class IiotOperationsService {
         }
 
         return new ControlledPrintResult(pdfBytes, updatedPrintCount, displayName, serverNow, trimmedReason);
+    }
+
+    private String resolveAuthoritativeUserRole(String userId, Document authUserDoc, String fallbackRole) {
+        try {
+            if (userId != null && !userId.isBlank() && !"SYSTEM".equalsIgnoreCase(userId)) {
+                Query userAssignQuery = new Query(new Criteria().orOperator(
+                        Criteria.where("userId").regex("^" + java.util.regex.Pattern.quote(userId.trim()) + "$", "i"),
+                        Criteria.where("userId").is(userId.trim())
+                ).and("isActive").is(true));
+                List<Document> userAssignments = mongoTemplate.find(userAssignQuery, Document.class, "mdm_user_group_assignments");
+                java.util.Set<String> groupIds = new java.util.LinkedHashSet<>();
+                for (Document doc : userAssignments) {
+                    String gid = doc.getString("groupId");
+                    if (gid != null && !gid.isBlank()) groupIds.add(gid);
+                }
+                if (!groupIds.isEmpty()) {
+                    Query roleAssignQuery = new Query(Criteria.where("groupId").in(groupIds).and("isActive").is(true));
+                    List<Document> roleAssignments = mongoTemplate.find(roleAssignQuery, Document.class, "mdm_role_assignments");
+                    java.util.Set<String> roleIds = new java.util.LinkedHashSet<>();
+                    for (Document doc : roleAssignments) {
+                        String rid = doc.getString("roleId");
+                        if (rid != null && !rid.isBlank()) roleIds.add(rid);
+                    }
+                    if (!roleIds.isEmpty()) {
+                        List<Document> roleDocs = mongoTemplate.find(
+                                new Query(Criteria.where("roleId").in(roleIds)),
+                                Document.class,
+                                "mdm_roles"
+                        );
+                        List<String> roleNames = new ArrayList<>();
+                        for (Document r : roleDocs) {
+                            String rn = r.getString("roleName");
+                            if (rn == null || rn.isBlank()) rn = r.getString("name");
+                            if (rn == null || rn.isBlank()) rn = formatRoleDisplayName(r.getString("roleId"));
+                            if (rn != null && !rn.isBlank() && !roleNames.contains(rn)) {
+                                roleNames.add(rn);
+                            }
+                        }
+                        if (!roleNames.isEmpty()) {
+                            return String.join(", ", roleNames);
+                        }
+                        return formatRoleDisplayName(roleIds.iterator().next());
+                    }
+                }
+
+                Document profile = mongoTemplate.findOne(
+                        new Query(Criteria.where("userId").regex("^" + java.util.regex.Pattern.quote(userId.trim()) + "$", "i")),
+                        Document.class,
+                        "mdm_user_profiles"
+                );
+                if (profile != null) {
+                    String title = profile.getString("title");
+                    if (title != null && !title.isBlank()) {
+                        return title.trim();
+                    }
+                }
+            }
+
+            if (authUserDoc != null) {
+                String role = authUserDoc.getString("role");
+                if (role != null && !role.isBlank()) {
+                    return formatRoleDisplayName(role);
+                }
+            }
+        } catch (Exception ex) {
+            log.debug("Could not resolve authoritative role for user={}: {}", userId, ex.getMessage());
+        }
+
+        if (fallbackRole != null && !fallbackRole.isBlank()) {
+            return formatRoleDisplayName(fallbackRole);
+        }
+        return "Authorized User";
+    }
+
+    private String formatRoleDisplayName(String rawRole) {
+        if (rawRole == null || rawRole.isBlank()) return "Authorized User";
+        String trimmed = rawRole.trim();
+        String upper = trimmed.toUpperCase(Locale.ROOT);
+        if (upper.equals("FINAL_REVIEWER")) return "Final Reviewer";
+        if (upper.equals("QA_REVIEWER")) return "QA Reviewer";
+        if (upper.equals("SUPER_ADMIN")) return "Super Admin";
+        if (upper.equals("IT_ADMIN")) return "IT Administrator";
+        if (upper.equals("PRODUCTION_OPERATOR") || upper.equals("OPERATOR")) return "Production Operator";
+        if (upper.equals("SHIFT_SUPERVISOR") || upper.equals("SUPERVISOR")) return "Shift Supervisor";
+        if (!trimmed.contains("_")) return trimmed;
+        String[] parts = trimmed.toLowerCase(Locale.ROOT).split("_+");
+        StringBuilder sb = new StringBuilder();
+        for (String part : parts) {
+            if (part.isEmpty()) continue;
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        }
+        return sb.length() > 0 ? sb.toString() : trimmed;
     }
 
     public Map<String, Object> updateBatchSummaryApproval(Map<String, Object> request) {
@@ -2315,7 +2434,7 @@ public class IiotOperationsService {
                     } else {
                     try {
                         BatchPdfGeneratorService.PdfGenerationResult pdfRes = batchPdfGeneratorService.generateAndStoreBatchPdf(
-                                batchNo, lotNo, equipmentCode, stringValue(summary.get("tenantId")), stringValue(summary.get("plantId")), approvedBy, "QA_APPROVER");
+                                batchNo, lotNo, equipmentCode, stringValue(summary.get("tenantId")), stringValue(summary.get("plantId")), approvedBy, "FINAL_REVIEWER");
                         approval.put("pdfDocumentId", pdfRes.getDocumentId());
                         approval.put("pdfStoragePath", pdfRes.getStoragePath());
                         approval.put("pdfSha256Checksum", pdfRes.getSha256Checksum());
@@ -2903,7 +3022,27 @@ public class IiotOperationsService {
                                                                 String equipmentId,
                                                                 String category) {
         Query query = new Query();
-        applyEquipmentCriteria(query, equipmentId);
+        List<Criteria> andCriteria = new ArrayList<>();
+        if (equipmentId != null && !equipmentId.isBlank()) {
+            andCriteria.add(new Criteria().orOperator(
+                    Criteria.where("meta.equipmentId").is(equipmentId),
+                    Criteria.where("meta.equipmentCode").is(equipmentId),
+                    Criteria.where("meta.equipment_code").is(equipmentId),
+                    Criteria.where("equipmentId").is(equipmentId),
+                    Criteria.where("equipmentCode").is(equipmentId)
+            ));
+        }
+        String batchNo = stringValue(filter.get("batchNo"));
+        if (batchNo != null && !batchNo.isBlank()) {
+            andCriteria.add(new Criteria().orOperator(
+                    Criteria.where("meta.batchNo").is(batchNo),
+                    Criteria.where("batchNo").is(batchNo),
+                    Criteria.where("batch_no").is(batchNo)
+            ));
+        }
+        if (!andCriteria.isEmpty()) {
+            query.addCriteria(new Criteria().andOperator(andCriteria.toArray(new Criteria[0])));
+        }
         applyDateRangeCriteria(query, filter, "event_time", "fromDate", "toDate");
         int limit = toInteger(filter.get("limit"), 1000, 10000);
         int offset = toNonNegativeInteger(filter.get("offset"));
@@ -3627,6 +3766,16 @@ public class IiotOperationsService {
         if (mongoTemplate.collectionExists(perEquipmentPreferred)) {
             return perEquipmentPreferred;
         }
+        if (equipmentId != null && !equipmentId.isBlank()) {
+            String exactEq = preferredCollection + equipmentId.trim().toUpperCase(Locale.ROOT);
+            if (mongoTemplate.collectionExists(exactEq)) {
+                return exactEq;
+            }
+            String strippedEq = preferredCollection + equipmentId.trim().replaceAll("[^A-Za-z0-9]", "").toUpperCase(Locale.ROOT);
+            if (mongoTemplate.collectionExists(strippedEq)) {
+                return strippedEq;
+            }
+        }
         if (mongoTemplate.collectionExists(preferredCollection)) {
             return preferredCollection;
         }
@@ -3712,7 +3861,6 @@ public class IiotOperationsService {
             return;
         }
 
-        List<Criteria> orBranches = new ArrayList<>();
         Criteria primaryCrit = Criteria.where(field);
         if (from != null) {
             primaryCrit = primaryCrit.gte(Date.from(from));
@@ -3720,22 +3868,7 @@ public class IiotOperationsService {
         if (to != null) {
             primaryCrit = primaryCrit.lte(Date.from(to));
         }
-        orBranches.add(primaryCrit);
-
-        String fromText = stringValue(filter.get(fromKey));
-        String toText = stringValue(filter.get(toKey));
-        if (fromText != null || toText != null) {
-            Criteria dtCrit = Criteria.where("dt");
-            if (fromText != null && !fromText.isBlank()) {
-                dtCrit = dtCrit.gte(fromText.trim().replace(" ", "T"));
-            }
-            if (toText != null && !toText.isBlank()) {
-                dtCrit = dtCrit.lte(toText.trim().replace(" ", "T") + "Z");
-            }
-            orBranches.add(dtCrit);
-        }
-
-        query.addCriteria(new Criteria().orOperator(orBranches.toArray(new Criteria[0])));
+        query.addCriteria(primaryCrit);
     }
 
     private Instant parseInstantSafe(Object value) {

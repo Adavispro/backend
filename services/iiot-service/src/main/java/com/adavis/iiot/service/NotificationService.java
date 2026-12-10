@@ -85,7 +85,7 @@ public class NotificationService {
                     message = String.format("Batch %s (Lot: %s, Stage: %s) verified by QA Reviewer %s and awaiting release approval.",
                             batchNo, lotNo != null ? lotNo : "-", equipmentCode != null ? equipmentCode : "-", actorUserId);
                     severity = "INFO";
-                    if (assignedRole == null) assignedRole = "QA_APPROVER";
+                    if (assignedRole == null) assignedRole = "FINAL_REVIEWER";
                     if (assignedTo != null && !assignedTo.isBlank()) {
                         assignmentScope = "USER";
                         deepLink = String.format("/iiot/my-actions?batchNo=%s&equipmentCode=%s", encode(batchNo), encode(equipmentCode));
@@ -160,7 +160,7 @@ public class NotificationService {
                     assignmentScope = "GROUP";
                     deepLink = String.format("/iiot/pending-reports?batchNo=%s", encode(batchNo));
                     recipients = recipientResolver.resolveUsersByRoleCodes(
-                            Set.of("QA_APPROVER", "SHIFT_SUPERVISOR", "PLATFORM_SUPER_ADMIN"),
+                            Set.of("FINAL_REVIEWER", "SHIFT_SUPERVISOR", "PLATFORM_SUPER_ADMIN"),
                             effectiveTenantId, effectivePlantId, actorUserId);
                     break;
 

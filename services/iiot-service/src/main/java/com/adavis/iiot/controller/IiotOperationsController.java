@@ -23,6 +23,7 @@ import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import jakarta.servlet.http.HttpServletRequest;
 
 import com.adavis.common.exception.BusinessException;
 import com.adavis.security.JwtTokenProvider;
@@ -587,7 +588,8 @@ public class IiotOperationsController {
             @RequestHeader(value = "X-User-Role", required = false) String headerUserRole,
             @RequestHeader(value = "X-Tenant-Id", required = false) String headerTenantId,
             @RequestHeader(value = "Authorization", required = false) String authHeader,
-            @RequestBody DynamicWorkflowEngine.ActionExecutionRequest request) {
+            @RequestBody DynamicWorkflowEngine.ActionExecutionRequest request,
+            HttpServletRequest httpRequest) {
 
         String userId = headerUserId;
         if ((userId == null || userId.isBlank()) && authHeader != null && authHeader.startsWith("Bearer ")) {
@@ -610,6 +612,13 @@ public class IiotOperationsController {
             request.setTenantId(headerTenantId);
         }
 
+        if (request.getClientIp() == null || request.getClientIp().isBlank()) {
+            request.setClientIp(extractClientIp(httpRequest));
+        }
+        if (request.getUserAgent() == null || request.getUserAgent().isBlank()) {
+            request.setUserAgent(httpRequest != null ? httpRequest.getHeader("User-Agent") : "Unknown");
+        }
+
         Map<String, Object> result = dynamicWorkflowEngine.executeAction(request);
         return ResponseEntity.ok(ApiResponse.success("Workflow action executed successfully", result));
     }
@@ -621,7 +630,8 @@ public class IiotOperationsController {
             @RequestHeader(value = "X-Tenant-Id", required = false) String headerTenantId,
             @RequestHeader(value = "X-Plant-Id", required = false) String headerPlantId,
             @RequestHeader(value = "Authorization", required = false) String authHeader,
-            @RequestBody DynamicWorkflowEngine.BulkActionExecutionRequest request) {
+            @RequestBody DynamicWorkflowEngine.BulkActionExecutionRequest request,
+            HttpServletRequest httpRequest) {
 
         String userId = headerUserId;
         if ((userId == null || userId.isBlank()) && authHeader != null && authHeader.startsWith("Bearer ")) {
@@ -647,8 +657,29 @@ public class IiotOperationsController {
             request.setPlantId(headerPlantId);
         }
 
+        if (request.getClientIp() == null || request.getClientIp().isBlank()) {
+            request.setClientIp(extractClientIp(httpRequest));
+        }
+        if (request.getUserAgent() == null || request.getUserAgent().isBlank()) {
+            request.setUserAgent(httpRequest != null ? httpRequest.getHeader("User-Agent") : "Unknown");
+        }
+
         DynamicWorkflowEngine.BulkExecutionResult result = dynamicWorkflowEngine.executeBulkAction(request);
         return ResponseEntity.ok(ApiResponse.success("Bulk workflow action executed", result));
+    }
+
+    private String extractClientIp(HttpServletRequest httpRequest) {
+        if (httpRequest == null) return "127.0.0.1";
+        String ip = httpRequest.getHeader("X-Forwarded-For");
+        if (ip == null || ip.isBlank() || "unknown".equalsIgnoreCase(ip)) {
+            ip = httpRequest.getHeader("X-Real-IP");
+        }
+        if (ip == null || ip.isBlank() || "unknown".equalsIgnoreCase(ip)) {
+            ip = httpRequest.getRemoteAddr();
+        } else if (ip.contains(",")) {
+            ip = ip.split(",")[0].trim();
+        }
+        return ip != null ? ip : "127.0.0.1";
     }
 
     @GetMapping("/workflow/dashboard-counts")

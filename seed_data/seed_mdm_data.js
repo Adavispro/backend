@@ -1562,41 +1562,41 @@ var operationalUsersSeed = [
         groupId: 'GRP-0016'
     },
 
-    // --- QA APPROVERS (QA_APPROVER_GROUP) ---
+    // --- FINAL REVIEWERS (FINAL_REVIEWER_GROUP) ---
     {
-        userId: 'QA_APPROVER_1',
-        username: 'qa_approver_1',
-        email: 'qa_approver_1@adavis.com',
+        userId: 'FINAL_REVIEWER_1',
+        username: 'final_reviewer_1',
+        email: 'final_reviewer_1@adavis.com',
         userTrackId: 'USR-0009',
         empId: 'EMP-00301',
-        firstName: 'QA',
-        lastName: 'Approver 1',
+        firstName: 'Final',
+        lastName: 'Reviewer 1',
         phoneNumber: '+91-9876543211',
-        title: 'QA Approver',
+        title: 'Final Reviewer',
         groupId: 'GRP-0017'
     },
     {
-        userId: 'QA_APPROVER_2',
-        username: 'qa_approver_2',
-        email: 'qa_approver_2@adavis.com',
+        userId: 'FINAL_REVIEWER_2',
+        username: 'final_reviewer_2',
+        email: 'final_reviewer_2@adavis.com',
         userTrackId: 'USR-0010',
         empId: 'EMP-00302',
-        firstName: 'QA',
-        lastName: 'Approver 2',
+        firstName: 'Final',
+        lastName: 'Reviewer 2',
         phoneNumber: '+91-9876543219',
-        title: 'QA Approver',
+        title: 'Final Reviewer',
         groupId: 'GRP-0017'
     },
     {
-        userId: 'QA_APPROVER_3',
-        username: 'qa_approver_3',
-        email: 'qa_approver_3@adavis.com',
+        userId: 'FINAL_REVIEWER_3',
+        username: 'final_reviewer_3',
+        email: 'final_reviewer_3@adavis.com',
         userTrackId: 'USR-0011',
         empId: 'EMP-00303',
-        firstName: 'QA',
-        lastName: 'Approver 3',
+        firstName: 'Final',
+        lastName: 'Reviewer 3',
         phoneNumber: '+91-9876543220',
-        title: 'QA Approver',
+        title: 'Final Reviewer',
         groupId: 'GRP-0017'
     }
 ];
@@ -1850,9 +1850,9 @@ var roleSeed = [
     {
         roleId: 'ROLE-0017',
         tenantId: 'TNT-0001',
-        roleName: 'QA Approver',
-        description: 'QA Approver',
-        roleCode: 'QA_APPROVER',
+        roleName: 'Final Reviewer',
+        description: 'Final Reviewer',
+        roleCode: 'FINAL_REVIEWER',
         isActive: true,
         createdAt: ISODate('2026-01-20T10:30:00Z')
     }
@@ -1863,7 +1863,7 @@ var superAdminRole = db.mdm_roles.findOne({ tenantId: 'TNT-0001', roleCode: 'SUP
 var itAdminRole = db.mdm_roles.findOne({ tenantId: 'TNT-0001', roleCode: 'IT_ADMIN' });
 var productionOperatorRole = db.mdm_roles.findOne({ tenantId: 'TNT-0001', roleCode: 'PRODUCTION_OPERATOR' });
 var productionReviewerRole = db.mdm_roles.findOne({ tenantId: 'TNT-0001', roleCode: 'PRODUCTION_REVIEWER' });
-var qaApproverRole = db.mdm_roles.findOne({ tenantId: 'TNT-0001', roleCode: 'QA_APPROVER' });
+var finalReviewerRole = db.mdm_roles.findOne({ tenantId: 'TNT-0001', roleCode: 'FINAL_REVIEWER' });
 var shiftSupervisorRole = db.mdm_roles.findOne({ tenantId: 'TNT-0001', roleCode: 'SHIFT_SUPERVISOR' });
 
 var superAdminRoleId = superAdminRole && superAdminRole.roleId ? superAdminRole.roleId : 'ROLE-0001';
@@ -1871,7 +1871,7 @@ var itAdminRoleId = itAdminRole && itAdminRole.roleId ? itAdminRole.roleId : 'RO
 var productionOperatorRoleId = productionOperatorRole && productionOperatorRole.roleId ? productionOperatorRole.roleId : 'ROLE-0008';
 var shiftSupervisorRoleId = shiftSupervisorRole && shiftSupervisorRole.roleId ? shiftSupervisorRole.roleId : 'ROLE-0009';
 var productionReviewerRoleId = productionReviewerRole && productionReviewerRole.roleId ? productionReviewerRole.roleId : 'ROLE-0016';
-var qaApproverRoleId = qaApproverRole && qaApproverRole.roleId ? qaApproverRole.roleId : 'ROLE-0017';
+var finalReviewerRoleId = finalReviewerRole && finalReviewerRole.roleId ? finalReviewerRole.roleId : 'ROLE-0017';
 
 var groupSeed = [
     {
@@ -1994,9 +1994,9 @@ var groupSeed = [
     {
         groupId: 'GRP-0017',
         tenantId: 'TNT-0001',
-        groupName: 'QA Approver Group',
-        description: 'QA Approver Group',
-        groupCode: 'QA_APPROVER_GROUP',
+        groupName: 'Final Reviewer Group',
+        description: 'Final Reviewer Group',
+        groupCode: 'FINAL_REVIEWER_GROUP',
         isActive: true,
         createdAt: ISODate('2026-01-20T11:00:00Z')
     }
@@ -2007,7 +2007,7 @@ var platformAdminGroup = db.mdm_user_groups.findOne({ tenantId: 'TNT-0001', grou
 var itAdminGroup = db.mdm_user_groups.findOne({ tenantId: 'TNT-0001', groupCode: 'IT_ADMIN' });
 var productionOperatorGroup = db.mdm_user_groups.findOne({ tenantId: 'TNT-0001', groupCode: 'PRODUCTION_OPERATOR_GROUP' });
 var productionReviewerGroup = db.mdm_user_groups.findOne({ tenantId: 'TNT-0001', groupCode: 'PRODUCTION_REVIEWER_GROUP' });
-var qaApproverGroup = db.mdm_user_groups.findOne({ tenantId: 'TNT-0001', groupCode: 'QA_APPROVER_GROUP' });
+var finalReviewerGroup = db.mdm_user_groups.findOne({ tenantId: 'TNT-0001', groupCode: 'FINAL_REVIEWER_GROUP' });
 var shiftSupervisorGroup = db.mdm_user_groups.findOne({ tenantId: 'TNT-0001', groupCode: 'SHIFT_SUPERVISOR' });
 
 var platformAdminGroupId = platformAdminGroup && platformAdminGroup.groupId ? platformAdminGroup.groupId : 'GRP-0001';
@@ -2015,7 +2015,7 @@ var itAdminGroupId = itAdminGroup && itAdminGroup.groupId ? itAdminGroup.groupId
 var productionOperatorGroupId = productionOperatorGroup && productionOperatorGroup.groupId ? productionOperatorGroup.groupId : 'GRP-0011';
 var shiftSupervisorGroupId = shiftSupervisorGroup && shiftSupervisorGroup.groupId ? shiftSupervisorGroup.groupId : 'GRP-0012';
 var productionReviewerGroupId = productionReviewerGroup && productionReviewerGroup.groupId ? productionReviewerGroup.groupId : 'GRP-0016';
-var qaApproverGroupId = qaApproverGroup && qaApproverGroup.groupId ? qaApproverGroup.groupId : 'GRP-0017';
+var finalReviewerGroupId = finalReviewerGroup && finalReviewerGroup.groupId ? finalReviewerGroup.groupId : 'GRP-0017';
 
 var moduleSeed = [
     { moduleId: 'MOD-0001', moduleCode: 'MOD-MDM', moduleName: 'Master Data Management', displayOrder: 1, isActive: true },
@@ -2258,9 +2258,9 @@ upsertOne('mdm_role_permissions', { roleId: productionReviewerRoleId, moduleId: 
     ]
 });
 
-upsertOne('mdm_role_permissions', { roleId: qaApproverRoleId, moduleId: 'MOD-0002', version: 1 }, {
+upsertOne('mdm_role_permissions', { roleId: finalReviewerRoleId, moduleId: 'MOD-0002', version: 1 }, {
     tenantId: 'TNT-0001',
-    roleId: qaApproverRoleId,
+    roleId: finalReviewerRoleId,
     moduleId: 'MOD-0002',
     version: 1,
     isActive: true,
@@ -2478,7 +2478,7 @@ var workflowStages = [
         stageCode: 'APPROVAL',
         stageName: 'Final QA Approval',
         sequence: 3,
-        assignedRole: 'QA_APPROVER',
+        assignedRole: 'FINAL_REVIEWER',
         stageType: 'FINAL',
         entryStatus: 'REVIEWER_REVIEWED',
         exitStatus: 'APPROVED',
@@ -2541,7 +2541,7 @@ var workflowActions = [
         actionName: 'Approve',
         displayName: 'Approve',
         actionType: 'APPROVE',
-        applicableRole: 'QA_APPROVER',
+        applicableRole: 'FINAL_REVIEWER',
         requiresEsign: true,
         requiresComment: true,
         requiresJustification: false,
@@ -2579,7 +2579,7 @@ var workflowActions = [
         actionName: 'Defer',
         displayName: 'Defer',
         actionType: 'DEFER',
-        applicableRole: 'QA_APPROVER',
+        applicableRole: 'FINAL_REVIEWER',
         requiresEsign: true,
         requiresComment: true,
         requiresJustification: false,
@@ -2884,7 +2884,7 @@ var workflowAssignments = [
         assignmentId: 'WFAS-0003',
         workflowCode: 'IIOT_BATCH_STAGE_WORKFLOW',
         stageCode: 'APPROVAL',
-        roleCode: 'QA_APPROVER',
+        roleCode: 'FINAL_REVIEWER',
         eligibleUserRule: 'ALL_IN_ROLE',
         assignmentRule: 'ROLE_BASED',
         tenantId: 'TNT-0001',
@@ -2921,8 +2921,8 @@ var printPermissionsSeed = [
         tenantId: 'TNT-0001',
         targetType: 'ROLE',
         targetId: 'ROLE-0017',
-        targetName: 'QA Approver',
-        targetCode: 'QA_APPROVER',
+        targetName: 'Final Reviewer',
+        targetCode: 'FINAL_REVIEWER',
         module: 'IIOT',
         reportType: 'BATCH_DOSSIER',
         allowedActions: ['VIEW', 'PRINT', 'REPRINT', 'PRINT_AUDIT'],
@@ -2932,14 +2932,14 @@ var printPermissionsSeed = [
         createdAt: now(),
         updatedBy: 'SYSTEM',
         updatedAt: now(),
-        remarks: 'QA Approver full print authorization on IIOT Batch Dossier'
+        remarks: 'Final Reviewer full print authorization on IIOT Batch Dossier'
     },
     {
         tenantId: 'TNT-0001',
         targetType: 'ROLE',
         targetId: 'ROLE-0017',
-        targetName: 'QA Approver',
-        targetCode: 'QA_APPROVER',
+        targetName: 'Final Reviewer',
+        targetCode: 'FINAL_REVIEWER',
         module: 'L2_INTEGRATION',
         reportType: 'ALL',
         allowedActions: ['VIEW', 'PRINT', 'REPRINT', 'PRINT_AUDIT'],
@@ -2949,7 +2949,7 @@ var printPermissionsSeed = [
         createdAt: now(),
         updatedBy: 'SYSTEM',
         updatedAt: now(),
-        remarks: 'QA Approver full print authorization on L2 Integration Reports'
+        remarks: 'Final Reviewer full print authorization on L2 Integration Reports'
     },
     {
         tenantId: 'TNT-0001',
