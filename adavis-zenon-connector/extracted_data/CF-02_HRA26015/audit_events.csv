@@ -1,0 +1,97 @@
+timestamp,unix_timestamp,event_description,milliseconds,user,station,batch_id,event_category
+2026-05-11 13:38:13,1778486893,@Recipe values of@ 'Venlafaxine37.5mg capsules' @have been read,160,av81311,ACG-PC,HRA26015,RECIPE_EXECUTION
+2026-05-11 13:38:14,1778486894,@Recipe@ 'Venlafaxine37.5mg capsules' @has been executed,535,av81311,ACG-PC,HRA26015,RECIPE_EXECUTION
+2026-05-11 13:38:42,1778486922,$Batch Started By :  ;%User - full name,877,,,HRA26015,BATCH_LIFECYCLE
+2026-05-11 13:38:47,1778486927,$Machine Running By ;%User - full name,17,,,HRA26015,SYSTEM
+2026-05-11 13:38:50,1778486930,@Modify spontaneous value@: @Old@: (0)  @New@: (1),814,av81311,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-11 13:38:51,1778486931,@Modify spontaneous value@: @Old@: (0)  @New@: (1),751,av81311,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-11 13:38:52,1778486932,@Modify spontaneous value@: @Old@: (0)  @New@: (1),782,av81311,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-11 13:38:53,1778486933,@Modify spontaneous value@: @Old@: (1)  @New@: (0),17,av81311,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-11 13:38:53,1778486933,@Modify spontaneous value@: @Old@: (1)  @New@: (0),235,av81311,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-11 13:38:53,1778486933,@Modify spontaneous value@: @Old@: (1)  @New@: (0),470,av81311,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-11 13:38:53,1778486933,@Modify spontaneous value@: @Old@: (1)  @New@: (0),673,av81311,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-11 13:38:53,1778486933,@Modify spontaneous value@: @Old@: (1)  @New@: (0),892,av81311,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-11 13:39:53,1778486993,$Machine Stopped By ;%User - full name,513,,,HRA26015,SYSTEM
+2026-05-11 13:42:44,1778487164,$Machine Running By ;%User - full name,546,,,HRA26015,SYSTEM
+2026-05-11 13:42:56,1778487176,$Machine Stopped By ;%User - full name,46,,,HRA26015,SYSTEM
+2026-05-11 13:44:53,1778487293,$Machine Running By ;%User - full name,569,,,HRA26015,SYSTEM
+2026-05-11 13:45:06,1778487306,$Machine Stopped By ;%User - full name,193,,,HRA26015,SYSTEM
+2026-05-11 13:46:02,1778487362,$Machine Running By ;%User - full name,142,,,HRA26015,SYSTEM
+2026-05-11 13:46:52,1778487412,$Machine Stopped By ;%User - full name,858,,,HRA26015,SYSTEM
+2026-05-11 13:52:04,1778487724,$Machine Running By ;%User - full name,210,,,HRA26015,SYSTEM
+2026-05-11 13:52:48,1778487768,$Machine Stopped By ;%User - full name,4,,,HRA26015,SYSTEM
+2026-05-11 14:02:20,1778488340,@User@ 'av81311 - vivekananda' @logged out,88,0000,ACG-PC,HRA26015,SECURITY
+2026-05-11 14:16:26,1778489186,@User@ 'my84345 - yedukondalu' @logged in,201,my84345,ACG-PC,HRA26015,SECURITY
+2026-05-11 14:16:53,1778489213,$Machine Running By ;%User - full name,246,,,HRA26015,SYSTEM
+2026-05-11 14:19:23,1778489363,$Machine Stopped By ;%User - full name,64,,,HRA26015,SYSTEM
+2026-05-11 14:24:52,1778489692,$Machine Running By ;%User - full name,681,,,HRA26015,SYSTEM
+2026-05-11 14:26:23,1778489783,$Machine Stopped By ;%User - full name,831,,,HRA26015,SYSTEM
+2026-05-11 14:43:24,1778490804,$Machine Running By ;%User - full name,637,,,HRA26015,SYSTEM
+2026-05-11 14:45:15,1778490915,$Machine Stopped By ;%User - full name,411,,,HRA26015,SYSTEM
+2026-05-11 14:50:04,1778491204,$Machine Running By ;%User - full name,907,,,HRA26015,SYSTEM
+2026-05-11 14:51:01,1778491261,$Machine Stopped By ;%User - full name,653,,,HRA26015,SYSTEM
+2026-05-11 15:05:51,1778492151,$Machine Running By ;%User - full name,417,,,HRA26015,SYSTEM
+2026-05-11 15:06:11,1778492171,$Machine Stopped By ;%User - full name,134,,,HRA26015,SYSTEM
+2026-05-11 15:12:44,1778492564,@User@ 'my84345 - yedukondalu' @logged out,684,0000,ACG-PC,HRA26015,SECURITY
+2026-05-11 15:40:41,1778494241,@Invalid password!@,825,ms96262,ACG-PC,HRA26015,SYSTEM
+2026-05-11 15:41:10,1778494270,@User@ 'ms96262 - m srinu' @logged in,245,ms96262,ACG-PC,HRA26015,SECURITY
+2026-05-11 15:41:14,1778494274,$Machine Running By ;%User - full name,587,,,HRA26015,SYSTEM
+2026-05-11 18:49:39,1778505579,$Machine Stopped By ;%User - full name,370,,,HRA26015,SYSTEM
+2026-05-11 18:49:56,1778505596,$Machine Running By ;%User - full name,462,,,HRA26015,SYSTEM
+2026-05-11 21:52:02,1778516522,$Machine Stopped By ;%User - full name,573,,,HRA26015,SYSTEM
+2026-05-11 21:52:46,1778516566,$Machine Running By ;%User - full name,507,,,HRA26015,SYSTEM
+2026-05-11 21:54:02,1778516642,$Machine Stopped By ;%User - full name,846,,,HRA26015,SYSTEM
+2026-05-11 21:54:45,1778516685,$Machine Running By ;%User - full name,546,,,HRA26015,SYSTEM
+2026-05-11 21:58:20,1778516900,$Machine Stopped By ;%User - full name,31,,,HRA26015,SYSTEM
+2026-05-11 21:58:22,1778516902,@User@ 'ms96262 - m srinu' @logged out,594,0000,ACG-PC,HRA26015,SECURITY
+2026-05-11 21:58:38,1778516918,@User@ 'ss81296 - srinivasulu' @logged in,390,ss81296,ACG-PC,HRA26015,SECURITY
+2026-05-11 21:58:43,1778516923,$Machine Running By ;%User - full name,405,,,HRA26015,SYSTEM
+2026-05-11 22:31:07,1778518867,$Machine Stopped By ;%User - full name,97,,,HRA26015,SYSTEM
+2026-05-11 22:32:31,1778518951,$Machine Running By ;%User - full name,277,,,HRA26015,SYSTEM
+2026-05-11 22:35:05,1778519105,$Machine Stopped By ;%User - full name,64,,,HRA26015,SYSTEM
+2026-05-11 22:35:24,1778519124,$Machine Running By ;%User - full name,609,,,HRA26015,SYSTEM
+2026-05-11 23:43:04,1778523184,$Machine Stopped By ;%User - full name,448,,,HRA26015,SYSTEM
+2026-05-11 23:43:43,1778523223,$Machine Running By ;%User - full name,726,,,HRA26015,SYSTEM
+2026-05-11 23:52:02,1778523722,$Machine Stopped By ;%User - full name,847,,,HRA26015,SYSTEM
+2026-05-11 23:53:02,1778523782,$Machine Running By ;%User - full name,265,,,HRA26015,SYSTEM
+2026-05-12 01:19:04,1778528944,$Machine Stopped By ;%User - full name,918,,,HRA26015,SYSTEM
+2026-05-12 01:19:39,1778528979,$Machine Running By ;%User - full name,400,,,HRA26015,SYSTEM
+2026-05-12 05:18:09,1778543289,$Machine Stopped By ;%User - full name,597,,,HRA26015,SYSTEM
+2026-05-12 05:18:55,1778543335,$Machine Running By ;%User - full name,953,,,HRA26015,SYSTEM
+2026-05-12 05:27:08,1778543828,$Machine Stopped By ;%User - full name,559,,,HRA26015,SYSTEM
+2026-05-12 05:27:56,1778543876,$Machine Running By ;%User - full name,118,,,HRA26015,SYSTEM
+2026-05-12 05:58:58,1778545738,@User@ 'ss81296 - srinivasulu' @logged out,4,0000,ACG-PC,HRA26015,SECURITY
+2026-05-12 05:58:58,1778545738,@User@ 'sn92466 - S Naveen' @logged in,660,sn92466,ACG-PC,HRA26015,SECURITY
+2026-05-12 05:58:59,1778545739,$Machine Stopped By ;%User - full name,269,,,HRA26015,SYSTEM
+2026-05-12 05:59:00,1778545740,$Machine Running By ;%User - full name,644,,,HRA26015,SYSTEM
+2026-05-12 06:40:06,1778548206,$Machine Stopped By ;%User - full name,752,,,HRA26015,SYSTEM
+2026-05-12 06:43:28,1778548408,$Machine Running By ;%User - full name,175,,,HRA26015,SYSTEM
+2026-05-12 07:32:20,1778551340,$Machine Stopped By ;%User - full name,437,,,HRA26015,SYSTEM
+2026-05-12 07:32:38,1778551358,$Machine Running By ;%User - full name,779,,,HRA26015,SYSTEM
+2026-05-12 07:32:53,1778551373,$Machine Stopped By ;%User - full name,544,,,HRA26015,SYSTEM
+2026-05-12 07:32:58,1778551378,$Machine Running By ;%User - full name,481,,,HRA26015,SYSTEM
+2026-05-12 10:19:00,1778561340,@User@ 'sn92466 - S Naveen' @logged out,379,0000,ACG-PC,HRA26015,SECURITY
+2026-05-12 10:21:51,1778561511,@User@ 'sn92466 - S Naveen' @logged in,798,sn92466,ACG-PC,HRA26015,SECURITY
+2026-05-12 10:58:07,1778563687,$Machine Stopped By ;%User - full name,958,,,HRA26015,SYSTEM
+2026-05-12 10:59:11,1778563751,$Machine Running By ;%User - full name,376,,,HRA26015,SYSTEM
+2026-05-12 11:09:09,1778564349,$Machine Stopped By ;%User - full name,287,,,HRA26015,SYSTEM
+2026-05-12 11:10:03,1778564403,$Machine Running By ;%User - full name,158,,,HRA26015,SYSTEM
+2026-05-12 12:16:05,1778568365,$Machine Stopped By ;%User - full name,51,,,HRA26015,SYSTEM
+2026-05-12 12:16:45,1778568405,@Modify spontaneous value@: @Old@: (1)  @New@: (0),892,sn92466,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-12 12:16:49,1778568409,$Machine Running By ;%User - full name,173,,,HRA26015,SYSTEM
+2026-05-12 12:22:04,1778568724,$Machine Stopped By ;%User - full name,307,,,HRA26015,SYSTEM
+2026-05-12 12:22:42,1778568762,$Machine Running By ;%User - full name,133,,,HRA26015,SYSTEM
+2026-05-12 12:22:44,1778568764,@Modify spontaneous value@: @Old@: (0)  @New@: (1),773,sn92466,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-12 12:23:01,1778568781,$Machine Stopped By ;%User - full name,210,,,HRA26015,SYSTEM
+2026-05-12 12:23:36,1778568816,$Machine Running By ;%User - full name,676,,,HRA26015,SYSTEM
+2026-05-12 12:24:13,1778568853,@Modify spontaneous value@: @Old@: (1)  @New@: (0),252,sn92466,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-12 12:24:13,1778568853,@Modify spontaneous value@: @Old@: (1)  @New@: (0),517,sn92466,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-12 12:24:36,1778568876,$Machine Stopped By ;%User - full name,594,,,HRA26015,SYSTEM
+2026-05-12 12:24:37,1778568877,$Batch Stopped By :  ;%User - full name,109,,,HRA26015,BATCH_LIFECYCLE
+2026-05-12 12:24:48,1778568888,$Machine Running By ;%User - full name,109,,,HRA26015,SYSTEM
+2026-05-12 12:24:56,1778568896,@Modify spontaneous value@: @Old@: (1)  @New@: (0),311,sn92466,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-12 12:24:56,1778568896,@Modify spontaneous value@: @Old@: (0)  @New@: (1),561,sn92466,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-12 12:24:56,1778568896,@Modify spontaneous value@: @Old@: (0)  @New@: (1),811,sn92466,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-12 12:24:57,1778568897,@Modify spontaneous value@: @Old@: (0)  @New@: (1),14,sn92466,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-12 12:24:57,1778568897,@Modify spontaneous value@: @Old@: (0)  @New@: (1),249,sn92466,ACG-PC,HRA26015,PARAM_CHANGE
+2026-05-12 12:24:57,1778568897,@Modify spontaneous value@: @Old@: (0)  @New@: (1),467,sn92466,ACG-PC,HRA26015,PARAM_CHANGE

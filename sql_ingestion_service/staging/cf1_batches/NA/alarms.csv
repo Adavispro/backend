@@ -1,0 +1,15 @@
+AlarmSource,PlcTag,Text,Start_Local,Ack_Local,End_Local,BatchNo,Duration_min,StillActiveAtExport,Start_UTC,Ack_UTC,End_UTC
+AlarmConfig1.AlmArea.Alm01_08,Data.Other.AlarmW1.Value and 256,Door Open,2026-11-01 00:49:58.671,2026-11-01 00:49:58.890,,NA,,1,2026-10-31 19:19:58.671,2026-10-31 19:19:58.890,
+AlarmConfig1.AlmArea.Alm01_09,Data.Other.AlarmW1.Value and 512,Capsule Level Low,2026-11-01 00:51:48.453,2026-11-01 00:51:48.592,,NA,,1,2026-10-31 19:21:48.453,2026-10-31 19:21:48.592,
+AlarmConfig1.AlmArea.Alm02_14,Data.Other.AlarmW2.Value and 16384,Pellet level low,2026-11-01 01:12:49.437,2026-11-01 01:12:49.686,2026-11-01 01:13:44.530,NA,0.92,0,2026-10-31 19:42:49.437,2026-10-31 19:42:49.686,2026-10-31 19:43:44.530
+AlarmConfig1.AlmArea.Alm02_14,Data.Other.AlarmW2.Value and 16384,Pellet level low,2026-11-01 01:14:11.780,2026-11-01 01:14:11.936,,NA,,1,2026-10-31 19:44:11.780,2026-10-31 19:44:11.936,
+AlarmConfig1.AlmArea.Alm01_02,Data.Other.AlarmW1.Value and 4,Hand Wheel In,2026-11-01 01:24:10.343,2026-11-01 01:24:10.545,,NA,,1,2026-10-31 19:54:10.343,2026-10-31 19:54:10.545,
+AlarmConfig1.AlmArea.Alm01_08,Data.Other.AlarmW1.Value and 256,Door Open,2026-11-02 10:08:49.015,2026-11-02 10:08:49.203,,NA,,1,2026-11-02 04:38:49.015,2026-11-02 04:38:49.203,
+AlarmConfig1.AlmArea.Alm01_02,Data.Other.AlarmW1.Value and 4,Hand Wheel In,2026-11-02 10:08:49.015,2026-11-02 10:08:49.203,,NA,,1,2026-11-02 04:38:49.015,2026-11-02 04:38:49.203,
+AlarmConfig1.AlmArea.Alm02_14,Data.Other.AlarmW2.Value and 16384,Pellet level low,2026-11-02 10:08:49.015,2026-11-02 10:08:49.203,,NA,,1,2026-11-02 04:38:49.015,2026-11-02 04:38:49.203,
+AlarmConfig1.AlmArea.Alm01_09,Data.Other.AlarmW1.Value and 512,Capsule Level Low,2026-11-02 10:08:49.015,2026-11-02 10:08:49.203,,NA,,1,2026-11-02 04:38:49.015,2026-11-02 04:38:49.203,
+AlarmConfig1.AlmArea.Alm01_08,Data.Other.AlarmW1.Value and 256,Door Open,2026-11-02 10:10:49.733,2026-11-02 10:10:49.952,,NA,,1,2026-11-02 04:40:49.733,2026-11-02 04:40:49.952,
+AlarmConfig1.AlmArea.Alm01_02,Data.Other.AlarmW1.Value and 4,Hand Wheel In,2026-11-02 10:10:49.733,2026-11-02 10:10:49.952,,NA,,1,2026-11-02 04:40:49.733,2026-11-02 04:40:49.952,
+AlarmConfig1.AlmArea.Alm02_14,Data.Other.AlarmW2.Value and 16384,Pellet level low,2026-11-02 10:10:49.733,2026-11-02 10:10:49.952,2026-11-02 15:45:29.578,NA,334.66,0,2026-11-02 04:40:49.733,2026-11-02 04:40:49.952,2026-11-02 10:15:29.578
+AlarmConfig1.AlmArea.Alm01_09,Data.Other.AlarmW1.Value and 512,Capsule Level Low,2026-11-02 10:10:49.733,2026-11-02 10:10:49.952,,NA,,1,2026-11-02 04:40:49.733,2026-11-02 04:40:49.952,
+AlarmConfig1.AlmArea.Alm02_14,Data.Other.AlarmW2.Value and 16384,Pellet level low,2026-11-02 16:12:40.578,2026-11-02 16:12:40.795,,NA,,1,2026-11-02 10:42:40.578,2026-11-02 10:42:40.795,

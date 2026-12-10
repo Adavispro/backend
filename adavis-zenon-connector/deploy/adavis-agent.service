@@ -1,0 +1,22 @@
+[Unit]
+Description=ADAVIS Real-Time Zenon SCADA Ingestion Connector
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=shan
+WorkingDirectory=/home/shan/Development/ADAVIS/backend/adavis-zenon-connector
+ExecStart=/usr/bin/python3 main.py
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+Environment=LOG_LEVEL=INFO
+
+# Security Hardening
+PrivateTmp=true
+ProtectSystem=full
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

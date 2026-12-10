@@ -1,0 +1,37 @@
+TagId,ScadaNode,TagName,RefNo,ValueType,Unit,Description,SourceTag,LowerLimit,UpperLimit
+1,CN014055,Dehumidification 1 Temp.,T101510,Actual Value,°C,inlet air dehumidification temperature - actual value,IGS.CN014055.Device1.IAU-101510T-ACT,-5.0,100.0
+2,CN014055,Inlet Air Temperature,T104050,Set Point,°C,inlet air temperature - set point,IGS.CN014055.Device1.IAU-104050-SET,0.0,150.0
+3,CN014055,Inlet Air Temperature,T104050,Actual Value,°C,inlet air temperature - actual value,IGS.CN014055.Device1.IAU-104050-ACT,0.0,150.0
+4,CN014055,Inlet Air Dewpoint Temp.,T103000,Actual Value,°C,inlet air humidity dewpoint - actual value,IGS.CN014055.Device1.IAU-103000DW-ACT,-5.0,100.0
+5,CN014055,Inlet Air Humidity RH.,M103000,Actual Value,%,inlet air humidity absolut - actual value,IGS.CN014055.Device1.IAU-103000-ACT,0.0,100.0
+6,CN014055,Preheater Temperature,T102670,Actual Value,°C,preheater temperature - actual value,IGS.CN014055.Device1.IAU-102610T-ACT,-5.0,100.0
+7,CN014055,Dehumidification 2 Temp.,T101511,Actual Value,°C,inlet air dehumidification temperature 2 - actual value,IGS.CN014055.Device1.IAU-101511T-ACT,-5.0,100.0
+8,CN014055,Exhaust Air Temp.,T120000,Actual Value,°C,exhaust air temperature - actual value,IGS.CN014055.Device1.EAU-120000-ACT,0.0,150.0
+9,CN014055,Inlet Air Flow (Tower),F100010,Set Point,CFM,fbd air flow tower - set point,IGS.CN014055.Device1.EAU-100010-SET,0.0,6656.0
+10,CN014055,Inlet Air Flow (Tower),F100010,Actual Value,CFM,fbd air flow tower - actual value,IGS.CN014055.Device1.EAU-100010-ACT,0.0,6656.0
+11,CN014055,Exhaust Air Dust Detection,Q120010,Actual Value,%,broken bag dust detector - actual value,IGS.CN014055.Device1.EAU-120010ANA-ACT,0.0,100.0
+12,CN014055, Vibration Monitoring,G122000,Actual Value,mm/s,exhaust air fan vibration monitoring sensor - actual value,IGS.CN014055.Device1.EAU-G122000-ACT,0.0,50.0
+13,CN014055,Exhaust Air Humidity,M120030,Actual Value,%,exhaust air humidity relative - actual value,IGS.CN014055.Device1.EAU-120030-ACT,0.0,100.0
+14,CN014055,Product Temperature,T202010,Actual Value,°C,fbd product temperature - actual value,IGS.CN014055.Device1.FBD-202010-ACT,0.0,150.0
+15,CN014055,Atomising Air Pressure,P301510,Actual Value,bar,atomising air pressure - actual value,IGS.CN014055.Device1.SPS-301510-ACT,0.0,8.0
+16,CN014055,Spray Rate,F301030,Actual Value,g/min,spray rate - actual value,IGS.CN014055.Device1.SPS-301030-ACT,0.0,3200.0
+17,CN014055,Spray Quantity Total,FQ301000,Actual Value,kg,spray quantity - actual value,IGS.CN014055.Device1.SPS-301000-ACT,0.0,1000.0
+18,CN014055,Spray Pump Speed,P300500,Actual Value,RPM,spray pump remote speed (FC controlled) - actual value,IGS.CN014055.Device1.SPS-300500-ACT,0.0,150.0
+19,CN015179,Dehumidification Temperature,T101510,Actual Value,°C,inlet air dehumidification temperature - actual value,IGS.CN015179.Device1.IAU-101510T-ACT,-5.0,100.0
+20,CN015179,Inlet Air Temperature,T104050,Set Point,°C,inlet air temperature - set point,IGS.CN015179.Device1.IAU-104050-SET,0.0,150.0
+21,CN015179,Inlet Air Temperature,T104050,Actual Value,°C,inlet air temperature - actual value,IGS.CN015179.Device1.IAU-104050-ACT,0.0,150.0
+22,CN015179,Inlet Air Dewpoint Temp.,T103000,Actual Value,°C,inlet air humidity dewpoint - actual value,IGS.CN015179.Device1.IAU-103000DW-ACT,-5.0,100.0
+23,CN015179,Inlet Air Humidity RH.,M103000,Actual Value,%,inlet air humidity absolut - actual value,IGS.CN015179.Device1.IAU-103000-ACT,0.0,100.0
+24,CN015179,Preheater Temperature,T102670,Actual Value,°C,preheater temperature - actual value,IGS.CN015179.Device1.IAU-102610T-ACT,-5.0,100.0
+25,CN015179,Exhaust Air Temperature,T120000,Actual Value,°C,exhaust air temperature - actual value,IGS.CN015179.Device1.EAU-120000-ACT,0.0,150.0
+26,CN015179,Inlet Air Flow (Tower),F100010,Set Point,CFM,fbd air flow tower - set point,IGS.CN015179.Device1.EAU-100010-SET,0.0,4708.0
+27,CN015179,Inlet Air Flow (Tower),F100010,Actual Value,CFM,fbd air flow tower - actual value,IGS.CN015179.Device1.EAU-100010-ACT,0.0,4708.0
+28,CN015179,Exhaust Air Dust Detection,Q120010,Actual Value,%,broken bag dust detector - actual value,IGS.CN015179.Device1.EAU-120010ANA-ACT,0.0,100.0
+29,CN015179, Vibration Monitoring,G122000,Actual Value,mm/s,exhaust air fan vibration monitoring sensor - actual value,IGS.CN015179.Device1.EAU-G122000-ACT,0.0,50.0
+30,CN015179,Exhaust Air Humidity,M120030,Actual Value,%,exhaust air humidity relative - actual value,IGS.CN015179.Device1.EAU-120030-ACT,0.0,100.0
+31,CN015179,Product Temperature,T202010,Actual Value,°C,fbd product temperature - actual value,IGS.CN015179.Device1.FBD-202010-ACT,0.0,150.0
+32,CN015179,Atomising Air Pressure,P301510,Actual Value,bar,atomising air pressure - actual value,IGS.CN015179.Device1.SPS-301510-ACT,0.0,8.0
+33,CN015179,Spray Rate,F301030,Actual Value,g/min,spray rate - actual value,IGS.CN015179.Device1.SPS-301030-ACT,0.0,3200.0
+34,CN015179,Spray Quantity Total,FQ301000,Actual Value,kg,spray quantity - actual value,IGS.CN015179.Device1.SPS-301000-ACT,0.0,1000.0
+35,CN015179,Spray Pump Speed,P300500,Actual Value,RPM,spray pump remote speed (FC controlled) - actual value,IGS.CN015179.Device1.SPS-300500-ACT,0.0,150.0
+36,CN015179,Wash Water Flow,F401830,Actual Value,l/min,wash water flow - actual value,IGS.CN015179.Device1.WIP-401830-ACT,0.0,166.6

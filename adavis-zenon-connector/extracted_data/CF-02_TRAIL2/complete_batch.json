@@ -1,0 +1,992 @@
+{
+  "metadata": {
+    "batch_id": "TRAIL2",
+    "equipment_id": "CF-02",
+    "product_recipe": "TRIAL",
+    "operator": "raghava prasad babu",
+    "start_time": "2026-04-14 15:20:42",
+    "archive_id": "AS260414101108",
+    "batch_number": null,
+    "equipment_type": "GENERAL",
+    "end_time": "2026-04-14 15:41:05",
+    "start_timestamp": 1776160242,
+    "end_timestamp": 1776161465,
+    "duration_seconds": 1223,
+    "duration_formatted": "00h 20m 23s",
+    "status": "COMPLETED",
+    "source_file": "/home/shan/Downloads/cf-2/Zenon_Data 2026-11-03 06;25;04 (Full)/ACG-PC/ZENON/AS260414101108.ARS",
+    "checksum_sha256": "a867d7c2a696d63a683ab5771f970523daf4b66cd1e58ecc56917aeeeb278bdd"
+  },
+  "production_measurements": [
+    {
+      "timestamp": "2026-04-14 15:31:20",
+      "unix_timestamp": 1776160880,
+      "variable_index": 1,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:31:20",
+      "unix_timestamp": 1776160880,
+      "variable_index": 2,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:31:20",
+      "unix_timestamp": 1776160880,
+      "variable_index": 3,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:31:20",
+      "unix_timestamp": 1776160880,
+      "variable_index": 4,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    }
+  ],
+  "summary_process_values": [
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 1,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 2,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 3,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 4,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 5,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 6,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 7,
+      "value": 2.25,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 8,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 9,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 10,
+      "value": 2.25,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 11,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 12,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    }
+  ],
+  "report_values": [
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 1,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 2,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 3,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 4,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 5,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 6,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 7,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 8,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 9,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 10,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 11,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 12,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 13,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 14,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 15,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:06",
+      "unix_timestamp": 1776161466,
+      "variable_index": 16,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    }
+  ],
+  "audit_events": [
+    {
+      "timestamp": "2026-04-14 15:20:14",
+      "unix_timestamp": 1776160214,
+      "event_description": "@Modify spontaneous value@: (TRAIL2)",
+      "milliseconds": 399,
+      "user": "av81311",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:20:24",
+      "unix_timestamp": 1776160224,
+      "event_description": "@Modify spontaneous value@: @Old@: (5000)  @New@: (30000)",
+      "milliseconds": 22,
+      "user": "av81311",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:20:29",
+      "unix_timestamp": 1776160229,
+      "event_description": "@Recipe values of@ 'TRIAL' @have been read",
+      "milliseconds": 459,
+      "user": "av81311",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "RECIPE_EXECUTION"
+    },
+    {
+      "timestamp": "2026-04-14 15:20:31",
+      "unix_timestamp": 1776160231,
+      "event_description": "@Recipe@ 'TRIAL' @has been executed",
+      "milliseconds": 21,
+      "user": "av81311",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "RECIPE_EXECUTION"
+    },
+    {
+      "timestamp": "2026-04-14 15:20:42",
+      "unix_timestamp": 1776160242,
+      "event_description": "$Batch Started By :  ;%User - full name",
+      "milliseconds": 427,
+      "user": "",
+      "station": "",
+      "batch_id": "TRAIL2",
+      "event_category": "BATCH_LIFECYCLE"
+    },
+    {
+      "timestamp": "2026-04-14 15:20:51",
+      "unix_timestamp": 1776160251,
+      "event_description": "$Machine Running By ;%User - full name",
+      "milliseconds": 926,
+      "user": "",
+      "station": "",
+      "batch_id": "TRAIL2",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:01",
+      "unix_timestamp": 1776160261,
+      "event_description": "$Machine Stopped By ;%User - full name",
+      "milliseconds": 175,
+      "user": "",
+      "station": "",
+      "batch_id": "TRAIL2",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:06",
+      "unix_timestamp": 1776160266,
+      "event_description": "@User@ 'av81311 - vivekananda' @logged out",
+      "milliseconds": 720,
+      "user": "0000",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "SECURITY"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:15",
+      "unix_timestamp": 1776160275,
+      "event_description": "@User@ 'pr27703 - raghava prasad babu' @logged in",
+      "milliseconds": 235,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "SECURITY"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:20",
+      "unix_timestamp": 1776160280,
+      "event_description": "$Machine Running By ;%User - full name",
+      "milliseconds": 735,
+      "user": "",
+      "station": "",
+      "batch_id": "TRAIL2",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:26",
+      "unix_timestamp": 1776160286,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 750,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:27",
+      "unix_timestamp": 1776160287,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 531,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:29",
+      "unix_timestamp": 1776160289,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 828,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:30",
+      "unix_timestamp": 1776160290,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 31,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:30",
+      "unix_timestamp": 1776160290,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 281,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:30",
+      "unix_timestamp": 1776160290,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 531,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:30",
+      "unix_timestamp": 1776160290,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 812,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:21:31",
+      "unix_timestamp": 1776160291,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 171,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:27:07",
+      "unix_timestamp": 1776160627,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 76,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:27:20",
+      "unix_timestamp": 1776160640,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 122,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:36:59",
+      "unix_timestamp": 1776161219,
+      "event_description": "$Machine Stopped By ;%User - full name",
+      "milliseconds": 753,
+      "user": "",
+      "station": "",
+      "batch_id": "TRAIL2",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-04-14 15:37:14",
+      "unix_timestamp": 1776161234,
+      "event_description": "$Machine Running By ;%User - full name",
+      "milliseconds": 674,
+      "user": "",
+      "station": "",
+      "batch_id": "TRAIL2",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:00",
+      "unix_timestamp": 1776161460,
+      "event_description": "$Machine Stopped By ;%User - full name",
+      "milliseconds": 49,
+      "user": "",
+      "station": "",
+      "batch_id": "TRAIL2",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:05",
+      "unix_timestamp": 1776161465,
+      "event_description": "$Batch Stopped By :  ;%User - full name",
+      "milliseconds": 719,
+      "user": "",
+      "station": "",
+      "batch_id": "TRAIL2",
+      "event_category": "BATCH_LIFECYCLE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:15",
+      "unix_timestamp": 1776161475,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 687,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:15",
+      "unix_timestamp": 1776161475,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 703,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:15",
+      "unix_timestamp": 1776161475,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 812,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:15",
+      "unix_timestamp": 1776161475,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 875,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:16",
+      "unix_timestamp": 1776161476,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 62,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:16",
+      "unix_timestamp": 1776161476,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 62,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 93,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 109,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 203,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 281,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 468,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 484,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 578,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 656,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 859,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 875,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:19",
+      "unix_timestamp": 1776161479,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 937,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:20",
+      "unix_timestamp": 1776161480,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 15,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:20",
+      "unix_timestamp": 1776161480,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 203,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:20",
+      "unix_timestamp": 1776161480,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (0)",
+      "milliseconds": 203,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:25",
+      "unix_timestamp": 1776161485,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 530,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:25",
+      "unix_timestamp": 1776161485,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 843,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:26",
+      "unix_timestamp": 1776161486,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 421,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:26",
+      "unix_timestamp": 1776161486,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 718,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:26",
+      "unix_timestamp": 1776161486,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 999,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:27",
+      "unix_timestamp": 1776161487,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 327,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:27",
+      "unix_timestamp": 1776161487,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 608,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:27",
+      "unix_timestamp": 1776161487,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 858,
+      "user": "pr27703",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:32",
+      "unix_timestamp": 1776161492,
+      "event_description": "@User@ 'pr27703 - raghava prasad babu' @logged out",
+      "milliseconds": 202,
+      "user": "0000",
+      "station": "ACG-PC",
+      "batch_id": "TRAIL2",
+      "event_category": "SECURITY"
+    }
+  ],
+  "alarms": [
+    {
+      "timestamp": "2026-04-14 15:21:01",
+      "unix_timestamp": 1776160261,
+      "alarm_variable_id": 8422,
+      "alarm_variable_hex": "0x20e6",
+      "milliseconds": 66,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "TRAIL2"
+    },
+    {
+      "timestamp": "2026-04-14 15:37:00",
+      "unix_timestamp": 1776161220,
+      "alarm_variable_id": 8404,
+      "alarm_variable_hex": "0x20d4",
+      "milliseconds": 784,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "TRAIL2"
+    },
+    {
+      "timestamp": "2026-04-14 15:37:00",
+      "unix_timestamp": 1776161220,
+      "alarm_variable_id": 8439,
+      "alarm_variable_hex": "0x20f7",
+      "milliseconds": 831,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "TRAIL2"
+    },
+    {
+      "timestamp": "2026-04-14 15:40:59",
+      "unix_timestamp": 1776161459,
+      "alarm_variable_id": 8422,
+      "alarm_variable_hex": "0x20e6",
+      "milliseconds": 940,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "TRAIL2"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:00",
+      "unix_timestamp": 1776161460,
+      "alarm_variable_id": 8477,
+      "alarm_variable_hex": "0x211d",
+      "milliseconds": 18,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "TRAIL2"
+    },
+    {
+      "timestamp": "2026-04-14 15:41:09",
+      "unix_timestamp": 1776161469,
+      "alarm_variable_id": 8439,
+      "alarm_variable_hex": "0x20f7",
+      "milliseconds": 188,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "TRAIL2"
+    }
+  ],
+  "counts": {
+    "production_measurements": 4,
+    "summary_process_values": 12,
+    "report_values": 16,
+    "audit_events": 53,
+    "alarms": 6
+  },
+  "ingested_at": "2026-11-16 09:26:41Z"
+}

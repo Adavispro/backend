@@ -1,0 +1,249 @@
+"""
+Standalone Run & Sync Script for FBP-02 SQL Ingestion.
+Extracts batches, alarms, audit trails, and recipes from Megaview SQL Server into ADAVIS MongoDB.
+Supports incremental watermark checkpointing, dry-runs, full syncs, and comprehensive bulk ingestion.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict
+
+# Ensure local directories are in python path
+BASE_DIR = Path(__file__).resolve().parent
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
+
+# Load .env if present
+env_file = BASE_DIR / ".env"
+if env_file.exists():
+    from dotenv import load_dotenv
+
+    load_dotenv(env_file)
+
+from core.db_reader import MegaviewDbReader
+from core.mongo_loader import MongoSqlLoader
+
+# Configure logging
+LOG_DIR = BASE_DIR / "logs"
+LOG_DIR.mkdir(parents=True, exist_ok=True)
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] [%(name)s] %(message)s",
+    handlers=[
+        logging.StreamHandler(sys.stdout),
+        logging.FileHandler(LOG_DIR / "sql_ingestion_run.log", encoding="utf-8"),
+    ],
+)
+logger = logging.getLogger("fbp.sync_run")
+
+
+def load_config() -> Dict[str, Any]:
+    """Load configuration JSON with environment overrides."""
+    config_file = BASE_DIR / "config" / "sql_ingestion_config.json"
+    if config_file.exists():
+        with open(config_file, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+    else:
+        cfg = {}
+
+    # Env overrides
+    cfg.setdefault("database", {})
+    cfg.setdefault("sql_source", {})
+    cfg.setdefault("equipment", {})
+    cfg.setdefault("ingestion", {})
+
+    cfg["database"]["mongo_uri"] = os.getenv(
+        "MONGO_URI", cfg["database"].get("mongo_uri", "mongodb://localhost:27017/adavis_platform")
+    )
+    cfg["database"]["db_name"] = os.getenv(
+        "MONGO_DB_NAME", cfg["database"].get("db_name", "adavis_platform")
+    )
+
+    cfg["sql_source"]["host"] = os.getenv("MSSQL_HOST", cfg["sql_source"].get("host", "localhost"))
+    cfg["sql_source"]["port"] = int(
+        os.getenv("MSSQL_PORT", str(cfg["sql_source"].get("port", 1433)))
+    )
+    cfg["sql_source"]["user"] = os.getenv("MSSQL_USER", cfg["sql_source"].get("user", "sa"))
+    cfg["sql_source"]["password"] = os.getenv(
+        "MSSQL_PASSWORD", cfg["sql_source"].get("password", "")
+    )
+    cfg["sql_source"]["prod_db"] = os.getenv(
+        "MSSQL_PROD_DB", cfg["sql_source"].get("prod_db", "MegaviewProduction")
+    )
+    cfg["sql_source"]["audit_db"] = os.getenv(
+        "MSSQL_AUDIT_DB", cfg["sql_source"].get("audit_db", "MegaviewAudit")
+    )
+    cfg["sql_source"]["work_db"] = os.getenv(
+        "MSSQL_WORK_DB", cfg["sql_source"].get("work_db", "MegaviewWork")
+    )
+
+    return cfg
+
+
+def run_sync(
+    full_sync: bool = False,
+    sync_all: bool = False,
+    limit: int = 500,
+    dry_run: bool = False,
+) -> Dict[str, Any]:
+    """Execute synchronization cycle."""
+    config = load_config()
+
+    logger.info("=" * 70)
+    logger.info("Starting ADAVIS SQL Ingestion Run for FBP-02 (Megaview)")
+    logger.info(f"Target SQL Server : {config['sql_source']['host']}:{config['sql_source']['port']}")
+    logger.info(f"Target MongoDB    : {config['database']['db_name']}")
+    logger.info(f"Sync Mode         : {'BULK ALL' if sync_all else ('FULL_SYNC' if full_sync else 'INCREMENTAL')}")
+    logger.info(f"Dry Run           : {dry_run}")
+    logger.info("=" * 70)
+
+    # Initialize Reader
+    reader = MegaviewDbReader(
+        host=config["sql_source"]["host"],
+        port=config["sql_source"]["port"],
+        user=config["sql_source"]["user"],
+        password=config["sql_source"]["password"],
+        prod_db=config["sql_source"]["prod_db"],
+        audit_db=config["sql_source"]["audit_db"],
+        work_db=config["sql_source"]["work_db"],
+    )
+
+    # Test DB Connection
+    db_status = reader.test_connection()
+    logger.info(f"SQL Connection Test: {db_status}")
+    if not any(db_status.values()):
+        logger.error("Could not connect to any Megaview database. Is SQL Server running?")
+        return {"status": "FAILED", "error": "Database unreachable"}
+
+    # Initialize Loader
+    loader = None
+    if not dry_run:
+        try:
+            loader = MongoSqlLoader(
+                mongo_uri=config["database"]["mongo_uri"],
+                db_name=config["database"]["db_name"],
+                equipment_code=config["equipment"]["code"],
+                equipment_name=config["equipment"]["name"],
+                stage_order=config["equipment"]["stage_order"],
+                stage_name=config["equipment"]["stage_name"],
+                stage_id=config["equipment"]["stage_id"],
+            )
+            state = loader.load_state()
+        except Exception as e:
+            logger.warning(
+                f"MongoDB connection failed: {e}. (Running in preview mode)"
+            )
+            loader = None
+            state = {
+                "last_batch_history_id": 0,
+                "last_audit_scada_id": 0,
+                "total_batches_synced": 0,
+            }
+    else:
+        state = {
+            "last_batch_history_id": 0,
+            "last_audit_scada_id": 0,
+            "total_batches_synced": 0,
+        }
+
+    if full_sync or sync_all:
+        state["last_batch_history_id"] = 0
+        state["last_audit_scada_id"] = 0
+
+    batch_limit = 10000 if sync_all else limit
+    recipe_limit = 5000 if sync_all else 100
+    alarm_limit = 2000 if sync_all else config["ingestion"].get("alarm_chunk_size", 500)
+
+    # 1. Fetch & Sync Batches
+    batch_watermark = 0 if (full_sync or sync_all) else state.get("last_batch_history_id", 0)
+    logger.info(f"--> Extracting batches (after BatchHistoryId: {batch_watermark}, limit: {batch_limit})...")
+    batches = reader.fetch_batches(watermark_history_id=batch_watermark, limit=batch_limit)
+    logger.info(f"    Extracted {len(batches)} batches from SQL Server.")
+
+    synced_batches = 0
+    if batches:
+        max_batch_id = max(b["BatchHistoryId"] for b in batches)
+        if loader and not dry_run:
+            synced_batches = loader.sync_batches(batches)
+            state["last_batch_history_id"] = max_batch_id
+            state["total_batches_synced"] = state.get("total_batches_synced", 0) + synced_batches
+            logger.info(f"    Successfully synced {synced_batches} batches to MongoDB.")
+        else:
+            logger.info(f"    [Dry-run] Sample batch: {batches[-1]['BatchNumber']} ({batches[-1]['RecipeName']})")
+
+    # 2. Fetch & Sync Alarms
+    logger.info(f"--> Extracting alarms (limit: {alarm_limit})...")
+    alarms = reader.fetch_alarms(limit=alarm_limit)
+    logger.info(f"    Extracted {len(alarms)} alarms from SQL Server.")
+    if loader and not dry_run and alarms:
+        synced_alarms = loader.sync_alarms(alarms)
+        state["total_alarms_synced"] = state.get("total_alarms_synced", 0) + synced_alarms
+        logger.info(f"    Successfully synced {synced_alarms} alarms to MongoDB.")
+
+    # 3. Fetch & Sync Audit Trail
+    # If sync_all, extract the recent 25,000 active production audit events (2026 batches)
+    if sync_all:
+        audit_watermark = 1611000  # Start from September 2026 active batches
+        audit_chunk = 25000
+    else:
+        audit_watermark = 0 if full_sync else state.get("last_audit_scada_id", 0)
+        audit_chunk = config["ingestion"].get("audit_chunk_size", 2000)
+
+    logger.info(f"--> Extracting SCADA audit trail (after Id: {audit_watermark}, limit: {audit_chunk})...")
+    audits = reader.fetch_audit_system(watermark_id=audit_watermark, limit=audit_chunk)
+    logger.info(f"    Extracted {len(audits)} audit events from SQL Server.")
+    if audits:
+        max_audit_id = max(a["Id"] for a in audits)
+        if loader and not dry_run:
+            synced_audits = loader.sync_audit_events(audits)
+            state["last_audit_scada_id"] = max_audit_id
+            state["total_audits_synced"] = state.get("total_audits_synced", 0) + synced_audits
+            logger.info(f"    Successfully synced {synced_audits} audit records to MongoDB.")
+
+    # 4. Fetch & Sync Recipes
+    logger.info(f"--> Extracting XML recipes (limit: {recipe_limit})...")
+    recipes = reader.fetch_recipes(limit=recipe_limit)
+    logger.info(f"    Extracted {len(recipes)} recipes from SQL Server.")
+    if loader and not dry_run and recipes:
+        synced_recipes = loader.sync_recipes(recipes)
+        logger.info(f"    Successfully synced {synced_recipes} recipes to MongoDB.")
+
+    # 5. Update Live Status
+    latest_batch = batches[-1] if batches else None
+    if loader and not dry_run:
+        loader.update_live_status(latest_batch=latest_batch, is_online=True)
+        state["last_sync_at"] = datetime.now(timezone.utc).isoformat()
+        loader.save_state(state)
+
+    reader.close()
+
+    summary = {
+        "status": "COMPLETED",
+        "batches_extracted": len(batches),
+        "alarms_extracted": len(alarms),
+        "audits_extracted": len(audits),
+        "recipes_extracted": len(recipes),
+        "watermark_batch_id": state.get("last_batch_history_id"),
+        "watermark_audit_id": state.get("last_audit_scada_id"),
+    }
+    logger.info(f"Run completed successfully: {json.dumps(summary)}")
+    return summary
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="ADAVIS SQL Ingestion Tool (FBP-02)")
+    parser.add_argument("--all", action="store_true", help="Sync all batches, recipes, alarms, and recent audits")
+    parser.add_argument("--full-sync", action="store_true", help="Reset watermarks and run full sync")
+    parser.add_argument("--limit", type=int, default=500, help="Maximum batches per cycle")
+    parser.add_argument("--dry-run", action="store_true", help="Extract without writing to MongoDB")
+    args = parser.parse_args()
+
+    run_sync(full_sync=args.full_sync, sync_all=args.all, limit=args.limit, dry_run=args.dry_run)

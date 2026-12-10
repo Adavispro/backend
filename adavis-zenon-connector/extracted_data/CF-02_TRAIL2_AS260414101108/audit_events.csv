@@ -1,0 +1,54 @@
+timestamp,unix_timestamp,event_description,milliseconds,user,station,batch_id,event_category
+2026-04-14 15:20:14,1776160214,@Modify spontaneous value@: (TRAIL2),399,av81311,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:20:24,1776160224,@Modify spontaneous value@: @Old@: (5000)  @New@: (30000),22,av81311,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:20:29,1776160229,@Recipe values of@ 'TRIAL' @have been read,459,av81311,ACG-PC,TRAIL2,RECIPE_EXECUTION
+2026-04-14 15:20:31,1776160231,@Recipe@ 'TRIAL' @has been executed,21,av81311,ACG-PC,TRAIL2,RECIPE_EXECUTION
+2026-04-14 15:20:42,1776160242,$Batch Started By :  ;%User - full name,427,,,TRAIL2,BATCH_LIFECYCLE
+2026-04-14 15:20:51,1776160251,$Machine Running By ;%User - full name,926,,,TRAIL2,SYSTEM
+2026-04-14 15:21:01,1776160261,$Machine Stopped By ;%User - full name,175,,,TRAIL2,SYSTEM
+2026-04-14 15:21:06,1776160266,@User@ 'av81311 - vivekananda' @logged out,720,0000,ACG-PC,TRAIL2,SECURITY
+2026-04-14 15:21:15,1776160275,@User@ 'pr27703 - raghava prasad babu' @logged in,235,pr27703,ACG-PC,TRAIL2,SECURITY
+2026-04-14 15:21:20,1776160280,$Machine Running By ;%User - full name,735,,,TRAIL2,SYSTEM
+2026-04-14 15:21:26,1776160286,@Modify spontaneous value@: @Old@: (0)  @New@: (1),750,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:21:27,1776160287,@Modify spontaneous value@: @Old@: (0)  @New@: (1),531,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:21:29,1776160289,@Modify spontaneous value@: @Old@: (1)  @New@: (0),828,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:21:30,1776160290,@Modify spontaneous value@: @Old@: (1)  @New@: (0),31,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:21:30,1776160290,@Modify spontaneous value@: @Old@: (1)  @New@: (0),281,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:21:30,1776160290,@Modify spontaneous value@: @Old@: (1)  @New@: (0),531,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:21:30,1776160290,@Modify spontaneous value@: @Old@: (1)  @New@: (0),812,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:21:31,1776160291,@Modify spontaneous value@: @Old@: (0)  @New@: (1),171,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:27:07,1776160627,@Modify spontaneous value@: @Old@: (1)  @New@: (0),76,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:27:20,1776160640,@Modify spontaneous value@: @Old@: (0)  @New@: (1),122,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:36:59,1776161219,$Machine Stopped By ;%User - full name,753,,,TRAIL2,SYSTEM
+2026-04-14 15:37:14,1776161234,$Machine Running By ;%User - full name,674,,,TRAIL2,SYSTEM
+2026-04-14 15:41:00,1776161460,$Machine Stopped By ;%User - full name,49,,,TRAIL2,SYSTEM
+2026-04-14 15:41:05,1776161465,$Batch Stopped By :  ;%User - full name,719,,,TRAIL2,BATCH_LIFECYCLE
+2026-04-14 15:41:15,1776161475,@Modify spontaneous value@: @Old@: (0)  @New@: (1),687,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:15,1776161475,@Modify spontaneous value@: @Old@: (0)  @New@: (0),703,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:15,1776161475,@Modify spontaneous value@: @Old@: (0)  @New@: (1),812,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:15,1776161475,@Modify spontaneous value@: @Old@: (0)  @New@: (0),875,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:16,1776161476,@Modify spontaneous value@: @Old@: (0)  @New@: (1),62,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:16,1776161476,@Modify spontaneous value@: @Old@: (0)  @New@: (0),62,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (1),93,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (0),109,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (1),203,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (0),281,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (1),468,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (0),484,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (1),578,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (0),656,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (1),859,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (0),875,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:19,1776161479,@Modify spontaneous value@: @Old@: (0)  @New@: (1),937,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:20,1776161480,@Modify spontaneous value@: @Old@: (0)  @New@: (0),15,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:20,1776161480,@Modify spontaneous value@: @Old@: (0)  @New@: (1),203,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:20,1776161480,@Modify spontaneous value@: @Old@: (0)  @New@: (0),203,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:25,1776161485,@Modify spontaneous value@: @Old@: (1)  @New@: (0),530,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:25,1776161485,@Modify spontaneous value@: @Old@: (1)  @New@: (0),843,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:26,1776161486,@Modify spontaneous value@: @Old@: (0)  @New@: (1),421,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:26,1776161486,@Modify spontaneous value@: @Old@: (0)  @New@: (1),718,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:26,1776161486,@Modify spontaneous value@: @Old@: (0)  @New@: (1),999,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:27,1776161487,@Modify spontaneous value@: @Old@: (0)  @New@: (1),327,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:27,1776161487,@Modify spontaneous value@: @Old@: (0)  @New@: (1),608,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:27,1776161487,@Modify spontaneous value@: @Old@: (1)  @New@: (0),858,pr27703,ACG-PC,TRAIL2,PARAM_CHANGE
+2026-04-14 15:41:32,1776161492,@User@ 'pr27703 - raghava prasad babu' @logged out,202,0000,ACG-PC,TRAIL2,SECURITY

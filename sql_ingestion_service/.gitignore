@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+logs/
+.state.json
+staging/extracted_json/
+staging/raw/
+.env

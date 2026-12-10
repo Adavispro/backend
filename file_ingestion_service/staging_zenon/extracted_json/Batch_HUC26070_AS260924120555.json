@@ -1,0 +1,3391 @@
+{
+  "batchInfo": {
+    "archiveId": "AS260924120555",
+    "batchId": "HUC26070",
+    "productRecipe": "Venlafaxine150mg capsules",
+    "operator": "k chandu",
+    "startTime": "2026-09-24T03:08:27+00:00",
+    "endTime": "2026-09-24T17:35:52+00:00",
+    "durationSeconds": 52045,
+    "status": "COMPLETED",
+    "sourceFile": "AS260924120555.ARS",
+    "checksumSha256": "1d4e02d9b47da0fde2388fb4bec1693bfccb08ed58aadf7b887410d99bfeffe8"
+  },
+  "productionMeasurements": [
+    {
+      "timestamp": "2026-09-23T23:46:20+00:00",
+      "unixTimestamp": 1790207180,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-23T23:46:20+00:00",
+      "unixTimestamp": 1790207180,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-23T23:46:20+00:00",
+      "unixTimestamp": 1790207180,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-23T23:46:20+00:00",
+      "unixTimestamp": 1790207180,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-23T23:56:22+00:00",
+      "unixTimestamp": 1790207782,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-23T23:56:22+00:00",
+      "unixTimestamp": 1790207782,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-23T23:56:22+00:00",
+      "unixTimestamp": 1790207782,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-23T23:56:22+00:00",
+      "unixTimestamp": 1790207782,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:06:24+00:00",
+      "unixTimestamp": 1790208384,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:06:24+00:00",
+      "unixTimestamp": 1790208384,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:06:24+00:00",
+      "unixTimestamp": 1790208384,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:06:24+00:00",
+      "unixTimestamp": 1790208384,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:16:25+00:00",
+      "unixTimestamp": 1790208985,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:16:25+00:00",
+      "unixTimestamp": 1790208985,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:16:25+00:00",
+      "unixTimestamp": 1790208985,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:16:25+00:00",
+      "unixTimestamp": 1790208985,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:26:27+00:00",
+      "unixTimestamp": 1790209587,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:26:27+00:00",
+      "unixTimestamp": 1790209587,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:26:27+00:00",
+      "unixTimestamp": 1790209587,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:26:27+00:00",
+      "unixTimestamp": 1790209587,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:44:35+00:00",
+      "unixTimestamp": 1790210675,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:44:35+00:00",
+      "unixTimestamp": 1790210675,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:44:35+00:00",
+      "unixTimestamp": 1790210675,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:44:35+00:00",
+      "unixTimestamp": 1790210675,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:54:37+00:00",
+      "unixTimestamp": 1790211277,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:54:37+00:00",
+      "unixTimestamp": 1790211277,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:54:37+00:00",
+      "unixTimestamp": 1790211277,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T00:54:37+00:00",
+      "unixTimestamp": 1790211277,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:04:39+00:00",
+      "unixTimestamp": 1790211879,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:04:39+00:00",
+      "unixTimestamp": 1790211879,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:04:39+00:00",
+      "unixTimestamp": 1790211879,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:04:39+00:00",
+      "unixTimestamp": 1790211879,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:14:41+00:00",
+      "unixTimestamp": 1790212481,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:14:41+00:00",
+      "unixTimestamp": 1790212481,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:14:41+00:00",
+      "unixTimestamp": 1790212481,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:14:41+00:00",
+      "unixTimestamp": 1790212481,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:24:43+00:00",
+      "unixTimestamp": 1790213083,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:24:43+00:00",
+      "unixTimestamp": 1790213083,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:24:43+00:00",
+      "unixTimestamp": 1790213083,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:24:43+00:00",
+      "unixTimestamp": 1790213083,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:34:45+00:00",
+      "unixTimestamp": 1790213685,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:34:45+00:00",
+      "unixTimestamp": 1790213685,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:34:45+00:00",
+      "unixTimestamp": 1790213685,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:34:45+00:00",
+      "unixTimestamp": 1790213685,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:57:34+00:00",
+      "unixTimestamp": 1790215054,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:57:34+00:00",
+      "unixTimestamp": 1790215054,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:57:34+00:00",
+      "unixTimestamp": 1790215054,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T01:57:34+00:00",
+      "unixTimestamp": 1790215054,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:08:50+00:00",
+      "unixTimestamp": 1790215730,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:08:50+00:00",
+      "unixTimestamp": 1790215730,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:08:50+00:00",
+      "unixTimestamp": 1790215730,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:08:50+00:00",
+      "unixTimestamp": 1790215730,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:24:28+00:00",
+      "unixTimestamp": 1790216668,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:24:28+00:00",
+      "unixTimestamp": 1790216668,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:24:28+00:00",
+      "unixTimestamp": 1790216668,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:24:28+00:00",
+      "unixTimestamp": 1790216668,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:44:05+00:00",
+      "unixTimestamp": 1790217845,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:44:05+00:00",
+      "unixTimestamp": 1790217845,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:44:05+00:00",
+      "unixTimestamp": 1790217845,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:44:05+00:00",
+      "unixTimestamp": 1790217845,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:54:06+00:00",
+      "unixTimestamp": 1790218446,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:54:06+00:00",
+      "unixTimestamp": 1790218446,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:54:06+00:00",
+      "unixTimestamp": 1790218446,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T02:54:06+00:00",
+      "unixTimestamp": 1790218446,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:04:08+00:00",
+      "unixTimestamp": 1790219048,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:04:08+00:00",
+      "unixTimestamp": 1790219048,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:04:08+00:00",
+      "unixTimestamp": 1790219048,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:04:08+00:00",
+      "unixTimestamp": 1790219048,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:14:11+00:00",
+      "unixTimestamp": 1790219651,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:14:11+00:00",
+      "unixTimestamp": 1790219651,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:14:11+00:00",
+      "unixTimestamp": 1790219651,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:14:11+00:00",
+      "unixTimestamp": 1790219651,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:24:12+00:00",
+      "unixTimestamp": 1790220252,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:24:12+00:00",
+      "unixTimestamp": 1790220252,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:24:12+00:00",
+      "unixTimestamp": 1790220252,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:24:12+00:00",
+      "unixTimestamp": 1790220252,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:34:14+00:00",
+      "unixTimestamp": 1790220854,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:34:14+00:00",
+      "unixTimestamp": 1790220854,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:34:14+00:00",
+      "unixTimestamp": 1790220854,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:34:14+00:00",
+      "unixTimestamp": 1790220854,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:44:16+00:00",
+      "unixTimestamp": 1790221456,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:44:16+00:00",
+      "unixTimestamp": 1790221456,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:44:16+00:00",
+      "unixTimestamp": 1790221456,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:44:16+00:00",
+      "unixTimestamp": 1790221456,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:54:19+00:00",
+      "unixTimestamp": 1790222059,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:54:19+00:00",
+      "unixTimestamp": 1790222059,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:54:19+00:00",
+      "unixTimestamp": 1790222059,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T03:54:19+00:00",
+      "unixTimestamp": 1790222059,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:04:20+00:00",
+      "unixTimestamp": 1790222660,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:04:20+00:00",
+      "unixTimestamp": 1790222660,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:04:20+00:00",
+      "unixTimestamp": 1790222660,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:04:20+00:00",
+      "unixTimestamp": 1790222660,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:14:22+00:00",
+      "unixTimestamp": 1790223262,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:14:22+00:00",
+      "unixTimestamp": 1790223262,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:14:22+00:00",
+      "unixTimestamp": 1790223262,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:14:22+00:00",
+      "unixTimestamp": 1790223262,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:24:24+00:00",
+      "unixTimestamp": 1790223864,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:24:24+00:00",
+      "unixTimestamp": 1790223864,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:24:24+00:00",
+      "unixTimestamp": 1790223864,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:24:24+00:00",
+      "unixTimestamp": 1790223864,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:34:27+00:00",
+      "unixTimestamp": 1790224467,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:34:27+00:00",
+      "unixTimestamp": 1790224467,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:34:27+00:00",
+      "unixTimestamp": 1790224467,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:34:27+00:00",
+      "unixTimestamp": 1790224467,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:44:28+00:00",
+      "unixTimestamp": 1790225068,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:44:28+00:00",
+      "unixTimestamp": 1790225068,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:44:28+00:00",
+      "unixTimestamp": 1790225068,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:44:28+00:00",
+      "unixTimestamp": 1790225068,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:54:30+00:00",
+      "unixTimestamp": 1790225670,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:54:30+00:00",
+      "unixTimestamp": 1790225670,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:54:30+00:00",
+      "unixTimestamp": 1790225670,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T04:54:30+00:00",
+      "unixTimestamp": 1790225670,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:04:32+00:00",
+      "unixTimestamp": 1790226272,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:04:32+00:00",
+      "unixTimestamp": 1790226272,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:04:32+00:00",
+      "unixTimestamp": 1790226272,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:04:32+00:00",
+      "unixTimestamp": 1790226272,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:14:34+00:00",
+      "unixTimestamp": 1790226874,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:14:34+00:00",
+      "unixTimestamp": 1790226874,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:14:34+00:00",
+      "unixTimestamp": 1790226874,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:14:34+00:00",
+      "unixTimestamp": 1790226874,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:24:36+00:00",
+      "unixTimestamp": 1790227476,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:24:36+00:00",
+      "unixTimestamp": 1790227476,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:24:36+00:00",
+      "unixTimestamp": 1790227476,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:24:36+00:00",
+      "unixTimestamp": 1790227476,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:52:02+00:00",
+      "unixTimestamp": 1790229122,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:52:02+00:00",
+      "unixTimestamp": 1790229122,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:52:02+00:00",
+      "unixTimestamp": 1790229122,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T05:52:02+00:00",
+      "unixTimestamp": 1790229122,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:05:03+00:00",
+      "unixTimestamp": 1790229903,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:05:03+00:00",
+      "unixTimestamp": 1790229903,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:05:03+00:00",
+      "unixTimestamp": 1790229903,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:05:03+00:00",
+      "unixTimestamp": 1790229903,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:15:06+00:00",
+      "unixTimestamp": 1790230506,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:15:06+00:00",
+      "unixTimestamp": 1790230506,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:15:06+00:00",
+      "unixTimestamp": 1790230506,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:15:06+00:00",
+      "unixTimestamp": 1790230506,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:25:08+00:00",
+      "unixTimestamp": 1790231108,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:25:08+00:00",
+      "unixTimestamp": 1790231108,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:25:08+00:00",
+      "unixTimestamp": 1790231108,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:25:08+00:00",
+      "unixTimestamp": 1790231108,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:35:10+00:00",
+      "unixTimestamp": 1790231710,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:35:10+00:00",
+      "unixTimestamp": 1790231710,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:35:10+00:00",
+      "unixTimestamp": 1790231710,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:35:10+00:00",
+      "unixTimestamp": 1790231710,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:45:12+00:00",
+      "unixTimestamp": 1790232312,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:45:12+00:00",
+      "unixTimestamp": 1790232312,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:45:12+00:00",
+      "unixTimestamp": 1790232312,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T06:45:12+00:00",
+      "unixTimestamp": 1790232312,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:04:45+00:00",
+      "unixTimestamp": 1790233485,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:04:45+00:00",
+      "unixTimestamp": 1790233485,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:04:45+00:00",
+      "unixTimestamp": 1790233485,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:04:45+00:00",
+      "unixTimestamp": 1790233485,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:14:47+00:00",
+      "unixTimestamp": 1790234087,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:14:47+00:00",
+      "unixTimestamp": 1790234087,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:14:47+00:00",
+      "unixTimestamp": 1790234087,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:14:47+00:00",
+      "unixTimestamp": 1790234087,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:35:42+00:00",
+      "unixTimestamp": 1790235342,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:35:42+00:00",
+      "unixTimestamp": 1790235342,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:35:42+00:00",
+      "unixTimestamp": 1790235342,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:35:42+00:00",
+      "unixTimestamp": 1790235342,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:45:43+00:00",
+      "unixTimestamp": 1790235943,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:45:43+00:00",
+      "unixTimestamp": 1790235943,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:45:43+00:00",
+      "unixTimestamp": 1790235943,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:45:43+00:00",
+      "unixTimestamp": 1790235943,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:55:45+00:00",
+      "unixTimestamp": 1790236545,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:55:45+00:00",
+      "unixTimestamp": 1790236545,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:55:45+00:00",
+      "unixTimestamp": 1790236545,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T07:55:45+00:00",
+      "unixTimestamp": 1790236545,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:05:48+00:00",
+      "unixTimestamp": 1790237148,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:05:48+00:00",
+      "unixTimestamp": 1790237148,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:05:48+00:00",
+      "unixTimestamp": 1790237148,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:05:48+00:00",
+      "unixTimestamp": 1790237148,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:35:12+00:00",
+      "unixTimestamp": 1790238912,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:35:12+00:00",
+      "unixTimestamp": 1790238912,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:35:12+00:00",
+      "unixTimestamp": 1790238912,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:35:12+00:00",
+      "unixTimestamp": 1790238912,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:46:50+00:00",
+      "unixTimestamp": 1790239610,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:46:50+00:00",
+      "unixTimestamp": 1790239610,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:46:50+00:00",
+      "unixTimestamp": 1790239610,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T08:46:50+00:00",
+      "unixTimestamp": 1790239610,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:04:35+00:00",
+      "unixTimestamp": 1790240675,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:04:35+00:00",
+      "unixTimestamp": 1790240675,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:04:35+00:00",
+      "unixTimestamp": 1790240675,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:04:35+00:00",
+      "unixTimestamp": 1790240675,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:14:37+00:00",
+      "unixTimestamp": 1790241277,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:14:37+00:00",
+      "unixTimestamp": 1790241277,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:14:37+00:00",
+      "unixTimestamp": 1790241277,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:14:37+00:00",
+      "unixTimestamp": 1790241277,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:24:38+00:00",
+      "unixTimestamp": 1790241878,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:24:38+00:00",
+      "unixTimestamp": 1790241878,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:24:38+00:00",
+      "unixTimestamp": 1790241878,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:24:38+00:00",
+      "unixTimestamp": 1790241878,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:34:41+00:00",
+      "unixTimestamp": 1790242481,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:34:41+00:00",
+      "unixTimestamp": 1790242481,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:34:41+00:00",
+      "unixTimestamp": 1790242481,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:34:41+00:00",
+      "unixTimestamp": 1790242481,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:44:43+00:00",
+      "unixTimestamp": 1790243083,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:44:43+00:00",
+      "unixTimestamp": 1790243083,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:44:43+00:00",
+      "unixTimestamp": 1790243083,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:44:43+00:00",
+      "unixTimestamp": 1790243083,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:54:45+00:00",
+      "unixTimestamp": 1790243685,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:54:45+00:00",
+      "unixTimestamp": 1790243685,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:54:45+00:00",
+      "unixTimestamp": 1790243685,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T09:54:45+00:00",
+      "unixTimestamp": 1790243685,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:04:46+00:00",
+      "unixTimestamp": 1790244286,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:04:46+00:00",
+      "unixTimestamp": 1790244286,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:04:46+00:00",
+      "unixTimestamp": 1790244286,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:04:46+00:00",
+      "unixTimestamp": 1790244286,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:14:48+00:00",
+      "unixTimestamp": 1790244888,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:14:48+00:00",
+      "unixTimestamp": 1790244888,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:14:48+00:00",
+      "unixTimestamp": 1790244888,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:14:48+00:00",
+      "unixTimestamp": 1790244888,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:24:51+00:00",
+      "unixTimestamp": 1790245491,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:24:51+00:00",
+      "unixTimestamp": 1790245491,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:24:51+00:00",
+      "unixTimestamp": 1790245491,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:24:51+00:00",
+      "unixTimestamp": 1790245491,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:38:22+00:00",
+      "unixTimestamp": 1790246302,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:38:22+00:00",
+      "unixTimestamp": 1790246302,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:38:22+00:00",
+      "unixTimestamp": 1790246302,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:38:22+00:00",
+      "unixTimestamp": 1790246302,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:53:45+00:00",
+      "unixTimestamp": 1790247225,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:53:45+00:00",
+      "unixTimestamp": 1790247225,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:53:45+00:00",
+      "unixTimestamp": 1790247225,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T10:53:45+00:00",
+      "unixTimestamp": 1790247225,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:03:47+00:00",
+      "unixTimestamp": 1790247827,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:03:47+00:00",
+      "unixTimestamp": 1790247827,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:03:47+00:00",
+      "unixTimestamp": 1790247827,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:03:47+00:00",
+      "unixTimestamp": 1790247827,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:13:48+00:00",
+      "unixTimestamp": 1790248428,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:13:48+00:00",
+      "unixTimestamp": 1790248428,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:13:48+00:00",
+      "unixTimestamp": 1790248428,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:13:48+00:00",
+      "unixTimestamp": 1790248428,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:23:51+00:00",
+      "unixTimestamp": 1790249031,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:23:51+00:00",
+      "unixTimestamp": 1790249031,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:23:51+00:00",
+      "unixTimestamp": 1790249031,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:23:51+00:00",
+      "unixTimestamp": 1790249031,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:43:04+00:00",
+      "unixTimestamp": 1790250184,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:43:04+00:00",
+      "unixTimestamp": 1790250184,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:43:04+00:00",
+      "unixTimestamp": 1790250184,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:43:04+00:00",
+      "unixTimestamp": 1790250184,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:53:06+00:00",
+      "unixTimestamp": 1790250786,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:53:06+00:00",
+      "unixTimestamp": 1790250786,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:53:06+00:00",
+      "unixTimestamp": 1790250786,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T11:53:06+00:00",
+      "unixTimestamp": 1790250786,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:03:08+00:00",
+      "unixTimestamp": 1790251388,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:03:08+00:00",
+      "unixTimestamp": 1790251388,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:03:08+00:00",
+      "unixTimestamp": 1790251388,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:03:08+00:00",
+      "unixTimestamp": 1790251388,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    }
+  ],
+  "summaryProcessValues": [
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 5,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 6,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 7,
+      "value": 2.25,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 8,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 9,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 10,
+      "value": 2.25,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 11,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 12,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    }
+  ],
+  "reportValues": [
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 1,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 2,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 3,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 4,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 5,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 6,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 7,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 8,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 9,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 10,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 11,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 12,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 13,
+      "value": 36.0,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 14,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 15,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:53+00:00",
+      "unixTimestamp": 1790251553,
+      "milliseconds": 0,
+      "variableIndex": 16,
+      "value": 36.000008,
+      "statusHex": "0x0"
+    }
+  ],
+  "auditEvents": [
+    {
+      "timestamp": "2026-09-24T05:26:02+00:00",
+      "unixTimestamp": 1790227562,
+      "milliseconds": 78,
+      "userId": "pr27703",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:26:08+00:00",
+      "unixTimestamp": 1790227568,
+      "milliseconds": 656,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:27:00+00:00",
+      "unixTimestamp": 1790227620,
+      "milliseconds": 934,
+      "userId": "pr27703",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:27:02+00:00",
+      "unixTimestamp": 1790227622,
+      "milliseconds": 512,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:29:07+00:00",
+      "unixTimestamp": 1790227747,
+      "milliseconds": 596,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:29:28+00:00",
+      "unixTimestamp": 1790227768,
+      "milliseconds": 986,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:32:01+00:00",
+      "unixTimestamp": 1790227921,
+      "milliseconds": 365,
+      "userId": "pr27703",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:32:07+00:00",
+      "unixTimestamp": 1790227927,
+      "milliseconds": 443,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:32:55+00:00",
+      "unixTimestamp": 1790227975,
+      "milliseconds": 828,
+      "userId": "pr27703",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:32:57+00:00",
+      "unixTimestamp": 1790227977,
+      "milliseconds": 422,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:34:32+00:00",
+      "unixTimestamp": 1790228072,
+      "milliseconds": 56,
+      "userId": "pr27703",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:34:46+00:00",
+      "unixTimestamp": 1790228086,
+      "milliseconds": 883,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:37:06+00:00",
+      "unixTimestamp": 1790228226,
+      "milliseconds": 826,
+      "userId": "pr27703",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:37:09+00:00",
+      "unixTimestamp": 1790228229,
+      "milliseconds": 154,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:37:25+00:00",
+      "unixTimestamp": 1790228245,
+      "milliseconds": 512,
+      "userId": "pr27703",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:37:40+00:00",
+      "unixTimestamp": 1790228260,
+      "milliseconds": 245,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:42:00+00:00",
+      "unixTimestamp": 1790228520,
+      "milliseconds": 571,
+      "userId": "pr27703",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:42:01+00:00",
+      "unixTimestamp": 1790228521,
+      "milliseconds": 649,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:54:26+00:00",
+      "unixTimestamp": 1790229266,
+      "milliseconds": 906,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T05:55:04+00:00",
+      "unixTimestamp": 1790229304,
+      "milliseconds": 747,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T06:54:17+00:00",
+      "unixTimestamp": 1790232857,
+      "milliseconds": 547,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T06:54:45+00:00",
+      "unixTimestamp": 1790232885,
+      "milliseconds": 233,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T07:22:03+00:00",
+      "unixTimestamp": 1790234523,
+      "milliseconds": 238,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T07:23:01+00:00",
+      "unixTimestamp": 1790234581,
+      "milliseconds": 154,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T07:23:20+00:00",
+      "unixTimestamp": 1790234600,
+      "milliseconds": 465,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T07:23:44+00:00",
+      "unixTimestamp": 1790234624,
+      "milliseconds": 307,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T07:25:19+00:00",
+      "unixTimestamp": 1790234719,
+      "milliseconds": 332,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T07:25:41+00:00",
+      "unixTimestamp": 1790234741,
+      "milliseconds": 987,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T07:55:40+00:00",
+      "unixTimestamp": 1790236540,
+      "milliseconds": 323,
+      "userId": "0000",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'pr27703 - raghava prasad babu' @logged out",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:11:17+00:00",
+      "unixTimestamp": 1790237477,
+      "milliseconds": 693,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:11:42+00:00",
+      "unixTimestamp": 1790237502,
+      "milliseconds": 785,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:13:45+00:00",
+      "unixTimestamp": 1790237625,
+      "milliseconds": 665,
+      "userId": "pr27703",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'pr27703 - raghava prasad babu' @logged in",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:18:04+00:00",
+      "unixTimestamp": 1790237884,
+      "milliseconds": 725,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:18:57+00:00",
+      "unixTimestamp": 1790237937,
+      "milliseconds": 362,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:21:03+00:00",
+      "unixTimestamp": 1790238063,
+      "milliseconds": 572,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:21:58+00:00",
+      "unixTimestamp": 1790238118,
+      "milliseconds": 818,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:25:09+00:00",
+      "unixTimestamp": 1790238309,
+      "milliseconds": 256,
+      "userId": "0000",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'pr27703 - raghava prasad babu' @logged out",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:25:10+00:00",
+      "unixTimestamp": 1790238310,
+      "milliseconds": 302,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:25:10+00:00",
+      "unixTimestamp": 1790238310,
+      "milliseconds": 334,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'kc90342 - k chandu' @logged in",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:25:12+00:00",
+      "unixTimestamp": 1790238312,
+      "milliseconds": 943,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:36:33+00:00",
+      "unixTimestamp": 1790238993,
+      "milliseconds": 830,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:36:50+00:00",
+      "unixTimestamp": 1790239010,
+      "milliseconds": 454,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:54:10+00:00",
+      "unixTimestamp": 1790240050,
+      "milliseconds": 268,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T08:54:35+00:00",
+      "unixTimestamp": 1790240075,
+      "milliseconds": 953,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T10:24:04+00:00",
+      "unixTimestamp": 1790245444,
+      "milliseconds": 933,
+      "userId": "0000",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'kc90342 - k chandu' @logged out",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T10:25:02+00:00",
+      "unixTimestamp": 1790245502,
+      "milliseconds": 210,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T10:25:20+00:00",
+      "unixTimestamp": 1790245520,
+      "milliseconds": 615,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T10:27:14+00:00",
+      "unixTimestamp": 1790245634,
+      "milliseconds": 216,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'kc90342 - k chandu' @logged in",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T10:27:30+00:00",
+      "unixTimestamp": 1790245650,
+      "milliseconds": 856,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T10:28:22+00:00",
+      "unixTimestamp": 1790245702,
+      "milliseconds": 165,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T10:43:22+00:00",
+      "unixTimestamp": 1790246602,
+      "milliseconds": 847,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T10:43:44+00:00",
+      "unixTimestamp": 1790246624,
+      "milliseconds": 830,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T11:32:38+00:00",
+      "unixTimestamp": 1790249558,
+      "milliseconds": 302,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T11:33:04+00:00",
+      "unixTimestamp": 1790249584,
+      "milliseconds": 580,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:03:13+00:00",
+      "unixTimestamp": 1790251393,
+      "milliseconds": 274,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:03:34+00:00",
+      "unixTimestamp": 1790251414,
+      "milliseconds": 85,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:04:34+00:00",
+      "unixTimestamp": 1790251474,
+      "milliseconds": 487,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:04:44+00:00",
+      "unixTimestamp": 1790251484,
+      "milliseconds": 330,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:27+00:00",
+      "unixTimestamp": 1790251527,
+      "milliseconds": 467,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:35+00:00",
+      "unixTimestamp": 1790251535,
+      "milliseconds": 639,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:35+00:00",
+      "unixTimestamp": 1790251535,
+      "milliseconds": 857,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:36+00:00",
+      "unixTimestamp": 1790251536,
+      "milliseconds": 92,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:36+00:00",
+      "unixTimestamp": 1790251536,
+      "milliseconds": 404,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:36+00:00",
+      "unixTimestamp": 1790251536,
+      "milliseconds": 654,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:36+00:00",
+      "unixTimestamp": 1790251536,
+      "milliseconds": 920,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:37+00:00",
+      "unixTimestamp": 1790251537,
+      "milliseconds": 170,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:37+00:00",
+      "unixTimestamp": 1790251537,
+      "milliseconds": 357,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:37+00:00",
+      "unixTimestamp": 1790251537,
+      "milliseconds": 576,
+      "userId": "kc90342",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:40+00:00",
+      "unixTimestamp": 1790251540,
+      "milliseconds": 91,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Running By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:51+00:00",
+      "unixTimestamp": 1790251551,
+      "milliseconds": 137,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Machine Stopped By ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:52+00:00",
+      "unixTimestamp": 1790251552,
+      "milliseconds": 559,
+      "userId": "",
+      "station": "",
+      "eventDescription": "$Batch Stopped By :  ;%User - full name",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:07:19+00:00",
+      "unixTimestamp": 1790251639,
+      "milliseconds": 537,
+      "userId": "0000",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'kc90342 - k chandu' @logged out",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:14:47+00:00",
+      "unixTimestamp": 1790252087,
+      "milliseconds": 770,
+      "userId": "tj190705",
+      "station": "ACG-PC",
+      "eventDescription": "@Invalid password!@",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:15:20+00:00",
+      "unixTimestamp": 1790252120,
+      "milliseconds": 856,
+      "userId": "tj190705",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'tj190705 - T jitendra' @logged in",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:15:35+00:00",
+      "unixTimestamp": 1790252135,
+      "milliseconds": 323,
+      "userId": "tj190705",
+      "station": "ACG-PC",
+      "eventDescription": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:50:03+00:00",
+      "unixTimestamp": 1790254203,
+      "milliseconds": 999,
+      "userId": "0000",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'tj190705 - T jitendra' @logged out",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T12:53:53+00:00",
+      "unixTimestamp": 1790254433,
+      "milliseconds": 841,
+      "userId": "0000",
+      "station": "ACG-PC",
+      "eventDescription": "@Invalid user identification!@ -",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T13:11:23+00:00",
+      "unixTimestamp": 1790255483,
+      "milliseconds": 415,
+      "userId": "mv90125",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'mv90125 - M venkata rami reddy' @logged in",
+      "sourceFile": "C260924.CEL"
+    },
+    {
+      "timestamp": "2026-09-24T13:23:03+00:00",
+      "unixTimestamp": 1790256183,
+      "milliseconds": 956,
+      "userId": "0000",
+      "station": "ACG-PC",
+      "eventDescription": "@User@ 'mv90125 - M venkata rami reddy' @logged out",
+      "sourceFile": "C260924.CEL"
+    }
+  ],
+  "alarms": [
+    {
+      "timestamp": "2026-09-24T05:26:08+00:00",
+      "unixTimestamp": 1790227568,
+      "milliseconds": 515,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:29:07+00:00",
+      "unixTimestamp": 1790227747,
+      "milliseconds": 487,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:32:07+00:00",
+      "unixTimestamp": 1790227927,
+      "milliseconds": 302,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:34:46+00:00",
+      "unixTimestamp": 1790228086,
+      "milliseconds": 742,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:37:41+00:00",
+      "unixTimestamp": 1790228261,
+      "milliseconds": 370,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:37:51+00:00",
+      "unixTimestamp": 1790228271,
+      "milliseconds": 667,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:37:52+00:00",
+      "unixTimestamp": 1790228272,
+      "milliseconds": 901,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:39:46+00:00",
+      "unixTimestamp": 1790228386,
+      "milliseconds": 924,
+      "alarmVariableId": 8398,
+      "alarmVariableHex": "0x20ce",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:54:26+00:00",
+      "unixTimestamp": 1790229266,
+      "milliseconds": 796,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:54:28+00:00",
+      "unixTimestamp": 1790229268,
+      "milliseconds": 15,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T05:54:28+00:00",
+      "unixTimestamp": 1790229268,
+      "milliseconds": 62,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T06:54:17+00:00",
+      "unixTimestamp": 1790232857,
+      "milliseconds": 407,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T06:54:18+00:00",
+      "unixTimestamp": 1790232858,
+      "milliseconds": 719,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T06:54:18+00:00",
+      "unixTimestamp": 1790232858,
+      "milliseconds": 766,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T07:22:03+00:00",
+      "unixTimestamp": 1790234523,
+      "milliseconds": 97,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T07:22:05+00:00",
+      "unixTimestamp": 1790234525,
+      "milliseconds": 738,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T07:22:05+00:00",
+      "unixTimestamp": 1790234525,
+      "milliseconds": 785,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T07:23:20+00:00",
+      "unixTimestamp": 1790234600,
+      "milliseconds": 356,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T07:23:21+00:00",
+      "unixTimestamp": 1790234601,
+      "milliseconds": 543,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T07:23:21+00:00",
+      "unixTimestamp": 1790234601,
+      "milliseconds": 590,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T07:25:20+00:00",
+      "unixTimestamp": 1790234720,
+      "milliseconds": 410,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T07:25:20+00:00",
+      "unixTimestamp": 1790234720,
+      "milliseconds": 410,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T07:25:20+00:00",
+      "unixTimestamp": 1790234720,
+      "milliseconds": 457,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:11:17+00:00",
+      "unixTimestamp": 1790237477,
+      "milliseconds": 552,
+      "alarmVariableId": 8405,
+      "alarmVariableHex": "0x20d5",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:11:17+00:00",
+      "unixTimestamp": 1790237477,
+      "milliseconds": 599,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:18:04+00:00",
+      "unixTimestamp": 1790237884,
+      "milliseconds": 569,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:18:07+00:00",
+      "unixTimestamp": 1790237887,
+      "milliseconds": 225,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:18:07+00:00",
+      "unixTimestamp": 1790237887,
+      "milliseconds": 272,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:21:03+00:00",
+      "unixTimestamp": 1790238063,
+      "milliseconds": 431,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:21:04+00:00",
+      "unixTimestamp": 1790238064,
+      "milliseconds": 759,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:21:04+00:00",
+      "unixTimestamp": 1790238064,
+      "milliseconds": 806,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:36:33+00:00",
+      "unixTimestamp": 1790238993,
+      "milliseconds": 721,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:54:10+00:00",
+      "unixTimestamp": 1790240050,
+      "milliseconds": 158,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:54:10+00:00",
+      "unixTimestamp": 1790240050,
+      "milliseconds": 158,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T08:54:10+00:00",
+      "unixTimestamp": 1790240050,
+      "milliseconds": 205,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T10:25:02+00:00",
+      "unixTimestamp": 1790245502,
+      "milliseconds": 69,
+      "alarmVariableId": 8405,
+      "alarmVariableHex": "0x20d5",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T10:25:02+00:00",
+      "unixTimestamp": 1790245502,
+      "milliseconds": 116,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T10:27:30+00:00",
+      "unixTimestamp": 1790245650,
+      "milliseconds": 715,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T10:27:32+00:00",
+      "unixTimestamp": 1790245652,
+      "milliseconds": 43,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T10:27:32+00:00",
+      "unixTimestamp": 1790245652,
+      "milliseconds": 90,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T10:43:22+00:00",
+      "unixTimestamp": 1790246602,
+      "milliseconds": 738,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T11:32:38+00:00",
+      "unixTimestamp": 1790249558,
+      "milliseconds": 192,
+      "alarmVariableId": 8405,
+      "alarmVariableHex": "0x20d5",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T11:32:38+00:00",
+      "unixTimestamp": 1790249558,
+      "milliseconds": 239,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:03:13+00:00",
+      "unixTimestamp": 1790251393,
+      "milliseconds": 164,
+      "alarmVariableId": 8418,
+      "alarmVariableHex": "0x20e2",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:03:13+00:00",
+      "unixTimestamp": 1790251393,
+      "milliseconds": 211,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:03:16+00:00",
+      "unixTimestamp": 1790251396,
+      "milliseconds": 820,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:04:34+00:00",
+      "unixTimestamp": 1790251474,
+      "milliseconds": 377,
+      "alarmVariableId": 8418,
+      "alarmVariableHex": "0x20e2",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:04:34+00:00",
+      "unixTimestamp": 1790251474,
+      "milliseconds": 424,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:04:38+00:00",
+      "unixTimestamp": 1790251478,
+      "milliseconds": 33,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:27+00:00",
+      "unixTimestamp": 1790251527,
+      "milliseconds": 342,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:05:51+00:00",
+      "unixTimestamp": 1790251551,
+      "milliseconds": 28,
+      "alarmVariableId": 8422,
+      "alarmVariableHex": "0x20e6",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:13:54+00:00",
+      "unixTimestamp": 1790252034,
+      "milliseconds": 55,
+      "alarmVariableId": 8404,
+      "alarmVariableHex": "0x20d4",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T12:13:54+00:00",
+      "unixTimestamp": 1790252034,
+      "milliseconds": 102,
+      "alarmVariableId": 8439,
+      "alarmVariableHex": "0x20f7",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T15:00:33+00:00",
+      "unixTimestamp": 1790262033,
+      "milliseconds": 761,
+      "alarmVariableId": 8398,
+      "alarmVariableHex": "0x20ce",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T15:02:21+00:00",
+      "unixTimestamp": 1790262141,
+      "milliseconds": 425,
+      "alarmVariableId": 8418,
+      "alarmVariableHex": "0x20e2",
+      "sourceFile": "A260924.AML"
+    },
+    {
+      "timestamp": "2026-09-24T17:01:58+00:00",
+      "unixTimestamp": 1790269318,
+      "milliseconds": 927,
+      "alarmVariableId": 8405,
+      "alarmVariableHex": "0x20d5",
+      "sourceFile": "A260924.AML"
+    }
+  ]
+}

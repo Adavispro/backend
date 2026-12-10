@@ -1,0 +1,40 @@
+{
+  "database": {
+    "mongo_uri": "mongodb://admin:Admin123!@localhost:37017/adavis_platform?authSource=admin",
+    "db_name": "adavis_platform",
+    "connect_timeout_ms": 5000,
+    "socket_timeout_ms": 30000
+  },
+  "sql_source": {
+    "host": "localhost",
+    "port": 1433,
+    "user": "sa",
+    "password": "Adavis@Sql2026!",
+    "prod_db": "MegaviewProduction",
+    "audit_db": "MegaviewAudit",
+    "work_db": "MegaviewWork",
+    "query_timeout_seconds": 60
+  },
+  "equipment": {
+    "code": "FBP-02",
+    "name": "FBP-02 Fluid Bed Processor",
+    "model": "ACG Megaview Fluid Bed",
+    "equipment_type": "FBP",
+    "stage_order": 2,
+    "stage_name": "Drying",
+    "stage_id": "STAGE-2"
+  },
+  "ingestion": {
+    "ingestion_mode": "APPEND",
+    "batch_chunk_size": 200,
+    "audit_chunk_size": 2000,
+    "alarm_chunk_size": 500,
+    "schedule_minutes": 15,
+    "continuous_run": true,
+    "deduplicate_events": true
+  },
+  "output_paths": {
+    "logs_dir": "./logs",
+    "staging_dir": "./staging"
+  }
+}

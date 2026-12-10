@@ -1,0 +1,34 @@
+timestamp,unix_timestamp,event_description,milliseconds,user,station,batch_id,event_category
+2026-10-26 12:08:38,1792996718,@Modify spontaneous value@: @Old@: (0)  @New@: (1),879,av81311,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 12:08:38,1792996718,@Modify spontaneous value@: @Old@: (0)  @New@: (0),894,av81311,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 12:09:05,1792996745,$Batch Started By :  ;%User - full name,799,,,NA,BATCH_LIFECYCLE
+2026-10-26 12:09:12,1792996752,@User@ 'av81311 - vivekananda' @logged out,158,0000,ACG-PC,NA,SECURITY
+2026-10-26 12:09:22,1792996762,@User@ 'sn92466 - S Naveen' @logged in,235,sn92466,ACG-PC,NA,SECURITY
+2026-10-26 12:30:17,1792998017,$Machine Running By ;%User - full name,926,,,NA,SYSTEM
+2026-10-26 12:30:27,1792998027,@Modify spontaneous value@: @Old@: (0)  @New@: (1),925,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 12:30:28,1792998028,@Modify spontaneous value@: @Old@: (0)  @New@: (1),175,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 12:30:48,1792998048,$Machine Stopped By ;%User - full name,33,,,NA,SYSTEM
+2026-10-26 12:32:13,1792998133,$Machine Running By ;%User - full name,714,,,NA,SYSTEM
+2026-10-26 12:33:24,1792998204,$Machine Stopped By ;%User - full name,661,,,NA,SYSTEM
+2026-10-26 13:00:11,1792999811,@Modify spontaneous value@: @Old@: (1)  @New@: (0),295,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 13:00:11,1792999811,@Modify spontaneous value@: @Old@: (1)  @New@: (0),514,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 13:33:30,1793001810,$Machine Running By ;%User - full name,899,,,NA,SYSTEM
+2026-10-26 13:33:56,1793001836,@Modify spontaneous value@: @Old@: (0)  @New@: (1),335,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 13:33:56,1793001836,@Modify spontaneous value@: @Old@: (0)  @New@: (1),553,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 13:34:10,1793001850,@Modify spontaneous value@: @Old@: (0)  @New@: (1),709,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 13:34:11,1793001851,$Machine Stopped By ;%User - full name,506,,,NA,SYSTEM
+2026-10-26 13:34:13,1793001853,@Modify spontaneous value@: @Old@: (1)  @New@: (0),709,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 13:34:17,1793001857,$Machine Running By ;%User - full name,411,,,NA,SYSTEM
+2026-10-26 13:34:21,1793001861,@Modify spontaneous value@: @Old@: (1)  @New@: (0),661,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 13:34:25,1793001865,@Modify spontaneous value@: @Old@: (1)  @New@: (0),380,sn92466,ACG-PC,NA,PARAM_CHANGE
+2026-10-26 13:34:31,1793001871,$Machine Stopped By ;%User - full name,598,,,NA,SYSTEM
+2026-10-26 13:56:48,1793003208,@User@ 'sn92466 - S Naveen' @logged out,251,0000,ACG-PC,NA,SECURITY
+2026-10-26 13:57:11,1793003231,@User@ 'ms96262 - m srinu' @logged in,827,ms96262,ACG-PC,NA,SECURITY
+2026-10-26 14:27:17,1793005037,@User@ 'ms96262 - m srinu' @logged out,774,0000,ACG-PC,NA,SECURITY
+2026-10-26 16:14:44,1793011484,@User@ 'ms96262 - m srinu' @logged in,851,ms96262,ACG-PC,NA,SECURITY
+2026-10-26 16:19:49,1793011789,@User@ 'ms96262 - m srinu' @logged out,798,0000,ACG-PC,NA,SECURITY
+2026-10-27 06:22:10,1793062330,@User@ 'av81311 - vivekananda' @logged in,836,av81311,ACG-PC,NA,SECURITY
+2026-10-27 06:22:16,1793062336,$Batch Stopped By :  ;%User - full name,102,,,NA,BATCH_LIFECYCLE
+2026-10-27 06:22:35,1793062355,@Modify spontaneous value@: @Old@: (0)  @New@: (1),538,av81311,ACG-PC,NA,PARAM_CHANGE
+2026-10-27 06:22:35,1793062355,@Modify spontaneous value@: @Old@: (0)  @New@: (0),538,av81311,ACG-PC,NA,PARAM_CHANGE
+2026-10-27 06:22:46,1793062366,@User@ 'av81311 - vivekananda' @logged out,506,0000,ACG-PC,NA,SECURITY

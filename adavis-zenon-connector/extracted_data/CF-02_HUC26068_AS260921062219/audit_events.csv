@@ -1,0 +1,22 @@
+timestamp,unix_timestamp,event_description,milliseconds,user,station,batch_id,event_category
+2026-09-21 11:22:34,1789969954,@Recipe values of@ 'Venlafaxine75mg capsules' @have been read,445,tj190705,ACG-PC,HUC26068,RECIPE_EXECUTION
+2026-09-21 11:22:35,1789969955,@Recipe@ 'Venlafaxine75mg capsules' @has been executed,929,tj190705,ACG-PC,HUC26068,RECIPE_EXECUTION
+2026-09-21 11:22:55,1789969975,$Machine Running By ;%User - full name,459,,,HUC26068,SYSTEM
+2026-09-21 11:23:00,1789969980,$Machine Stopped By ;%User - full name,36,,,HUC26068,SYSTEM
+2026-09-21 11:23:03,1789969983,$Batch Started By :  ;%User - full name,552,,,HUC26068,BATCH_LIFECYCLE
+2026-09-21 11:26:12,1789970172,@Modify spontaneous value@: @Old@: (0)  @New@: (1),616,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:13,1789970173,@Modify spontaneous value@: @Old@: (0)  @New@: (1),132,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:13,1789970173,@Modify spontaneous value@: @Old@: (0)  @New@: (1),788,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:14,1789970174,@Modify spontaneous value@: @Old@: (1)  @New@: (0),7,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:14,1789970174,@Modify spontaneous value@: @Old@: (1)  @New@: (0),273,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:14,1789970174,@Modify spontaneous value@: @Old@: (1)  @New@: (0),476,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:14,1789970174,@Modify spontaneous value@: @Old@: (1)  @New@: (0),710,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:14,1789970174,@Modify spontaneous value@: @Old@: (1)  @New@: (0),898,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:18,1789970178,$Machine Running By ;%User - full name,7,,,HUC26068,SYSTEM
+2026-09-21 11:26:20,1789970180,@Modify spontaneous value@: @Old@: (0)  @New@: (1),757,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:24,1789970184,@Modify spontaneous value@: @Old@: (1)  @New@: (0),678,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:26:30,1789970190,$Machine Stopped By ;%User - full name,115,,,HUC26068,SYSTEM
+2026-09-21 11:32:57,1789970577,$Machine Running By ;%User - full name,680,,,HUC26068,SYSTEM
+2026-09-21 11:33:00,1789970580,@Modify spontaneous value@: @Old@: (0)  @New@: (1),727,tj190705,ACG-PC,HUC26068,PARAM_CHANGE
+2026-09-21 11:34:00,1789970640,$Machine Stopped By ;%User - full name,441,,,HUC26068,SYSTEM
+2026-09-21 11:52:16,1789971736,$Batch Stopped By :  ;%User - full name,299,,,HUC26068,BATCH_LIFECYCLE

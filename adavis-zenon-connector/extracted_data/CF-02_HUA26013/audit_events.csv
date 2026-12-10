@@ -1,0 +1,85 @@
+timestamp,unix_timestamp,event_description,milliseconds,user,station,batch_id,event_category
+2026-09-01 10:33:10,1788238990,$Machine Running By ;%User - full name,405,,,HUA26013,SYSTEM
+2026-09-01 10:33:13,1788238993,$Machine Stopped By ;%User - full name,858,,,HUA26013,SYSTEM
+2026-09-01 10:33:15,1788238995,$Batch Started By :  ;%User - full name,826,,,HUA26013,BATCH_LIFECYCLE
+2026-09-01 10:39:18,1788239358,@Modify spontaneous value@: @Old@: (0)  @New@: (1),786,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:43:39,1788239619,@Modify spontaneous value@: @Old@: (0)  @New@: (1),642,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:43:40,1788239620,@Modify spontaneous value@: @Old@: (0)  @New@: (1),314,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:43:40,1788239620,@Modify spontaneous value@: @Old@: (0)  @New@: (1),861,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:43:41,1788239621,@Modify spontaneous value@: @Old@: (1)  @New@: (0),205,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:43:41,1788239621,@Modify spontaneous value@: @Old@: (1)  @New@: (0),533,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:43:41,1788239621,@Modify spontaneous value@: @Old@: (1)  @New@: (0),814,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:43:42,1788239622,@Modify spontaneous value@: @Old@: (1)  @New@: (0),95,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:43:42,1788239622,@Modify spontaneous value@: @Old@: (1)  @New@: (0),423,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:43:54,1788239634,$Machine Running By ;%User - full name,204,,,HUA26013,SYSTEM
+2026-09-01 10:43:58,1788239638,@Modify spontaneous value@: @Old@: (0)  @New@: (1),47,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:44:00,1788239640,@Modify spontaneous value@: @Old@: (1)  @New@: (0),500,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:44:06,1788239646,$Machine Stopped By ;%User - full name,328,,,HUA26013,SYSTEM
+2026-09-01 10:48:16,1788239896,$Machine Running By ;%User - full name,30,,,HUA26013,SYSTEM
+2026-09-01 10:48:20,1788239900,@Modify spontaneous value@: @Old@: (0)  @New@: (1),920,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 10:49:35,1788239975,$Machine Stopped By ;%User - full name,743,,,HUA26013,SYSTEM
+2026-09-01 10:54:11,1788240251,$Machine Running By ;%User - full name,551,,,HUA26013,SYSTEM
+2026-09-01 10:55:51,1788240351,$Machine Stopped By ;%User - full name,794,,,HUA26013,SYSTEM
+2026-09-01 11:13:42,1788241422,@Modify spontaneous value@: @Old@: (1)  @New@: (0),359,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:13:42,1788241422,@Modify spontaneous value@: @Old@: (0)  @New@: (1),624,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:13:42,1788241422,@Modify spontaneous value@: @Old@: (0)  @New@: (1),890,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:13:43,1788241423,@Modify spontaneous value@: @Old@: (0)  @New@: (1),124,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:13:43,1788241423,@Modify spontaneous value@: @Old@: (0)  @New@: (1),343,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:13:43,1788241423,@Modify spontaneous value@: @Old@: (0)  @New@: (1),577,dp96002,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:31:02,1788242462,@User@ 'dp96002 - D Prasad' @logged out,941,0000,ACG-PC,HUA26013,SECURITY
+2026-09-01 11:51:28,1788243688,@Invalid password!@,354,kc90342,ACG-PC,HUA26013,SYSTEM
+2026-09-01 11:51:36,1788243696,@User@ 'kc90342 - k chandu' @logged in,692,kc90342,ACG-PC,HUA26013,SECURITY
+2026-09-01 11:51:40,1788243700,$Machine Running By ;%User - full name,442,,,HUA26013,SYSTEM
+2026-09-01 11:51:44,1788243704,@Modify spontaneous value@: @Old@: (0)  @New@: (1),832,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:51:45,1788243705,@Modify spontaneous value@: @Old@: (1)  @New@: (0),51,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:51:45,1788243705,@Modify spontaneous value@: @Old@: (1)  @New@: (0),285,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:51:45,1788243705,@Modify spontaneous value@: @Old@: (1)  @New@: (0),488,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:51:45,1788243705,@Modify spontaneous value@: @Old@: (1)  @New@: (0),660,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 11:51:45,1788243705,@Modify spontaneous value@: @Old@: (1)  @New@: (0),863,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-01 12:57:25,1788247645,$Machine Stopped By ;%User - full name,320,,,HUA26013,SYSTEM
+2026-09-01 12:58:04,1788247684,$Machine Running By ;%User - full name,192,,,HUA26013,SYSTEM
+2026-09-01 13:57:03,1788251223,$Machine Stopped By ;%User - full name,379,,,HUA26013,SYSTEM
+2026-09-01 13:57:05,1788251225,@User@ 'kc90342 - k chandu' @logged out,723,0000,ACG-PC,HUA26013,SECURITY
+2026-09-01 13:57:22,1788251242,@User@ 'ss81296 - srinivasulu' @logged in,331,ss81296,ACG-PC,HUA26013,SECURITY
+2026-09-01 13:57:29,1788251249,$Machine Running By ;%User - full name,49,,,HUA26013,SYSTEM
+2026-09-01 14:32:03,1788253323,$Machine Stopped By ;%User - full name,371,,,HUA26013,SYSTEM
+2026-09-01 14:32:39,1788253359,$Machine Running By ;%User - full name,915,,,HUA26013,SYSTEM
+2026-09-01 21:11:03,1788277263,$Machine Stopped By ;%User - full name,61,,,HUA26013,SYSTEM
+2026-09-01 21:12:49,1788277369,$Machine Running By ;%User - full name,179,,,HUA26013,SYSTEM
+2026-09-01 22:03:09,1788280389,@User@ 'ss81296 - srinivasulu' @logged out,74,0000,ACG-PC,HUA26013,SECURITY
+2026-09-01 22:03:10,1788280390,$Machine Stopped By ;%User - full name,449,,,HUA26013,SYSTEM
+2026-09-01 22:03:22,1788280402,@User@ 'pr27703 - raghava prasad babu' @logged in,917,pr27703,ACG-PC,HUA26013,SECURITY
+2026-09-01 22:03:26,1788280406,$Machine Running By ;%User - full name,448,,,HUA26013,SYSTEM
+2026-09-01 23:06:06,1788284166,$Machine Stopped By ;%User - full name,402,,,HUA26013,SYSTEM
+2026-09-01 23:07:08,1788284228,$Machine Running By ;%User - full name,210,,,HUA26013,SYSTEM
+2026-09-01 23:08:04,1788284284,$Machine Stopped By ;%User - full name,863,,,HUA26013,SYSTEM
+2026-09-01 23:08:51,1788284331,$Machine Running By ;%User - full name,719,,,HUA26013,SYSTEM
+2026-09-02 01:01:35,1788291095,@Modify spontaneous value@: @Old@: (0)  @New@: (1),864,pr27703,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 01:57:13,1788294433,@User@ 'pr27703 - raghava prasad babu' @logged out,879,0000,ACG-PC,HUA26013,SECURITY
+2026-09-02 01:57:58,1788294478,@User@ 'pr27703 - raghava prasad babu' @logged in,391,pr27703,ACG-PC,HUA26013,SECURITY
+2026-09-02 01:58:14,1788294494,@Modify spontaneous value@: @Old@: (1)  @New@: (0),625,pr27703,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 01:58:19,1788294499,@Modify spontaneous value@: @Old@: (0)  @New@: (1),218,pr27703,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 01:58:20,1788294500,@Modify spontaneous value@: @Old@: (1)  @New@: (0),62,pr27703,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 04:49:17,1788304757,@User@ 'pr27703 - raghava prasad babu' @logged out,496,0000,ACG-PC,HUA26013,SECURITY
+2026-09-02 04:50:09,1788304809,@User@ 'pr27703 - raghava prasad babu' @logged in,883,pr27703,ACG-PC,HUA26013,SECURITY
+2026-09-02 05:44:13,1788308053,$Machine Stopped By ;%User - full name,731,,,HUA26013,SYSTEM
+2026-09-02 05:44:53,1788308093,$Machine Running By ;%User - full name,697,,,HUA26013,SYSTEM
+2026-09-02 06:03:38,1788309218,@User@ 'pr27703 - raghava prasad babu' @logged out,492,0000,ACG-PC,HUA26013,SECURITY
+2026-09-02 06:03:39,1788309219,$Machine Stopped By ;%User - full name,586,,,HUA26013,SYSTEM
+2026-09-02 06:03:54,1788309234,@User@ 'kc90342 - k chandu' @logged in,194,kc90342,ACG-PC,HUA26013,SECURITY
+2026-09-02 06:03:56,1788309236,$Machine Running By ;%User - full name,850,,,HUA26013,SYSTEM
+2026-09-02 08:09:05,1788316745,$Machine Stopped By ;%User - full name,211,,,HUA26013,SYSTEM
+2026-09-02 08:09:24,1788316764,$Machine Running By ;%User - full name,694,,,HUA26013,SYSTEM
+2026-09-02 08:10:03,1788316803,$Machine Stopped By ;%User - full name,910,,,HUA26013,SYSTEM
+2026-09-02 08:10:20,1788316820,$Machine Running By ;%User - full name,3,,,HUA26013,SYSTEM
+2026-09-02 08:12:47,1788316967,@Modify spontaneous value@: @Old@: (1)  @New@: (0),960,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 08:12:48,1788316968,@Modify spontaneous value@: @Old@: (1)  @New@: (0),241,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 08:12:48,1788316968,@Modify spontaneous value@: @Old@: (1)  @New@: (0),522,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 08:12:48,1788316968,@Modify spontaneous value@: @Old@: (1)  @New@: (0),819,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 08:12:49,1788316969,@Modify spontaneous value@: @Old@: (0)  @New@: (1),53,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 08:12:49,1788316969,@Modify spontaneous value@: @Old@: (0)  @New@: (1),288,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 08:12:49,1788316969,@Modify spontaneous value@: @Old@: (0)  @New@: (1),522,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 08:12:49,1788316969,@Modify spontaneous value@: @Old@: (0)  @New@: (1),756,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 08:12:49,1788316969,@Modify spontaneous value@: @Old@: (0)  @New@: (1),975,kc90342,ACG-PC,HUA26013,PARAM_CHANGE
+2026-09-02 08:13:28,1788317008,$Machine Stopped By ;%User - full name,723,,,HUA26013,SYSTEM
+2026-09-02 08:13:29,1788317009,$Batch Stopped By :  ;%User - full name,676,,,HUA26013,BATCH_LIFECYCLE

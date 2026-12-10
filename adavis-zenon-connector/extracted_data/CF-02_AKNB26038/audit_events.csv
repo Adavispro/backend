@@ -1,0 +1,90 @@
+timestamp,unix_timestamp,event_description,milliseconds,user,station,batch_id,event_category
+2026-08-19 15:15:37,1787132737,$Machine Running By ;%User - full name,130,,,AKNB26038,SYSTEM
+2026-08-19 15:15:37,1787132737,$Batch Started By :  ;%User - full name,973,,,AKNB26038,BATCH_LIFECYCLE
+2026-08-19 15:15:40,1787132740,@Modify spontaneous value@: @Old@: (0)  @New@: (1),442,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:15:40,1787132740,@Modify spontaneous value@: @Old@: (0)  @New@: (1),692,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:15:41,1787132741,@Modify spontaneous value@: @Old@: (0)  @New@: (1),160,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:15:41,1787132741,@Modify spontaneous value@: @Old@: (0)  @New@: (1),442,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:15:41,1787132741,@Modify spontaneous value@: @Old@: (1)  @New@: (0),817,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:15:42,1787132742,@Modify spontaneous value@: @Old@: (1)  @New@: (0),98,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:15:42,1787132742,@Modify spontaneous value@: @Old@: (1)  @New@: (0),332,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:15:42,1787132742,@Modify spontaneous value@: @Old@: (0)  @New@: (1),567,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:15:42,1787132742,@Modify spontaneous value@: @Old@: (1)  @New@: (0),988,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:15:44,1787132744,@Modify spontaneous value@: @Old@: (1)  @New@: (0),426,av81311,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 15:16:26,1787132786,$Machine Stopped By ;%User - full name,298,,,AKNB26038,SYSTEM
+2026-08-19 15:25:22,1787133322,$Machine Running By ;%User - full name,510,,,AKNB26038,SYSTEM
+2026-08-19 15:26:03,1787133363,$Machine Stopped By ;%User - full name,866,,,AKNB26038,SYSTEM
+2026-08-19 15:28:54,1787133534,$Machine Running By ;%User - full name,89,,,AKNB26038,SYSTEM
+2026-08-19 15:29:00,1787133540,$Machine Stopped By ;%User - full name,979,,,AKNB26038,SYSTEM
+2026-08-19 15:29:06,1787133546,$Machine Running By ;%User - full name,727,,,AKNB26038,SYSTEM
+2026-08-19 15:30:12,1787133612,$Machine Stopped By ;%User - full name,160,,,AKNB26038,SYSTEM
+2026-08-19 15:32:57,1787133777,$Machine Running By ;%User - full name,571,,,AKNB26038,SYSTEM
+2026-08-19 15:34:04,1787133844,$Machine Stopped By ;%User - full name,176,,,AKNB26038,SYSTEM
+2026-08-19 16:15:43,1787136343,$Machine Running By ;%User - full name,30,,,AKNB26038,SYSTEM
+2026-08-19 16:18:52,1787136532,$Machine Stopped By ;%User - full name,549,,,AKNB26038,SYSTEM
+2026-08-19 16:37:09,1787137629,@User@ 'av81311 - vivekananda' @logged out,942,0000,ACG-PC,AKNB26038,SECURITY
+2026-08-19 17:10:39,1787139639,@User@ 'ss81296 - srinivasulu' @logged in,548,ss81296,ACG-PC,AKNB26038,SECURITY
+2026-08-19 17:10:48,1787139648,$Machine Running By ;%User - full name,1,,,AKNB26038,SYSTEM
+2026-08-19 17:18:40,1787140120,$Machine Stopped By ;%User - full name,750,,,AKNB26038,SYSTEM
+2026-08-19 17:18:56,1787140136,$Machine Running By ;%User - full name,405,,,AKNB26038,SYSTEM
+2026-08-19 21:06:03,1787153763,$Machine Stopped By ;%User - full name,224,,,AKNB26038,SYSTEM
+2026-08-19 21:06:49,1787153809,$Machine Running By ;%User - full name,580,,,AKNB26038,SYSTEM
+2026-08-19 21:48:34,1787156314,$Machine Stopped By ;%User - full name,982,,,AKNB26038,SYSTEM
+2026-08-19 21:48:55,1787156335,$Machine Running By ;%User - full name,527,,,AKNB26038,SYSTEM
+2026-08-19 22:02:14,1787157134,@User@ 'ss81296 - srinivasulu' @logged out,688,0000,ACG-PC,AKNB26038,SECURITY
+2026-08-19 22:02:14,1787157134,$Machine Stopped By ;%User - full name,891,,,AKNB26038,SYSTEM
+2026-08-19 22:02:15,1787157135,@User@ 'kc90342 - k chandu' @logged in,673,kc90342,ACG-PC,AKNB26038,SECURITY
+2026-08-19 22:02:17,1787157137,$Machine Running By ;%User - full name,579,,,AKNB26038,SYSTEM
+2026-08-19 22:26:26,1787158586,$Machine Stopped By ;%User - full name,274,,,AKNB26038,SYSTEM
+2026-08-19 22:26:55,1787158615,$Machine Running By ;%User - full name,616,,,AKNB26038,SYSTEM
+2026-08-19 22:27:22,1787158642,$Machine Stopped By ;%User - full name,598,,,AKNB26038,SYSTEM
+2026-08-19 22:27:27,1787158647,$Machine Running By ;%User - full name,473,,,AKNB26038,SYSTEM
+2026-08-19 23:44:26,1787163266,@Modify spontaneous value@: (1),584,kc90342,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-19 23:44:27,1787163267,@Modify spontaneous value@: (0),678,kc90342,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 01:03:38,1787168018,$Machine Stopped By ;%User - full name,264,,,AKNB26038,SYSTEM
+2026-08-20 01:04:17,1787168057,$Machine Running By ;%User - full name,699,,,AKNB26038,SYSTEM
+2026-08-20 01:04:32,1787168072,$Machine Stopped By ;%User - full name,135,,,AKNB26038,SYSTEM
+2026-08-20 01:04:55,1787168095,$Machine Running By ;%User - full name,946,,,AKNB26038,SYSTEM
+2026-08-20 01:44:09,1787170449,@User@ 'kc90342 - k chandu' @logged out,951,0000,ACG-PC,AKNB26038,SECURITY
+2026-08-20 01:44:28,1787170468,@User@ 'kc90342 - k chandu' @logged in,856,kc90342,ACG-PC,AKNB26038,SECURITY
+2026-08-20 03:29:55,1787176795,@User@ 'kc90342 - k chandu' @logged out,601,0000,ACG-PC,AKNB26038,SECURITY
+2026-08-20 03:29:56,1787176796,@User@ 'ms96262 - m srinu' @logged in,695,ms96262,ACG-PC,AKNB26038,SECURITY
+2026-08-20 03:29:57,1787176797,$Machine Stopped By ;%User - full name,7,,,AKNB26038,SYSTEM
+2026-08-20 03:30:00,1787176800,$Machine Running By ;%User - full name,773,,,AKNB26038,SYSTEM
+2026-08-20 04:05:20,1787178920,$Machine Stopped By ;%User - full name,342,,,AKNB26038,SYSTEM
+2026-08-20 04:05:45,1787178945,$Machine Running By ;%User - full name,965,,,AKNB26038,SYSTEM
+2026-08-20 04:11:10,1787179270,$Machine Stopped By ;%User - full name,411,,,AKNB26038,SYSTEM
+2026-08-20 04:11:53,1787179313,$Machine Running By ;%User - full name,111,,,AKNB26038,SYSTEM
+2026-08-20 04:41:14,1787181074,$Machine Stopped By ;%User - full name,971,,,AKNB26038,SYSTEM
+2026-08-20 04:41:54,1787181114,$Machine Running By ;%User - full name,859,,,AKNB26038,SYSTEM
+2026-08-20 05:52:02,1787185322,$Machine Stopped By ;%User - full name,436,,,AKNB26038,SYSTEM
+2026-08-20 05:54:11,1787185451,$Machine Running By ;%User - full name,755,,,AKNB26038,SYSTEM
+2026-08-20 05:55:04,1787185504,$Machine Stopped By ;%User - full name,674,,,AKNB26038,SYSTEM
+2026-08-20 05:55:05,1787185505,@User@ 'ms96262 - m srinu' @logged out,939,0000,ACG-PC,AKNB26038,SECURITY
+2026-08-20 05:55:16,1787185516,@User@ 'sn92466 - S Naveen' @logged in,626,sn92466,ACG-PC,AKNB26038,SECURITY
+2026-08-20 05:55:19,1787185519,$Machine Running By ;%User - full name,266,,,AKNB26038,SYSTEM
+2026-08-20 06:03:30,1787186010,$Machine Stopped By ;%User - full name,997,,,AKNB26038,SYSTEM
+2026-08-20 06:03:54,1787186034,$Machine Running By ;%User - full name,58,,,AKNB26038,SYSTEM
+2026-08-20 07:06:15,1787189775,$Machine Stopped By ;%User - full name,419,,,AKNB26038,SYSTEM
+2026-08-20 07:06:37,1787189797,$Machine Running By ;%User - full name,402,,,AKNB26038,SYSTEM
+2026-08-20 07:06:53,1787189813,$Machine Stopped By ;%User - full name,338,,,AKNB26038,SYSTEM
+2026-08-20 07:06:55,1787189815,$Machine Running By ;%User - full name,853,,,AKNB26038,SYSTEM
+2026-08-20 07:35:01,1787191501,$Machine Stopped By ;%User - full name,891,,,AKNB26038,SYSTEM
+2026-08-20 07:35:22,1787191522,$Machine Running By ;%User - full name,656,,,AKNB26038,SYSTEM
+2026-08-20 07:35:38,1787191538,$Machine Stopped By ;%User - full name,608,,,AKNB26038,SYSTEM
+2026-08-20 07:35:45,1787191545,$Machine Running By ;%User - full name,920,,,AKNB26038,SYSTEM
+2026-08-20 07:36:12,1787191572,$Machine Stopped By ;%User - full name,980,,,AKNB26038,SYSTEM
+2026-08-20 07:36:32,1787191592,$Machine Running By ;%User - full name,573,,,AKNB26038,SYSTEM
+2026-08-20 07:37:32,1787191652,$Machine Stopped By ;%User - full name,147,,,AKNB26038,SYSTEM
+2026-08-20 07:37:34,1787191654,$Machine Running By ;%User - full name,803,,,AKNB26038,SYSTEM
+2026-08-20 07:37:35,1787191655,@Modify spontaneous value@: @Old@: (1)  @New@: (0),647,sn92466,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 07:37:35,1787191655,@Modify spontaneous value@: @Old@: (1)  @New@: (0),928,sn92466,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 07:39:03,1787191743,@Modify spontaneous value@: @Old@: (1)  @New@: (0),0,sn92466,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 07:39:03,1787191743,@Modify spontaneous value@: @Old@: (1)  @New@: (0),250,sn92466,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 07:39:03,1787191743,@Modify spontaneous value@: @Old@: (0)  @New@: (1),547,sn92466,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 07:39:03,1787191743,@Modify spontaneous value@: @Old@: (0)  @New@: (1),781,sn92466,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 07:39:04,1787191744,@Modify spontaneous value@: @Old@: (0)  @New@: (1),47,sn92466,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 07:39:04,1787191744,@Modify spontaneous value@: @Old@: (0)  @New@: (1),266,sn92466,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 07:39:04,1787191744,@Modify spontaneous value@: @Old@: (0)  @New@: (1),500,sn92466,ACG-PC,AKNB26038,PARAM_CHANGE
+2026-08-20 07:39:09,1787191749,$Machine Stopped By ;%User - full name,421,,,AKNB26038,SYSTEM
+2026-08-20 07:39:09,1787191749,$Batch Stopped By :  ;%User - full name,906,,,AKNB26038,BATCH_LIFECYCLE

@@ -1,0 +1,671 @@
+{
+  "metadata": {
+    "batch_id": "HUC26068",
+    "equipment_id": "CF-02",
+    "product_recipe": "Venlafaxine75mg capsules",
+    "operator": "T jitendra",
+    "start_time": "2026-09-21 11:23:03",
+    "archive_id": "AS260921062219",
+    "batch_number": null,
+    "equipment_type": "CAPSULE_FILLER",
+    "end_time": "2026-09-21 11:52:16",
+    "start_timestamp": 1789969983,
+    "end_timestamp": 1789971736,
+    "duration_seconds": 1753,
+    "duration_formatted": "00h 29m 13s",
+    "status": "COMPLETED",
+    "source_file": "/home/shan/Downloads/cf-2/Zenon_Data 2026-11-03 06;25;04 (Full)/ACG-PC/ZENON/AS260921062219.ARS",
+    "checksum_sha256": "ae65f33dfc3d634c436a25cb8638fc3174604b75410f93e4677f4c7564f88725"
+  },
+  "production_measurements": [
+    {
+      "timestamp": "2031-02-14 22:42:32",
+      "unix_timestamp": 1928855552,
+      "variable_index": 0,
+      "value": -9.636873464860324e+82,
+      "milliseconds": 1536255624,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x836c"
+    },
+    {
+      "timestamp": "2031-02-14 22:42:32",
+      "unix_timestamp": 1928855552,
+      "variable_index": 0,
+      "value": -9.636873464860324e+82,
+      "milliseconds": 1536255624,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x836c"
+    },
+    {
+      "timestamp": "2031-02-14 22:42:32",
+      "unix_timestamp": 1928855552,
+      "variable_index": 0,
+      "value": -9.636873464860324e+82,
+      "milliseconds": 1536255624,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x836c"
+    },
+    {
+      "timestamp": "2031-02-14 22:42:32",
+      "unix_timestamp": 1928855552,
+      "variable_index": 0,
+      "value": -9.636873464860324e+82,
+      "milliseconds": 1536255624,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x836c"
+    },
+    {
+      "timestamp": "2031-02-14 22:42:32",
+      "unix_timestamp": 1928855552,
+      "variable_index": 0,
+      "value": -9.636873464860324e+82,
+      "milliseconds": 1536255624,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x836c"
+    }
+  ],
+  "summary_process_values": [
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 1,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 2,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 3,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 4,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 5,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 6,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 7,
+      "value": 2.25,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 8,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 9,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 10,
+      "value": 2.25,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 11,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 12,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    }
+  ],
+  "report_values": [
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 1,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 2,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 3,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 4,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 5,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 6,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 7,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 8,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 9,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 10,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 11,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 12,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 13,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 14,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 15,
+      "value": 36.000008,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:17",
+      "unix_timestamp": 1789971737,
+      "variable_index": 16,
+      "value": 36.0,
+      "milliseconds": 0,
+      "variable_name": null,
+      "variable_id_hex": null,
+      "unit": null,
+      "status_hex": "0x0"
+    }
+  ],
+  "audit_events": [
+    {
+      "timestamp": "2026-09-21 11:22:34",
+      "unix_timestamp": 1789969954,
+      "event_description": "@Recipe values of@ 'Venlafaxine75mg capsules' @have been read",
+      "milliseconds": 445,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "RECIPE_EXECUTION"
+    },
+    {
+      "timestamp": "2026-09-21 11:22:35",
+      "unix_timestamp": 1789969955,
+      "event_description": "@Recipe@ 'Venlafaxine75mg capsules' @has been executed",
+      "milliseconds": 929,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "RECIPE_EXECUTION"
+    },
+    {
+      "timestamp": "2026-09-21 11:22:55",
+      "unix_timestamp": 1789969975,
+      "event_description": "$Machine Running By ;%User - full name",
+      "milliseconds": 459,
+      "user": "",
+      "station": "",
+      "batch_id": "HUC26068",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-09-21 11:23:00",
+      "unix_timestamp": 1789969980,
+      "event_description": "$Machine Stopped By ;%User - full name",
+      "milliseconds": 36,
+      "user": "",
+      "station": "",
+      "batch_id": "HUC26068",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-09-21 11:23:03",
+      "unix_timestamp": 1789969983,
+      "event_description": "$Batch Started By :  ;%User - full name",
+      "milliseconds": 552,
+      "user": "",
+      "station": "",
+      "batch_id": "HUC26068",
+      "event_category": "BATCH_LIFECYCLE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:12",
+      "unix_timestamp": 1789970172,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 616,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:13",
+      "unix_timestamp": 1789970173,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 132,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:13",
+      "unix_timestamp": 1789970173,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 788,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:14",
+      "unix_timestamp": 1789970174,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 7,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:14",
+      "unix_timestamp": 1789970174,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 273,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:14",
+      "unix_timestamp": 1789970174,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 476,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:14",
+      "unix_timestamp": 1789970174,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 710,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:14",
+      "unix_timestamp": 1789970174,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 898,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:18",
+      "unix_timestamp": 1789970178,
+      "event_description": "$Machine Running By ;%User - full name",
+      "milliseconds": 7,
+      "user": "",
+      "station": "",
+      "batch_id": "HUC26068",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:20",
+      "unix_timestamp": 1789970180,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 757,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:24",
+      "unix_timestamp": 1789970184,
+      "event_description": "@Modify spontaneous value@: @Old@: (1)  @New@: (0)",
+      "milliseconds": 678,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:30",
+      "unix_timestamp": 1789970190,
+      "event_description": "$Machine Stopped By ;%User - full name",
+      "milliseconds": 115,
+      "user": "",
+      "station": "",
+      "batch_id": "HUC26068",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-09-21 11:32:57",
+      "unix_timestamp": 1789970577,
+      "event_description": "$Machine Running By ;%User - full name",
+      "milliseconds": 680,
+      "user": "",
+      "station": "",
+      "batch_id": "HUC26068",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-09-21 11:33:00",
+      "unix_timestamp": 1789970580,
+      "event_description": "@Modify spontaneous value@: @Old@: (0)  @New@: (1)",
+      "milliseconds": 727,
+      "user": "tj190705",
+      "station": "ACG-PC",
+      "batch_id": "HUC26068",
+      "event_category": "PARAM_CHANGE"
+    },
+    {
+      "timestamp": "2026-09-21 11:34:00",
+      "unix_timestamp": 1789970640,
+      "event_description": "$Machine Stopped By ;%User - full name",
+      "milliseconds": 441,
+      "user": "",
+      "station": "",
+      "batch_id": "HUC26068",
+      "event_category": "SYSTEM"
+    },
+    {
+      "timestamp": "2026-09-21 11:52:16",
+      "unix_timestamp": 1789971736,
+      "event_description": "$Batch Stopped By :  ;%User - full name",
+      "milliseconds": 299,
+      "user": "",
+      "station": "",
+      "batch_id": "HUC26068",
+      "event_category": "BATCH_LIFECYCLE"
+    }
+  ],
+  "alarms": [
+    {
+      "timestamp": "2026-09-21 11:23:01",
+      "unix_timestamp": 1789969981,
+      "alarm_variable_id": 8422,
+      "alarm_variable_hex": "0x20e6",
+      "milliseconds": 68,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "HUC26068"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:31",
+      "unix_timestamp": 1789970191,
+      "alarm_variable_id": 8422,
+      "alarm_variable_hex": "0x20e6",
+      "milliseconds": 162,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "HUC26068"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:34",
+      "unix_timestamp": 1789970194,
+      "alarm_variable_id": 8404,
+      "alarm_variable_hex": "0x20d4",
+      "milliseconds": 724,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "HUC26068"
+    },
+    {
+      "timestamp": "2026-09-21 11:26:34",
+      "unix_timestamp": 1789970194,
+      "alarm_variable_id": 8439,
+      "alarm_variable_hex": "0x20f7",
+      "milliseconds": 771,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "HUC26068"
+    },
+    {
+      "timestamp": "2026-09-21 11:34:01",
+      "unix_timestamp": 1789970641,
+      "alarm_variable_id": 8422,
+      "alarm_variable_hex": "0x20e6",
+      "milliseconds": 488,
+      "alarm_text": null,
+      "cleared_timestamp": null,
+      "cleared_unix_timestamp": null,
+      "duration_seconds": null,
+      "batch_id": "HUC26068"
+    }
+  ],
+  "counts": {
+    "production_measurements": 5,
+    "summary_process_values": 12,
+    "report_values": 16,
+    "audit_events": 21,
+    "alarms": 5
+  },
+  "ingested_at": "2026-11-16 14:57:51Z"
+}

@@ -1,0 +1,4 @@
+# Dependencies for ADAVIS sql_ingestion_service (FBP Megaview)
+pymssql>=2.2.8
+pymongo>=4.6.0
+python-dotenv>=1.0.0
