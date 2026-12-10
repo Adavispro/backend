@@ -41,6 +41,8 @@ public final class FbpBatchPdfRenderer {
     private static final Color COLOR_CARD_BG = new Color(248, 250, 252);    // #F8FAFC
     private static final Color COLOR_STEP_BG = new Color(51, 65, 85);       // #334155 Slate 700 (Dark Gray Stage Banner)
     private static final Color COLOR_TIMING_BG = new Color(226, 238, 248);  // #E2EEF8 Soft Steel Blue (Stage Timing Footer)
+    private static final Color COLOR_SET_PARAM_BG = new Color(238, 236, 230); // #EEECE6 Warm Pewter (Set Parameter & Alarm Limits)
+    private static final Color COLOR_OP_DATA_BG = new Color(216, 228, 242);   // #D8E4F2 Cool Steel Blue (Operational Data Heading)
     private static final Color COLOR_STAT_BG = new Color(226, 232, 240);    // #E2E8F0 Slate 200
     private static final Color COLOR_STATUS_GREEN = new Color(5, 150, 105); // #059669 Emerald 600
     private static final Color COLOR_STATUS_BG = new Color(236, 253, 245);  // #ECFDF5 Emerald 50
@@ -1422,8 +1424,8 @@ public final class FbpBatchPdfRenderer {
         c.setBackgroundColor(isStat ? COLOR_STAT_BG : (isEven ? COLOR_ROW_ALT : Color.WHITE));
         c.setBorderColor(COLOR_BORDER);
         c.setBorderWidth(0.85f);
-        c.setPaddingTop(3.4f);
-        c.setPaddingBottom(3.4f);
+        c.setPaddingTop(2.8f);
+        c.setPaddingBottom(2.8f);
         c.setPaddingLeft(3.0f);
         c.setPaddingRight(3.0f);
         c.setHorizontalAlignment(Element.ALIGN_CENTER);
@@ -2043,13 +2045,14 @@ public final class FbpBatchPdfRenderer {
             Map<MetricDef, RunningStats> stepStats = computeStats(statsRows);
 
             // 2. Stage Set Parameters + Alarm Setpoints Table
-            addSubSectionHeading(doc, "Set Parameter & Alarm Limits");
+            addSubSectionHeading(doc, "Set Parameter & Alarm Limits", COLOR_SET_PARAM_BG);
 
             PdfPTable setTable = new PdfPTable(4);
             setTable.setWidthPercentage(100);
             setTable.setWidths(new float[]{46f, 14f, 20f, 20f});
             setTable.setHeaderRows(1);
-            setTable.setSpacingAfter(2.5f);
+            setTable.setSpacingAfter(1.8f);
+            setTable.setKeepTogether(true);
 
             addTableHeader(setTable, "Set Parameter", "Unit", "Low Alarm Setpoint", "Hi-Alarm Setpoint");
             int sIdx = 0;
@@ -2065,8 +2068,6 @@ public final class FbpBatchPdfRenderer {
             doc.add(setTable);
 
             // 3. Stage Operational Data Table (Set Value / Actual Value) - 15 Min Intervals
-            addSubSectionHeading(doc, "Operational Data (Set Value / Actual Value) - 15 Min Intervals");
-
             MetricDef inletSpDef = FBP_METRICS.get(0);
             MetricDef inletActDef = FBP_METRICS.get(1);
             MetricDef flowSpDef = FBP_METRICS.get(4);
@@ -2098,8 +2099,23 @@ public final class FbpBatchPdfRenderer {
                 widths[i + 1] = (89.5f * weights[i]) / totalWeight;
             }
             opTable.setWidths(widths);
-            opTable.setHeaderRows(2);
-            opTable.setSpacingAfter(3f);
+            opTable.setHeaderRows(3);
+            opTable.setSpacingBefore(2.0f);
+            opTable.setSpacingAfter(2.2f);
+
+            // Top Banner Row: Operational Data Sub-Heading (kept together with headers)
+            PdfPCell opTitleCell = new PdfPCell(new Phrase("Operational Data (Set Value / Actual Value) - 15 Min Intervals", FONT_SUB_HEADER));
+            opTitleCell.setColspan(colCount);
+            opTitleCell.setBackgroundColor(COLOR_SET_PARAM_BG);
+            opTitleCell.setBorderColor(COLOR_BORDER);
+            opTitleCell.setBorderWidth(0.95f);
+            opTitleCell.setPaddingTop(3.0f);
+            opTitleCell.setPaddingBottom(3.2f);
+            opTitleCell.setPaddingLeft(4f);
+            opTitleCell.setPaddingRight(4f);
+            opTitleCell.setHorizontalAlignment(Element.ALIGN_CENTER);
+            opTitleCell.setVerticalAlignment(Element.ALIGN_MIDDLE);
+            opTable.addCell(opTitleCell);
 
             // Header Row 1: Date/Time (rowspan 2) + Parameter Headers (colspan 2 for Air Flow / Inlet Temp, rowspan 2 for others)
             PdfPCell dtHdr = new PdfPCell(new Phrase("Date/Time", FONT_TH_COMPACT));
@@ -2212,8 +2228,8 @@ public final class FbpBatchPdfRenderer {
                 lblCell.setBackgroundColor(COLOR_STAT_BG);
                 lblCell.setBorderColor(COLOR_BORDER);
                 lblCell.setBorderWidth(0.85f);
-                lblCell.setPaddingTop(3.4f);
-                lblCell.setPaddingBottom(3.4f);
+                lblCell.setPaddingTop(2.8f);
+                lblCell.setPaddingBottom(2.8f);
                 lblCell.setPaddingLeft(3.0f);
                 lblCell.setPaddingRight(3.0f);
                 lblCell.setHorizontalAlignment(Element.ALIGN_CENTER);
@@ -2246,17 +2262,18 @@ public final class FbpBatchPdfRenderer {
                 }
             }
 
+            opTable.setKeepTogether(displayRows.size() <= 15);
             doc.add(opTable);
         }
     }
 
-    private void addSubSectionHeading(com.lowagie.text.Document doc, String title) throws DocumentException {
+    private void addSubSectionHeading(com.lowagie.text.Document doc, String title, Color bgColor) throws DocumentException {
         PdfPTable hdr = new PdfPTable(1);
         hdr.setWidthPercentage(100);
         hdr.setSpacingBefore(2.5f);
         hdr.setSpacingAfter(0f);
         PdfPCell cell = new PdfPCell(new Phrase(title, FONT_SUB_HEADER));
-        cell.setBackgroundColor(COLOR_TIMING_BG);
+        cell.setBackgroundColor(bgColor != null ? bgColor : COLOR_TIMING_BG);
         cell.setBorderColor(COLOR_BORDER);
         cell.setBorderWidth(0.95f);
         cell.setPaddingTop(3.2f);
