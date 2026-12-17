@@ -163,6 +163,73 @@ public class BatchPdfGeneratorService {
         }
     }
 
+    /**
+     * Fetches ingested DB records for an FBP batch and applies the exact same stage-wise,
+     * set-parameter, operational-detail, review-by-exception, alarm, and audit-trail rules
+     * used by {@link FbpBatchPdfRenderer}.
+     */
+    public Map<String, Object> getFbpProcessedData(String batchNo, String lotNo, String equipmentCode, boolean rawInterval) {
+        Query query = new Query(Criteria.where("batchNo").is(batchNo));
+        if (equipmentCode != null && !equipmentCode.isBlank()) {
+            query.addCriteria(new Criteria().orOperator(
+                    Criteria.where("equipmentId").is(equipmentCode),
+                    Criteria.where("equipmentCode").is(equipmentCode),
+                    Criteria.where("stages.equipmentCode").is(equipmentCode),
+                    Criteria.where("stages.equipmentId").is(equipmentCode)
+            ));
+        }
+        if (lotNo != null && !lotNo.isBlank()) {
+            query.addCriteria(Criteria.where("lotNo").is(lotNo));
+        }
+        Document summary = mongoTemplate.findOne(query, Document.class, BATCH_SUMMARY_COLLECTION);
+        if (summary == null && equipmentCode != null && !equipmentCode.isBlank()) {
+            Query fallbackQuery = new Query(Criteria.where("batchNo").is(batchNo));
+            if (lotNo != null && !lotNo.isBlank()) {
+                fallbackQuery.addCriteria(Criteria.where("lotNo").is(lotNo));
+            }
+            summary = mongoTemplate.findOne(fallbackQuery, Document.class, BATCH_SUMMARY_COLLECTION);
+        }
+        if (summary == null) {
+            summary = mongoTemplate.findOne(new Query(Criteria.where("batchNo").regex("^" + batchNo + "$", "i")), Document.class, BATCH_SUMMARY_COLLECTION);
+        }
+        if (summary == null) {
+            throw new BusinessException("Batch summary not found for batch=" + batchNo + ", lot=" + lotNo);
+        }
+
+        String resolvedLot = lotNo != null && !lotNo.isBlank() ? lotNo : safeString(summary, "lotNo");
+        String resolvedEq = equipmentCode != null && !equipmentCode.isBlank() ? equipmentCode : safeString(summary, "equipmentId");
+        if (resolvedEq.equals("-") || resolvedEq.isBlank()) resolvedEq = "FBP-02";
+
+        Query histQuery = new Query(Criteria.where("batchNo").is(batchNo));
+        if (lotNo != null && !lotNo.isBlank()) {
+            histQuery.addCriteria(Criteria.where("lotNo").is(lotNo));
+        }
+        if (equipmentCode != null && !equipmentCode.isBlank()) {
+            histQuery.addCriteria(Criteria.where("equipmentCode").is(equipmentCode));
+        }
+        histQuery.with(Sort.by(Sort.Direction.ASC, "timestamp"));
+        List<Document> historyList = mongoTemplate.find(histQuery, Document.class, HISTORY_COLLECTION);
+
+        Query auditQuery = new Query(Criteria.where("batchNo").is(batchNo));
+        auditQuery.addCriteria(Criteria.where("action").nin("PRINT", "PRINT_BATCH_DOSSIER_PDF"));
+        if (lotNo != null && !lotNo.isBlank()) {
+            auditQuery.addCriteria(Criteria.where("lotNo").is(lotNo));
+        }
+        if (equipmentCode != null && !equipmentCode.isBlank()) {
+            auditQuery.addCriteria(Criteria.where("equipmentCode").is(equipmentCode));
+        }
+        List<Document> auditList = new ArrayList<>(mongoTemplate.find(auditQuery, Document.class, AUDIT_TRAIL_COLLECTION));
+        auditList.removeIf(this::isPrintRelatedDoc);
+
+        List<Document> cppSamples = fetchCppTelemetrySamples(resolvedEq, batchNo, resolvedLot);
+        List<Document> alarms = fetchEquipmentAlarms(resolvedEq, summary);
+        List<Document> plcEvents = fetchEquipmentPlcEvents(resolvedEq, summary);
+
+        Document enrichedSummary = enrichFbdSummary(summary, resolvedEq);
+        return new FbpBatchPdfRenderer().buildProcessedData(
+                enrichedSummary, historyList, auditList, cppSamples, alarms, plcEvents, resolvedEq, rawInterval);
+    }
+
     public PdfGenerationResult generateAndStoreBatchPdf(String batchNo, String lotNo, String equipmentCode, String tenantId, String plantId) {
         return generateAndStoreBatchPdf(batchNo, lotNo, equipmentCode, tenantId, plantId, "SYSTEM", "FINAL_REVIEWER");
     }
@@ -282,11 +349,15 @@ public class BatchPdfGeneratorService {
         } else if (isFbpEquipment(resolvedEq)) {
             Document enrichedSummary = enrichFbdSummary(summary, resolvedEq);
             pdfBytes = new FbpBatchPdfRenderer().render(enrichedSummary, workflowInstance, historyList, auditList, workflowAuditList, cppSamples, alarms, plcEvents, resolvedEq, approvedBy, approvedRole, getLogoBytes());
-        } else if (isFbdEquipment(resolvedEq)) {
+        } else if (isFbdEquipment(resolvedEq) && !"MB004".equalsIgnoreCase(resolvedEq)) {
             Document enrichedSummary = enrichFbdSummary(summary, resolvedEq);
             pdfBytes = new FbdBatchPdfRenderer().render(enrichedSummary, workflowInstance, historyList, auditList, workflowAuditList, cppSamples, alarms, plcEvents, resolvedEq, approvedBy, approvedRole, getLogoBytes());
         } else {
-            pdfBytes = buildPdfDocument(summary, workflowInstance, historyList, auditList, workflowAuditList, cppSamples, alarms, plcEvents, resolvedEq);
+            Document enrichedSummary = enrichFbdSummary(summary, resolvedEq);
+            List<Document> flatSamples = (cppSamples != null && !cppSamples.isEmpty())
+                    ? cppSamples
+                    : (isCapsuleFillingEquipment(resolvedEq) ? Collections.emptyList() : getCanonicalCppTelemetrySamples(resolvedEq));
+            pdfBytes = new FbpBatchPdfRenderer().renderFlat(enrichedSummary, workflowInstance, historyList, auditList, workflowAuditList, flatSamples, alarms, plcEvents, resolvedEq, approvedBy, approvedRole, getLogoBytes());
         }
 
         // 7. Validate PDF binary
@@ -672,19 +743,53 @@ public class BatchPdfGeneratorService {
 
         // Attach recipe definition from iiot_batch_recipes if available
         try {
-            String recipeName = safeString(enriched, "recipeName");
-            if (!"-".equals(recipeName) && !"Not available".equals(recipeName) && mongoTemplate.collectionExists("iiot_batch_recipes")) {
-                Query rcpQ = new Query(new Criteria().orOperator(
-                        Criteria.where("recipe_name").is(recipeName),
-                        Criteria.where("recipeName").is(recipeName)
-                )).limit(1);
-                Document recipeDoc = mongoTemplate.findOne(rcpQ, Document.class, "iiot_batch_recipes");
+            if (mongoTemplate.collectionExists("iiot_batch_recipes")) {
+                Document recipeDoc = null;
+                String recipeName = safeString(enriched, "recipeName");
+                if (!"-".equals(recipeName) && !"Not available".equals(recipeName)) {
+                    Query rcpQ = new Query(new Criteria().orOperator(
+                            Criteria.where("recipe_name").is(recipeName),
+                            Criteria.where("recipeName").is(recipeName)
+                    )).limit(1);
+                    recipeDoc = mongoTemplate.findOne(rcpQ, Document.class, "iiot_batch_recipes");
+                }
+                if (recipeDoc == null) {
+                    String bNo = safeString(enriched, "batchNo");
+                    if (!"-".equals(bNo) && !"Not available".equals(bNo) && equipmentCode != null && !equipmentCode.isBlank()) {
+                        Query batchRcpQ = new Query(Criteria.where("batchNo").is(bNo));
+                        batchRcpQ.addCriteria(new Criteria().orOperator(
+                                Criteria.where("equipmentCode").is(equipmentCode),
+                                Criteria.where("equipmentId").is(equipmentCode)
+                        )).limit(1);
+                        recipeDoc = mongoTemplate.findOne(batchRcpQ, Document.class, "iiot_batch_recipes");
+                    }
+                }
                 if (recipeDoc != null) {
                     enriched.put("recipeDetails", recipeDoc);
                 }
             }
         } catch (Exception ex) {
             log.debug("Optional iiot_batch_recipes lookup skipped: {}", ex.getMessage());
+        }
+
+        // Attach equipment master metadata if missing on batch summary
+        try {
+            if (equipmentCode != null && !equipmentCode.isBlank() && mongoTemplate.collectionExists("iiot_equipment_master")) {
+                Query eqQ = new Query(new Criteria().orOperator(
+                        Criteria.where("equipmentCode").is(equipmentCode),
+                        Criteria.where("equipmentId").is(equipmentCode)
+                )).limit(1);
+                Document eqMaster = mongoTemplate.findOne(eqQ, Document.class, "iiot_equipment_master");
+                if (eqMaster != null) {
+                    for (String k : List.of("equipmentName", "make", "model", "areaId", "blockId")) {
+                        if (!enriched.containsKey(k) || enriched.get(k) == null || "-".equals(String.valueOf(enriched.get(k)).trim())) {
+                            if (eqMaster.get(k) != null) enriched.put(k, eqMaster.get(k));
+                        }
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            log.debug("Optional iiot_equipment_master lookup skipped: {}", ex.getMessage());
         }
         return enriched;
     }
@@ -3282,9 +3387,13 @@ public class BatchPdfGeneratorService {
             try {
                 com.lowagie.text.pdf.parser.PdfTextExtractor extractor = new com.lowagie.text.pdf.parser.PdfTextExtractor(reader);
                 String copyTarget = "Copy #" + copyNo;
+                String countTarget = copyNo + (copyNo == 1 ? " Copy" : " Copies");
+                java.util.regex.Pattern hashPattern = java.util.regex.Pattern.compile("(?<!\\d)#" + copyNo + "(?!\\d)");
                 for (int i = 1; i <= reader.getNumberOfPages(); i++) {
                     String text = extractor.getTextFromPage(i);
-                    if (text != null && text.contains(copyTarget)) {
+                    if (text != null && (text.contains(copyTarget)
+                            || (text.contains("Controlled Print Count:") && text.contains(countTarget))
+                            || (text.contains("Print Copy No.:") && hashPattern.matcher(text).find()))) {
                         return true;
                     }
                 }

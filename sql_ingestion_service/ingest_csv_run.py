@@ -11,16 +11,18 @@ Ingests:
   6. Operator Sessions (login_history)
 """
 
+from contextlib import contextmanager
 import csv
 import io
 import json
 import logging
+import os
 import sys
 import zipfile
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, Iterator, List, Optional
 
 from pymongo import MongoClient, UpdateOne
 
@@ -31,9 +33,13 @@ logging.basicConfig(
 )
 logger = logging.getLogger("fbp.csv_ingest")
 
-ZIP_PATH = Path("/home/shan/Downloads/Export_CSV.zip")
-MONGO_URI = "mongodb://admin:Admin123!@localhost:37017/adavis_platform?authSource=admin"
-DB_NAME = "adavis_platform"
+BASE_DIR = Path(__file__).resolve().parent
+STAGING_FLAT_DIR = Path(os.getenv("FBP_CSV_DIR", str(BASE_DIR / "staging" / "Export_CSV" / "flat")))
+ZIP_PATH = Path(os.getenv("FBP_CSV_ZIP", "/home/shan/Downloads/Export_CSV.zip"))
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://admin:Admin123!@localhost:37017/adavis_platform?authSource=admin")
+DB_NAME = os.getenv("MONGO_DB_NAME", "adavis_platform")
+FBP_MIN_OPEN_DATE = os.getenv("FBP_MIN_OPEN_DATE", "2026-09-01")
+EXCLUDED_BATCH_NOS = {"trail", "pm", "test", "na"}
 
 TENANT_ID = "TNT-0001"
 PLANT_ID = "PLNT-0001"
@@ -62,11 +68,40 @@ def parse_dt(dt_str: str):
         return None
 
 
-def run_ingestion():
-    if not ZIP_PATH.exists():
-        logger.error(f"ZIP file not found: {ZIP_PATH}")
-        sys.exit(1)
+@contextmanager
+def open_csv_dict_reader(
+    flat_dir: Optional[Path], zf: Optional[zipfile.ZipFile], filename: str
+) -> Iterator[csv.DictReader]:
+    """Yield a DictReader for a CSV file from the staging directory or fallback ZIP."""
+    if flat_dir is not None:
+        csv_path = flat_dir / filename
+        with csv_path.open("r", encoding="utf-8", newline="") as f:
+            yield csv.DictReader(f)
+        return
+    if zf is not None:
+        with zf.open(f"Export_CSV/flat/{filename}") as f:
+            yield csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
+        return
+    raise FileNotFoundError(f"No CSV source available for {filename}")
 
+
+@contextmanager
+def open_source_container() -> Iterator[tuple[Optional[Path], Optional[zipfile.ZipFile]]]:
+    """Open either the extracted flat CSV directory or fallback Export_CSV.zip."""
+    if STAGING_FLAT_DIR.is_dir() and (STAGING_FLAT_DIR / "batches.csv").is_file():
+        logger.info(f"Reading FBP CSV data from staging directory: {STAGING_FLAT_DIR}")
+        yield STAGING_FLAT_DIR, None
+        return
+    if ZIP_PATH.is_file():
+        logger.info(f"Reading FBP CSV data from ZIP archive: {ZIP_PATH}")
+        with zipfile.ZipFile(ZIP_PATH, "r") as z:
+            yield None, z
+        return
+    logger.error(f"Neither staging directory ({STAGING_FLAT_DIR}) nor ZIP ({ZIP_PATH}) was found.")
+    sys.exit(1)
+
+
+def run_ingestion(force_telemetry: bool = False):
     logger.info(f"Connecting to MongoDB at {MONGO_URI}...")
     client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
     db = client[DB_NAME]
@@ -95,9 +130,9 @@ def run_ingestion():
         "roomId": ROOM_ID,
         "stageName": "Drying",
         "stageOrder": 2,
-        "plcType": "ACG Megaview SCADA",
-        "make": "ACG PHARMA",
-        "model": "FBP-02",
+        "plcType": "Glatt Megaview SCADA",
+        "make": "GLATT GFB PRO 300",
+        "model": "GFB PRO 300",
         "dataSource": "Export_CSV (Glatt Megaview)",
         "isActive": True,
         "createdAt": now,
@@ -147,22 +182,35 @@ def run_ingestion():
     logger.info("    FBP-02 master and live status verified.")
 
     # -------------------------------------------------------------
-    # Open ZIP and Process CSVs
+    # Open Staging Directory (or fallback ZIP) and Process CSVs
     # -------------------------------------------------------------
-    with zipfile.ZipFile(ZIP_PATH, "r") as z:
+    with open_source_container() as (flat_dir, z):
         # ---------------------------------------------------------
         # 2. Batches (iiot_batch_summary)
         # ---------------------------------------------------------
         logger.info("--> 2. Ingesting Batches (flat/batches.csv)...")
         batch_col = db["iiot_batch_summary"]
+        min_open_dt = parse_dt(f"{FBP_MIN_OPEN_DATE} 00:00:00")
+        cleanup_res = batch_col.delete_many({
+            "equipmentCode": EQUIPMENT_CODE,
+            "$or": [
+                {"batchStartAt": {"$lt": min_open_dt}},
+                {"batchNo": {"$in": ["trail", "pm", "Trail", "PM"]}},
+            ],
+        })
+        if cleanup_res.deleted_count:
+            logger.info(f"    Removed {cleanup_res.deleted_count} legacy/non-production FBP-02 batches (< {FBP_MIN_OPEN_DATE}).")
+
         batch_ops = []
         batch_count = 0
 
-        with z.open("Export_CSV/flat/batches.csv") as f:
-            reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
+        with open_csv_dict_reader(flat_dir, z, "batches.csv") as reader:
             for row in reader:
                 batch_no = row["BatchNumber"].strip()
-                if not batch_no:
+                if not batch_no or batch_no.lower() in EXCLUDED_BATCH_NOS:
+                    continue
+                open_local = (row.get("Open_Local") or "").strip()
+                if open_local < FBP_MIN_OPEN_DATE:
                     continue
 
                 recipe_name = (row.get("RecipeName") or "").strip()
@@ -257,13 +305,16 @@ def run_ingestion():
         alarm_ops = []
         alarm_count = 0
 
-        with z.open("Export_CSV/flat/alarms.csv") as f:
-            reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
+        with open_csv_dict_reader(flat_dir, z, "alarms.csv") as reader:
             for row in reader:
                 coming_dt = parse_dt(row.get("Coming_Local"))
                 going_dt = parse_dt(row.get("Going_Local"))
                 is_resolved = going_dt is not None
                 active_min = float(row["ActiveMinutes"]) if row.get("ActiveMinutes") else 0.0
+
+                coming_ack_local = (row.get("ComingAck_Local") or "").strip() or None
+                going_local = (row.get("Going_Local") or "").strip() or None
+                going_ack_local = (row.get("GoingAck_Local") or "").strip() or None
 
                 alarm_id = f"ALM-FBP-{row['AlarmHistoryId']}"
                 alarm_doc = {
@@ -284,11 +335,15 @@ def run_ingestion():
                     "timestamp": row.get("Coming_Local"),
                     "occurredTime": row.get("Coming_Local"),
                     "occurred_time": row.get("Coming_Local"),
-                    "resolvedTime": row.get("Going_Local"),
-                    "resolved_time": row.get("Going_Local"),
+                    "comingAckTime": coming_ack_local,
+                    "comingAck_Local": coming_ack_local,
+                    "resolvedTime": going_local,
+                    "resolved_time": going_local,
+                    "goingAckTime": going_ack_local,
+                    "goingAck_Local": going_ack_local,
                     "durationMinutes": active_min,
-                    "comingAckBy": row.get("ComingAckBy"),
-                    "goingAckBy": row.get("GoingAckBy"),
+                    "comingAckBy": (row.get("ComingAckBy") or "").strip() or None,
+                    "goingAckBy": (row.get("GoingAckBy") or "").strip() or None,
                     "batchNo": row.get("BatchNumber") or "IDLE",
                     "batch_no": row.get("BatchNumber") or "IDLE",
                     "lotNo": "NA",
@@ -335,8 +390,7 @@ def run_ingestion():
         audit_ops = []
         audit_count = 0
 
-        with z.open("Export_CSV/flat/events.csv") as f:
-            reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
+        with open_csv_dict_reader(flat_dir, z, "events.csv") as reader:
             for row in reader:
                 ts_dt = parse_dt(row.get("Timestamp_Local"))
                 event_id = f"EVT-FBP-{row['EventHistoryId']}"
@@ -362,6 +416,7 @@ def run_ingestion():
                     "action": f"{param}: {old_val} -> {new_val}",
                     "description": f"{event_txt}: {param} changed from '{old_val}' to '{new_val}'",
                     "parameter": param,
+                    "valueType": (row.get("ValueType") or "").strip() or None,
                     "unit": row.get("Unit"),
                     "oldValue": old_val,
                     "newValue": new_val,
@@ -413,8 +468,7 @@ def run_ingestion():
         session_ops = []
         session_count = 0
 
-        with z.open("Export_CSV/flat/user_sessions.csv") as f:
-            reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
+        with open_csv_dict_reader(flat_dir, z, "user_sessions.csv") as reader:
             for row in reader:
                 sess_id = f"SESS-FBP-{row['UserHistoryId']}"
                 login_dt = parse_dt(row.get("Login_Local"))
@@ -466,19 +520,26 @@ def run_ingestion():
         ts_col_alias.create_index([("observedAt", 1), ("meta.batchNo", 1)])
 
         trend_files = [
-            "Export_CSV/flat/trend_values_202611.csv",
-            "Export_CSV/flat/trend_values_202610.csv",
-            "Export_CSV/flat/trend_values_202609.csv",
+            "trend_values_202611.csv",
+            "trend_values_202610.csv",
+            "trend_values_202609.csv",
         ]
 
         total_telemetry_docs = 0
+        existing_telemetry = ts_col_hyphen.estimated_document_count()
+        if existing_telemetry > 0 and not force_telemetry:
+            logger.info(
+                f"    Skipping telemetry re-insert: {ts_col_hyphen.name} already contains "
+                f"{existing_telemetry} documents (pass --force-telemetry to append anyway)."
+            )
+            trend_files = []
+
         for trend_file in trend_files:
             logger.info(f"    Processing {trend_file}...")
             # Buffer records grouped by (BatchNumber, Timestamp_Local)
             timestamp_bucket: Dict[str, Dict[str, Any]] = defaultdict(lambda: {"metrics": {}, "meta": {}})
 
-            with z.open(trend_file) as f:
-                reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
+            with open_csv_dict_reader(flat_dir, z, trend_file) as reader:
                 for row in reader:
                     ts_local = row["Timestamp_Local"]
                     batch_no = row.get("BatchNumber") or "IDLE"
@@ -580,4 +641,4 @@ def run_ingestion():
 
 
 if __name__ == "__main__":
-    run_ingestion()
+    run_ingestion(force_telemetry="--force-telemetry" in sys.argv[1:])

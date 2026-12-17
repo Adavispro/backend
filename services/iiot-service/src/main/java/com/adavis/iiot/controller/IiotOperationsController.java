@@ -392,6 +392,16 @@ public class IiotOperationsController {
         return ResponseEntity.ok(ApiResponse.success(iiotOperationsService.getBatchSummary(filter)));
     }
 
+    @GetMapping("/batch-reports/{batchNo}/fbp-processed")
+    public ResponseEntity<ApiResponse<Map<String, Object>>> getFbpProcessedData(
+            @PathVariable String batchNo,
+            @RequestParam(required = false) String lotNo,
+            @RequestParam(required = false) String equipmentCode,
+            @RequestParam(required = false, defaultValue = "false") boolean rawInterval) {
+        return ResponseEntity.ok(ApiResponse.success(
+                iiotOperationsService.getFbpProcessedData(batchNo, lotNo, equipmentCode, rawInterval)));
+    }
+
     @GetMapping("/batch-reports/{batchNo}/pdf")
     public ResponseEntity<byte[]> downloadBatchPdf(
             @PathVariable String batchNo,

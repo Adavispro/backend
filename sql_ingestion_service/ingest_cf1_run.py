@@ -13,16 +13,18 @@ Ingests:
   7. Batch Recipes (iiot_batch_recipes)
 """
 
+from contextlib import contextmanager
 import csv
 import io
 import json
 import logging
+import os
 import sys
 import zipfile
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict, Iterator, List, Optional
 
 from pymongo import MongoClient, UpdateOne
 
@@ -33,9 +35,11 @@ logging.basicConfig(
 )
 logger = logging.getLogger("cf1.ingest")
 
-ZIP_PATH = Path("/home/shan/Downloads/pb-2 cf-1-Export-CSV.zip")
-MONGO_URI = "mongodb://admin:Admin123!@localhost:37017/adavis_platform?authSource=admin"
-DB_NAME = "adavis_platform"
+BASE_DIR = Path(__file__).resolve().parent
+STAGING_CF1_DIR = Path(os.getenv("CF1_STAGING_DIR", str(BASE_DIR / "staging" / "cf1_batches")))
+ZIP_PATH = Path(os.getenv("CF1_CSV_ZIP", "/home/shan/Downloads/pb-2 cf-1-Export-CSV.zip"))
+MONGO_URI = os.getenv("MONGO_URI", "mongodb://admin:Admin123!@localhost:37017/adavis_platform?authSource=admin")
+DB_NAME = os.getenv("MONGO_DB_NAME", "adavis_platform")
 
 TENANT_ID = "TNT-0001"
 PLANT_ID = "PLNT-0001"
@@ -69,11 +73,56 @@ def parse_utc_or_local(utc_str: str, local_str: str):
     return parse_dt(utc_str, is_utc=True) or parse_dt(local_str, is_utc=False)
 
 
-def run_ingestion():
-    if not ZIP_PATH.exists():
-        logger.error(f"ZIP file not found at: {ZIP_PATH}")
-        sys.exit(1)
+@contextmanager
+def open_cf1_source() -> Iterator[tuple[Optional[Path], Optional[zipfile.ZipFile]]]:
+    """Open either the staged cf1_batches directory or fallback Export-CSV.zip."""
+    if STAGING_CF1_DIR.is_dir() and any(STAGING_CF1_DIR.iterdir()):
+        logger.info(f"Reading CF-01 data from staging directory: {STAGING_CF1_DIR}")
+        yield STAGING_CF1_DIR, None
+        return
+    if ZIP_PATH.is_file():
+        logger.info(f"Reading CF-01 data from ZIP archive: {ZIP_PATH}")
+        with zipfile.ZipFile(ZIP_PATH, "r") as z:
+            yield None, z
+        return
+    logger.error(f"Neither staging directory ({STAGING_CF1_DIR}) nor ZIP ({ZIP_PATH}) was found.")
+    sys.exit(1)
 
+
+def iter_batch_rows(staging_dir: Optional[Path], zf: Optional[zipfile.ZipFile]) -> Iterator[Dict[str, Any]]:
+    """Yield batch metadata rows from staging batch_summary.json files or ZIP flat/batches.csv."""
+    if staging_dir is not None:
+        for batch_dir in sorted(p for p in staging_dir.iterdir() if p.is_dir()):
+            summary_file = batch_dir / "batch_summary.json"
+            if summary_file.is_file():
+                with summary_file.open("r", encoding="utf-8") as f:
+                    yield json.load(f)
+        return
+    if zf is not None:
+        with zf.open("Export_CSV/flat/batches.csv") as f:
+            for row in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8")):
+                yield row
+
+
+def iter_csv_rows(
+    staging_dir: Optional[Path], zf: Optional[zipfile.ZipFile], filename: str
+) -> Iterator[Dict[str, Any]]:
+    """Yield CSV rows from per-batch staging folders or ZIP Export_CSV/flat/<filename>."""
+    if staging_dir is not None:
+        for batch_dir in sorted(p for p in staging_dir.iterdir() if p.is_dir()):
+            csv_file = batch_dir / filename
+            if csv_file.is_file():
+                with csv_file.open("r", encoding="utf-8", newline="") as f:
+                    for row in csv.DictReader(f):
+                        yield row
+        return
+    if zf is not None:
+        with zf.open(f"Export_CSV/flat/{filename}") as f:
+            for row in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8")):
+                yield row
+
+
+def run_ingestion():
     logger.info(f"Connecting to MongoDB at {MONGO_URI}...")
     client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
     db = client[DB_NAME]
@@ -244,23 +293,21 @@ def run_ingestion():
         )
 
     # -------------------------------------------------------------
-    # 3. Read ZIP Archive & Process Tables
+    # 3. Read Staging Directory (or fallback ZIP) & Process Tables
     # -------------------------------------------------------------
-    with zipfile.ZipFile(ZIP_PATH, "r") as z:
+    with open_cf1_source() as (staging_dir, z):
         # Cache batches for subsequent cross-referencing
         batch_info_map = {}
 
         # ---------------------------------------------------------
-        # 3.1 Ingest Batches (flat/batches.csv)
+        # 3.1 Ingest Batches (batch_summary.json / flat/batches.csv)
         # ---------------------------------------------------------
-        logger.info("--> 3. Ingesting Batches (flat/batches.csv)...")
+        logger.info("--> 3. Ingesting Batches...")
         batch_col = db["iiot_batch_summary"]
         batch_ops = []
         batch_count = 0
 
-        with z.open("Export_CSV/flat/batches.csv") as f:
-            reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
-            for row in reader:
+        for row in iter_batch_rows(staging_dir, z):
                 batch_no = row["BatchNo"].strip()
                 if not batch_no:
                     continue
@@ -369,9 +416,7 @@ def run_ingestion():
         alarm_ops = []
         alarm_count = 0
 
-        with z.open("Export_CSV/flat/alarms.csv") as f:
-            reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
-            for idx, row in enumerate(reader, 1):
+        for idx, row in enumerate(iter_csv_rows(staging_dir, z, "alarms.csv"), 1):
                 start_dt = parse_dt(row.get("Start_Local"))
                 ack_dt = parse_dt(row.get("Ack_Local"))
                 end_dt = parse_dt(row.get("End_Local"))
@@ -459,9 +504,7 @@ def run_ingestion():
         audit_count = 0
 
         last_user_by_batch = {}
-        with z.open("Export_CSV/flat/events.csv") as f:
-            reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
-            for idx, row in enumerate(reader, 1):
+        for idx, row in enumerate(iter_csv_rows(staging_dir, z, "events.csv"), 1):
                 ts_dt = parse_utc_or_local(row.get("Timestamp_UTC"), row.get("Timestamp_Local"))
                 event_txt = (row.get("Event") or "").strip()
                 batch_no = (row.get("BatchNo") or "SYSTEM").strip()
@@ -554,9 +597,7 @@ def run_ingestion():
         ts_ops = []
         ts_count = 0
 
-        with z.open("Export_CSV/flat/machine_states.csv") as f:
-            reader = csv.DictReader(io.TextIOWrapper(f, encoding="utf-8"))
-            for idx, row in enumerate(reader, 1):
+        for idx, row in enumerate(iter_csv_rows(staging_dir, z, "machine_states.csv"), 1):
                 start_dt = parse_utc_or_local(row.get("Start_UTC"), row.get("Start_Local"))
                 end_dt = parse_utc_or_local(row.get("End_UTC"), row.get("End_Local"))
                 dur_min = float(row.get("Duration_min") or 0.0)

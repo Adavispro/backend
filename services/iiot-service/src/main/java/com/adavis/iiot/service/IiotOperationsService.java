@@ -1807,6 +1807,10 @@ public class IiotOperationsService {
         }
     }
 
+    public Map<String, Object> getFbpProcessedData(String batchNo, String lotNo, String equipmentCode, boolean rawInterval) {
+        return batchPdfGeneratorService.getFbpProcessedData(batchNo, lotNo, equipmentCode, rawInterval);
+    }
+
     public byte[] getBatchPdfBytes(String batchNo, String lotNo, String equipmentCode, String tenantId, String userId, String userRole) {
         String effectiveTenantId = tenantId != null && !tenantId.isBlank() ? tenantId : DEFAULT_TENANT_ID;
 
