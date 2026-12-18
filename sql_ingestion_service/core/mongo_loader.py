@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -20,7 +21,7 @@ STATE_FILE = Path(__file__).resolve().parent.parent / ".state.json"
 
 TENANT_ID = "TNT-0001"
 PLANT_ID = "PLNT-0001"
-BLOCK_ID = "PB1"
+BLOCK_ID = os.getenv("ADAVIS_BLOCK_ID", "PB2")
 AREA_DRYING = "AREA-GRAN"
 ROOM_FBP = "RM-FBD-01"
 
@@ -59,9 +60,9 @@ class MongoSqlLoader:
     def _ensure_indexes(self):
         """Create necessary indexes for performance and deduplication."""
         try:
-            self.batch_ts_col.create_index([("batch_history_id", 1)], unique=True)
-            self.alarm_ts_col.create_index([("alarm_id", 1)], unique=True)
-            self.audit_ts_col.create_index([("audit_event_id", 1)], unique=True)
+            self.batch_ts_col.create_index([("batch_history_id", 1)], unique=True, sparse=True)
+            self.alarm_ts_col.create_index([("alarm_id", 1)], unique=True, sparse=True)
+            self.audit_ts_col.create_index([("audit_event_id", 1)], unique=True, sparse=True)
             self.recipe_col.create_index([("xml_recipe_id", 1)], unique=True, sparse=True)
             self.live_status_col.create_index([("equipment_code", 1)], unique=True)
         except Exception as e:
@@ -77,6 +78,7 @@ class MongoSqlLoader:
                 pass
         return {
             "last_batch_history_id": 0,
+            "open_batch_history_ids": [],
             "last_audit_scada_id": 0,
             "last_audit_security_id": 0,
             "last_alarm_time": None,
@@ -161,15 +163,20 @@ class MongoSqlLoader:
                 else:
                     stages.append(stage_fbp_data)
 
+                update_fields: Dict[str, Any] = {
+                    "stages": stages,
+                    "updatedAt": now,
+                    "source": "MEGAVIEW_SQL",
+                }
+                if existing.get("equipmentCode") == "FBP-02" or len(stages) == 1:
+                    update_fields["batchStatus"] = status
+                    update_fields["overallStatus"] = status
+                    if end_time is not None:
+                        update_fields["batchEndAt"] = end_time
+
                 self.batch_summary_col.update_one(
                     summary_filter,
-                    {
-                        "$set": {
-                            "stages": stages,
-                            "updatedAt": now,
-                            "source": "MEGAVIEW_SQL",
-                        }
-                    },
+                    {"$set": update_fields},
                 )
             else:
                 # Also check if batch exists by batchNo alone
@@ -182,15 +189,20 @@ class MongoSqlLoader:
                     else:
                         stages.append(stage_fbp_data)
 
+                    update_fields_existing: Dict[str, Any] = {
+                        "stages": stages,
+                        "updatedAt": now,
+                        "source": "MEGAVIEW_SQL",
+                    }
+                    if existing_batch.get("equipmentCode") == "FBP-02" or len(stages) == 1:
+                        update_fields_existing["batchStatus"] = status
+                        update_fields_existing["overallStatus"] = status
+                        if end_time is not None:
+                            update_fields_existing["batchEndAt"] = end_time
+
                     self.batch_summary_col.update_one(
                         {"_id": existing_batch["_id"]},
-                        {
-                            "$set": {
-                                "stages": stages,
-                                "updatedAt": now,
-                                "source": "MEGAVIEW_SQL",
-                            }
-                        },
+                        {"$set": update_fields_existing},
                     )
                 else:
                     new_summary = {
@@ -418,7 +430,7 @@ class MongoSqlLoader:
             "currentState": current_state,
             "stateReason": f"Batch in progress: {current_batch_no}" if current_batch_no else f"Equipment {current_state}",
             "current_batch": current_batch_no,
-            "lastBatchNo": current_batch_no or "HV0026035-DRUG",
+            "lastBatchNo": current_batch_no,
             "lastLotNo": "NA",
             "lastEventAt": now.isoformat(),
             "heartbeatAt": now.isoformat(),

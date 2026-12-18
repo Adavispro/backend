@@ -116,6 +116,33 @@ class MegaviewDbReader:
             cur.execute(query, (watermark_history_id,))
             return cur.fetchall()
 
+    def fetch_batches_by_ids(self, batch_history_ids: List[int]) -> List[Dict[str, Any]]:
+        """
+        Re-fetch specific BatchHistoryId rows (used to detect when in-progress batches close).
+        """
+        if not batch_history_ids:
+            return []
+        placeholders = ", ".join(["%s"] * len(batch_history_ids))
+        query = f"""
+            SELECT
+                h.BatchHistoryId,
+                b.BatchId,
+                b.BatchNumber,
+                h.SubBatchNumber,
+                h.ExtRecipeKeyName AS RecipeName,
+                h.ExtRecipeVersion AS RecipeVersion,
+                h.LoTimeOpen AS StartTime,
+                h.LoTimeClose AS EndTime,
+                h.DatasetClosed
+            FROM prBatchHistory h WITH (NOLOCK)
+            JOIN prBatches b WITH (NOLOCK) ON h.BatchId = b.BatchId
+            WHERE h.BatchHistoryId IN ({placeholders})
+            ORDER BY h.BatchHistoryId ASC
+        """
+        with self.prod_conn.cursor() as cur:
+            cur.execute(query, tuple(batch_history_ids))
+            return cur.fetchall()
+
     def fetch_alarms(
         self,
         watermark_time: Optional[datetime] = None,
@@ -135,7 +162,7 @@ class MegaviewDbReader:
                     a.AlarmStatusId,
                     a.ActLoTimeShow AS AlarmTime
                 FROM prAlarms a WITH (NOLOCK)
-                WHERE a.ActLoTimeShow > %s
+                WHERE a.ActLoTimeShow >= %s
                 ORDER BY a.ActLoTimeShow ASC
             """
             with self.prod_conn.cursor() as cur:
@@ -188,6 +215,13 @@ class MegaviewDbReader:
             cur.execute(query, (watermark_id,))
             return cur.fetchall()
 
+    def fetch_max_audit_id(self) -> int:
+        """Return the highest Id in Audit_ScadaSystem (0 if empty)."""
+        with self.audit_conn.cursor() as cur:
+            cur.execute("SELECT ISNULL(MAX(Id), 0) AS max_id FROM Audit_ScadaSystem WITH (NOLOCK)")
+            row = cur.fetchone()
+            return int(row["max_id"]) if row and row.get("max_id") is not None else 0
+
     def fetch_audit_security(
         self,
         watermark_id: int = 0,
@@ -216,6 +250,13 @@ class MegaviewDbReader:
         with self.audit_conn.cursor() as cur:
             cur.execute(query, (watermark_id,))
             return cur.fetchall()
+
+    def fetch_max_audit_id(self) -> int:
+        """Return the highest Id in Audit_ScadaSystem (0 if empty)."""
+        with self.audit_conn.cursor() as cur:
+            cur.execute("SELECT ISNULL(MAX(Id), 0) AS max_id FROM Audit_ScadaSystem WITH (NOLOCK)")
+            row = cur.fetchone()
+            return int(row["max_id"]) if row and row.get("max_id") is not None else 0
 
     def fetch_recipes(
         self,

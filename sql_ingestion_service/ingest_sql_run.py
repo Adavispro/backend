@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+from logging.handlers import RotatingFileHandler
 import os
 import sys
 from datetime import datetime, timezone
@@ -39,7 +40,12 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] [%(name)s] %(message)s",
     handlers=[
         logging.StreamHandler(sys.stdout),
-        logging.FileHandler(LOG_DIR / "sql_ingestion_run.log", encoding="utf-8"),
+        RotatingFileHandler(
+            LOG_DIR / "sql_ingestion_run.log",
+            maxBytes=10 * 1024 * 1024,
+            backupCount=5,
+            encoding="utf-8",
+        ),
     ],
 )
 logger = logging.getLogger("fbp.sync_run")
@@ -156,42 +162,75 @@ def run_sync(
 
     if full_sync or sync_all:
         state["last_batch_history_id"] = 0
+        state["open_batch_history_ids"] = []
         state["last_audit_scada_id"] = 0
+        state["last_alarm_time"] = None
+        state["last_recipe_id"] = 0
 
     batch_limit = 10000 if sync_all else limit
     recipe_limit = 5000 if sync_all else 100
     alarm_limit = 2000 if sync_all else config["ingestion"].get("alarm_chunk_size", 500)
 
-    # 1. Fetch & Sync Batches
+    # 1. Fetch & Sync Batches (new batches + previously open/in-progress batches)
     batch_watermark = 0 if (full_sync or sync_all) else state.get("last_batch_history_id", 0)
+    open_ids = [] if (full_sync or sync_all) else list(state.get("open_batch_history_ids") or [])
+
     logger.info(f"--> Extracting batches (after BatchHistoryId: {batch_watermark}, limit: {batch_limit})...")
-    batches = reader.fetch_batches(watermark_history_id=batch_watermark, limit=batch_limit)
-    logger.info(f"    Extracted {len(batches)} batches from SQL Server.")
+    new_batches = reader.fetch_batches(watermark_history_id=batch_watermark, limit=batch_limit)
+    recheck_batches = reader.fetch_batches_by_ids(open_ids) if open_ids else []
+
+    # Merge without duplicates, preserving order
+    batches_by_id = {b["BatchHistoryId"]: b for b in recheck_batches}
+    for b in new_batches:
+        batches_by_id[b["BatchHistoryId"]] = b
+    batches = [batches_by_id[k] for k in sorted(batches_by_id.keys())]
+
+    logger.info(
+        f"    Extracted {len(new_batches)} new batches and {len(recheck_batches)} open batches from SQL Server."
+    )
 
     synced_batches = 0
     if batches:
-        max_batch_id = max(b["BatchHistoryId"] for b in batches)
+        max_batch_id = max(
+            state.get("last_batch_history_id", 0),
+            max((b["BatchHistoryId"] for b in new_batches), default=0),
+        )
+        still_open_ids = [b["BatchHistoryId"] for b in batches if not b.get("DatasetClosed")]
         if loader and not dry_run:
             synced_batches = loader.sync_batches(batches)
             state["last_batch_history_id"] = max_batch_id
+            state["open_batch_history_ids"] = still_open_ids
             state["total_batches_synced"] = state.get("total_batches_synced", 0) + synced_batches
-            logger.info(f"    Successfully synced {synced_batches} batches to MongoDB.")
+            logger.info(
+                f"    Successfully synced {synced_batches} batches to MongoDB (open batches tracked: {len(still_open_ids)})."
+            )
         else:
             logger.info(f"    [Dry-run] Sample batch: {batches[-1]['BatchNumber']} ({batches[-1]['RecipeName']})")
 
-    # 2. Fetch & Sync Alarms
-    logger.info(f"--> Extracting alarms (limit: {alarm_limit})...")
-    alarms = reader.fetch_alarms(limit=alarm_limit)
+    # 2. Fetch & Sync Alarms (watermarked by ActLoTimeShow)
+    alarm_watermark = None
+    if not (full_sync or sync_all) and state.get("last_alarm_time"):
+        try:
+            alarm_watermark = datetime.fromisoformat(str(state["last_alarm_time"]))
+        except ValueError:
+            alarm_watermark = None
+
+    logger.info(f"--> Extracting alarms (since: {alarm_watermark or 'beginning'}, limit: {alarm_limit})...")
+    alarms = reader.fetch_alarms(watermark_time=alarm_watermark, limit=alarm_limit)
     logger.info(f"    Extracted {len(alarms)} alarms from SQL Server.")
     if loader and not dry_run and alarms:
         synced_alarms = loader.sync_alarms(alarms)
+        alarm_times = [a["AlarmTime"] for a in alarms if a.get("AlarmTime") is not None]
+        if alarm_times:
+            state["last_alarm_time"] = max(alarm_times).isoformat()
         state["total_alarms_synced"] = state.get("total_alarms_synced", 0) + synced_alarms
         logger.info(f"    Successfully synced {synced_alarms} alarms to MongoDB.")
 
     # 3. Fetch & Sync Audit Trail
-    # If sync_all, extract the recent 25,000 active production audit events (2026 batches)
+    # If sync_all, dynamically extract the most recent 25,000 audit events
     if sync_all:
-        audit_watermark = 1611000  # Start from September 2026 active batches
+        max_audit = reader.fetch_max_audit_id()
+        audit_watermark = max(0, max_audit - 25000)
         audit_chunk = 25000
     else:
         audit_watermark = 0 if full_sync else state.get("last_audit_scada_id", 0)
@@ -208,12 +247,14 @@ def run_sync(
             state["total_audits_synced"] = state.get("total_audits_synced", 0) + synced_audits
             logger.info(f"    Successfully synced {synced_audits} audit records to MongoDB.")
 
-    # 4. Fetch & Sync Recipes
-    logger.info(f"--> Extracting XML recipes (limit: {recipe_limit})...")
-    recipes = reader.fetch_recipes(limit=recipe_limit)
+    # 4. Fetch & Sync Recipes (watermarked by XmlRecipeId)
+    recipe_watermark = 0 if (full_sync or sync_all) else state.get("last_recipe_id", 0)
+    logger.info(f"--> Extracting XML recipes (after XmlRecipeId: {recipe_watermark}, limit: {recipe_limit})...")
+    recipes = reader.fetch_recipes(watermark_id=recipe_watermark, limit=recipe_limit)
     logger.info(f"    Extracted {len(recipes)} recipes from SQL Server.")
     if loader and not dry_run and recipes:
         synced_recipes = loader.sync_recipes(recipes)
+        state["last_recipe_id"] = max(r["XmlRecipeId"] for r in recipes)
         logger.info(f"    Successfully synced {synced_recipes} recipes to MongoDB.")
 
     # 5. Update Live Status
