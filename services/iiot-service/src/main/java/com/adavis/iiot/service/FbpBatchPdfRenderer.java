@@ -352,17 +352,19 @@ public final class FbpBatchPdfRenderer {
         addTableHeader(eqTable, "Equipment Name", "Equipment ID", "Make / Model", "Area", "Block");
 
         String eqId = equipmentCode != null && !equipmentCode.isBlank() ? equipmentCode : "FBP-02";
+        boolean isFbp01 = eqId.equalsIgnoreCase("FBP-01") || eqId.equalsIgnoreCase("FBP01") || eqId.equalsIgnoreCase("CN015226") || eqId.equalsIgnoreCase("PR/FBP/331");
         boolean isFbp02 = eqId.equalsIgnoreCase("FBP-02") || eqId.equalsIgnoreCase("FBP02") || eqId.equalsIgnoreCase("CN015179");
-        String eqIdDisplay = (stageWise && isFbp02) ? "PR/FBP/328" : eqId;
+        boolean isFbpMachine = isFbp01 || isFbp02;
+        String eqIdDisplay = (stageWise && isFbp01) ? "PR/FBP/331" : ((stageWise && isFbp02) ? "PR/FBP/328" : eqId);
         String eqName = safeString(summary, "equipmentName", profile.defaultEquipmentName);
         if (!stageWise) {
             eqName = eqName.toUpperCase(Locale.ROOT);
         }
-        String eqMake = (stageWise && isFbp02)
+        String eqMake = (stageWise && isFbpMachine)
                 ? "GLATT GFB PRO 300"
                 : safeString(summary, "equipmentMake", safeString(summary, "make", profile.defaultMake));
-        String eqArea = (stageWise && isFbp02) ? "FBP-02" : safeString(summary, "areaId", safeString(summary, "area", profile.defaultArea));
-        String eqBlock = (stageWise && isFbp02) ? "Production Block -2" : safeString(summary, "blockId", safeString(summary, "block", profile.defaultBlock));
+        String eqArea = (stageWise && isFbp01) ? "FBP-01" : ((stageWise && isFbp02) ? "FBP-02" : safeString(summary, "areaId", safeString(summary, "area", profile.defaultArea)));
+        String eqBlock = (stageWise && isFbpMachine) ? "Production Block -2" : safeString(summary, "blockId", safeString(summary, "block", profile.defaultBlock));
 
         addTableRow(eqTable, false, eqName, eqIdDisplay, eqMake, eqArea, eqBlock);
         for (PdfPCell c : eqTable.getRow(1).getCells()) {
@@ -899,6 +901,7 @@ public final class FbpBatchPdfRenderer {
         if (alarms == null || alarms.isEmpty()) {
             addTableRow(table, false, "—", "—", "—", "No equipment alarms recorded for this batch.", "—", "—");
         } else {
+            Instant batchStartInst = summary != null ? parseInstantFlexible(summary.get("batchStartAt")) : null;
             Instant batchEndInst = summary != null ? parseInstantFlexible(summary.get("batchEndAt")) : null;
 
             // Pass 1: Index parent alarm active windows (alarmSubNo == 0 or absent) that actually emit an Alarm Outgoing row.
@@ -952,14 +955,14 @@ public final class FbpBatchPdfRenderer {
                 }
 
                 int subOrder = parseSubAlarmOrder(almSub);
-                if (hasRenderableTimestamp(occRaw)) {
+                if (hasRenderableTimestamp(occRaw) && isWithinWindow(occRaw, batchStartInst, batchEndInst)) {
                     alarmEvents.add(new Document("ts", occRaw).append("seq", 1)
                             .append("codeOrder", almCode).append("subOrder", subOrder)
                             .append("type", "Alarm Incoming").append("step", step)
                             .append("desc", prefix + name).append("user", "-")
                             .append("dur", "-"));
                 }
-                if (hasRenderableTimestamp(cAckRaw) && isBeforeOrAt(cAckRaw, batchEndInst)) {
+                if (hasRenderableTimestamp(cAckRaw) && isWithinWindow(cAckRaw, batchStartInst, batchEndInst)) {
                     String ackUser = (!cAckBy.isBlank() && !"-".equals(cAckBy)) ? resolveUserDisplay(userDisplayMap, cAckBy) : "-";
                     alarmEvents.add(new Document("ts", cAckRaw).append("seq", 2)
                             .append("codeOrder", almCode).append("subOrder", subOrder)
@@ -967,14 +970,14 @@ public final class FbpBatchPdfRenderer {
                             .append("desc", prefix + name).append("user", ackUser)
                             .append("dur", "-"));
                 }
-                if (hasRenderableTimestamp(resRaw) && isBeforeOrAt(resRaw, batchEndInst)) {
+                if (hasRenderableTimestamp(resRaw) && isWithinWindow(resRaw, batchStartInst, batchEndInst)) {
                     alarmEvents.add(new Document("ts", resRaw).append("seq", 3)
                             .append("codeOrder", almCode).append("subOrder", subOrder)
                             .append("type", "Alarm Outgoing").append("step", step)
                             .append("desc", prefix + name).append("user", "-")
                             .append("dur", dur));
                 }
-                if (hasRenderableTimestamp(gAckRaw) && isBeforeOrAt(gAckRaw, batchEndInst)) {
+                if (hasRenderableTimestamp(gAckRaw) && isWithinWindow(gAckRaw, batchStartInst, batchEndInst)) {
                     String ackUser = (!gAckBy.isBlank() && !"-".equals(gAckBy)) ? resolveUserDisplay(userDisplayMap, gAckBy) : "-";
                     alarmEvents.add(new Document("ts", gAckRaw).append("seq", 4)
                             .append("codeOrder", almCode).append("subOrder", subOrder)
@@ -1288,6 +1291,14 @@ public final class FbpBatchPdfRenderer {
         if (limit == null) return true;
         Instant t = parseInstantFlexible(tsRaw);
         return t == null || !t.isAfter(limit);
+    }
+
+    private boolean isWithinWindow(Object tsRaw, Instant startLimit, Instant endLimit) {
+        Instant t = parseInstantFlexible(tsRaw);
+        if (t == null) return true;
+        if (startLimit != null && t.isBefore(startLimit)) return false;
+        if (endLimit != null && t.isAfter(endLimit)) return false;
+        return true;
     }
 
     // =========================================================================
@@ -2810,12 +2821,11 @@ public final class FbpBatchPdfRenderer {
         opTable.setSpacingBefore(2.0f);
         opTable.setSpacingAfter(6.0f);
 
-        Duration interval = resolveOperationalInterval(summary);
         int nonSplitCount = 0;
         for (FlatMetric fm : orderedMetrics) {
             if (!fm.hasSetpointColumn) nonSplitCount++;
         }
-        addFlatOperationalHeaders(opTable, "Operational Data (Set Value / Actual Value) - " + formatIntervalLabel(interval), "Date/Time", colCount, orderedMetrics, nonSplitCount);
+        addFlatOperationalHeaders(opTable, "Operational Data (Set Value / Actual Value)", "Date/Time", colCount, orderedMetrics, nonSplitCount);
 
         List<Document> sorted = samples == null ? Collections.emptyList() : new ArrayList<>(samples);
         sorted.sort((a, b) -> {
@@ -2852,10 +2862,7 @@ public final class FbpBatchPdfRenderer {
             applyStandardCellStyle(emptyCell, false);
             opTable.addCell(emptyCell);
         } else {
-            List<Document> displayRows = sampleByInterval(sorted, interval);
-            if (displayRows.size() > 60) {
-                displayRows = downsampleStepRows(displayRows, 60);
-            }
+            List<Document> displayRows = sorted;
             int rIdx = 0;
             for (Document rowDoc : displayRows) {
                 boolean isEven = (rIdx++ % 2 == 1);
@@ -3694,6 +3701,7 @@ public final class FbpBatchPdfRenderer {
         if (alarms == null || alarms.isEmpty()) {
             return Collections.emptyList();
         }
+        Instant batchStartInst = summary != null ? parseInstantFlexible(summary.get("batchStartAt")) : null;
         Instant batchEndInst = summary != null ? parseInstantFlexible(summary.get("batchEndAt")) : null;
 
         Map<String, List<AlarmWindow>> parentWindowsByCode = new HashMap<>();
@@ -3745,14 +3753,14 @@ public final class FbpBatchPdfRenderer {
             }
 
             int subOrder = parseSubAlarmOrder(almSub);
-            if (hasRenderableTimestamp(occRaw)) {
+            if (hasRenderableTimestamp(occRaw) && isWithinWindow(occRaw, batchStartInst, batchEndInst)) {
                 alarmEvents.add(new Document("ts", occRaw).append("seq", 1)
                         .append("codeOrder", almCode).append("subOrder", subOrder)
                         .append("type", "Alarm Incoming").append("step", step)
                         .append("desc", prefix + name).append("user", "-")
                         .append("dur", "-"));
             }
-            if (hasRenderableTimestamp(cAckRaw) && isBeforeOrAt(cAckRaw, batchEndInst)) {
+            if (hasRenderableTimestamp(cAckRaw) && isWithinWindow(cAckRaw, batchStartInst, batchEndInst)) {
                 String ackUser = (!cAckBy.isBlank() && !"-".equals(cAckBy)) ? resolveUserDisplay(userDisplayMap, cAckBy) : "-";
                 alarmEvents.add(new Document("ts", cAckRaw).append("seq", 2)
                         .append("codeOrder", almCode).append("subOrder", subOrder)
@@ -3760,14 +3768,14 @@ public final class FbpBatchPdfRenderer {
                         .append("desc", prefix + name).append("user", ackUser)
                         .append("dur", "-"));
             }
-            if (hasRenderableTimestamp(resRaw) && isBeforeOrAt(resRaw, batchEndInst)) {
+            if (hasRenderableTimestamp(resRaw) && isWithinWindow(resRaw, batchStartInst, batchEndInst)) {
                 alarmEvents.add(new Document("ts", resRaw).append("seq", 3)
                         .append("codeOrder", almCode).append("subOrder", subOrder)
                         .append("type", "Alarm Outgoing").append("step", step)
                         .append("desc", prefix + name).append("user", "-")
                         .append("dur", dur));
             }
-            if (hasRenderableTimestamp(gAckRaw) && isBeforeOrAt(gAckRaw, batchEndInst)) {
+            if (hasRenderableTimestamp(gAckRaw) && isWithinWindow(gAckRaw, batchStartInst, batchEndInst)) {
                 String ackUser = (!gAckBy.isBlank() && !"-".equals(gAckBy)) ? resolveUserDisplay(userDisplayMap, gAckBy) : "-";
                 alarmEvents.add(new Document("ts", gAckRaw).append("seq", 4)
                         .append("codeOrder", almCode).append("subOrder", subOrder)

@@ -514,7 +514,7 @@ class FbpBatchPdfRendererTest {
         assertEquals(1, countOccurrences(coolOpSection, "30/10 19:30:00"), "Cooling must include 15-min intermediate tick:\n" + coolOpSection);
         assertEquals(1, countOccurrences(coolOpSection, "30/10 19:45:00"), "Cooling completion on 30-min tick must appear once without duplicate:\n" + coolOpSection);
 
-        // Flat layout with 14-minute run (custom 5-minute interval): captures 0m, 5m, 10m, 14m
+        // Flat layout (non-FBP equipment) must show all recorded data without interval filtering
         List<Document> flatSamples = samples.subList(0, 29);
         Document flatSummary = baseSummary().append("operationalIntervalMinutes", 5);
         byte[] flatPdf = new FbpBatchPdfRenderer().renderFlat(
@@ -532,11 +532,13 @@ class FbpBatchPdfRendererTest {
                 null
         );
         String flatText = extractAllText(flatPdf);
-        int flatOp = flatText.indexOf("Operational Data (Set Value / Actual Value) - 5 Min Intervals");
+        int flatOp = flatText.indexOf("Operational Data (Set Value / Actual Value)");
         int flatEnd = flatText.indexOf("REVIEW BY EXCEPTIONS", flatOp);
         String flatOpSection = flatText.substring(flatOp, flatEnd);
+        assertFalse(flatOpSection.contains("Min Intervals"), "Flat report header must not display interval filtering:\n" + flatOpSection);
         assertFalse(flatOpSection.contains("Batch Min / Max Summary"), "Flat Min/Max table must not repeat Batch Min / Max Summary header:\n" + flatOpSection);
         assertEquals(1, countOccurrences(flatOpSection, "30/10 19:00:00"), "Flat report must include start record:\n" + flatOpSection);
+        assertEquals(1, countOccurrences(flatOpSection, "30/10 19:00:30"), "Flat report must include intermediate 30s record:\n" + flatOpSection);
         assertEquals(1, countOccurrences(flatOpSection, "30/10 19:05:00"), "Flat report must include 5-min tick:\n" + flatOpSection);
         assertEquals(1, countOccurrences(flatOpSection, "30/10 19:10:00"), "Flat report must include 10-min tick:\n" + flatOpSection);
         assertEquals(1, countOccurrences(flatOpSection, "30/10 19:14:00"), "Flat report must include 14-min completion record:\n" + flatOpSection);

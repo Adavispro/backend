@@ -282,12 +282,12 @@ class IngestionSchedulerService:
         max_batches = int(asset.get("max_batches_per_cycle", asset.get("max_batches", global_max)))
         batches_processed = 0
 
-        for raw_b in raw_batch_info[:max_batches]:
+        # Clean retrieved batches and keep only completed ones with valid dates
+        completed_batches: List[Dict[str, Any]] = []
+        for raw_b in raw_batch_info:
             cleaned_b = clean_batch_info_row(raw_b)
             batch_no = cleaned_b["batch_no"]
             lot_no = cleaned_b["lot_no"]
-            product_code = cleaned_b["product_code"]
-            product_name = cleaned_b["product_name"]
 
             if not batch_no:
                 continue
@@ -296,6 +296,33 @@ class IngestionSchedulerService:
             if not cleaned_b.get("is_completed") or not cleaned_b.get("start_time") or not cleaned_b.get("end_time"):
                 logger.info(f"Skipping in-flight/incomplete batch {batch_no} (Lot: {lot_no}) on asset {asset_id} - requires valid Start Time and End Time.")
                 continue
+
+            completed_batches.append(cleaned_b)
+
+        # Sort in descending order by date (newest end_time / start_time first)
+        completed_batches.sort(
+            key=lambda b: (b["end_time"], b["start_time"]),
+            reverse=True,
+        )
+
+        # Exclude batches whose (equipment, batch_no, lot_no) combination is already in DB
+        ingested_keys = self.loader.get_ingested_batch_keys(equipment_code, equipment_type)
+        new_batches = [
+            b for b in completed_batches
+            if (equipment_code, b["batch_no"], b["lot_no"]) not in ingested_keys
+        ]
+
+        logger.info(
+            f"Asset {equipment_code}: {len(completed_batches)} completed batches retrieved, "
+            f"{len(completed_batches) - len(new_batches)} already in DB, "
+            f"{len(new_batches)} new batches to process (limit {max_batches})."
+        )
+
+        for cleaned_b in new_batches[:max_batches]:
+            batch_no = cleaned_b["batch_no"]
+            lot_no = cleaned_b["lot_no"]
+            product_code = cleaned_b["product_code"]
+            product_name = cleaned_b["product_name"]
 
             # Upsert product catalog
             self.loader.upsert_product(product_code, product_name)
@@ -426,6 +453,8 @@ class IngestionSchedulerService:
                 supervisor_name=supervisor_name,
                 batch_size=batch_size,
                 recipe_name=recipe_name,
+                stage_start_at=cleaned_b.get("start_time"),
+                stage_end_at=cleaned_b.get("end_time"),
             )
 
             # 10. Register completed batch stage to prevent re-ingestion

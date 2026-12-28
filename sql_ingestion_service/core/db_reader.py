@@ -106,6 +106,8 @@ class MegaviewDbReader:
                 h.ExtRecipeVersion AS RecipeVersion,
                 h.LoTimeOpen AS StartTime,
                 h.LoTimeClose AS EndTime,
+                h.UcTimeOpen AS UcStartTime,
+                h.UcTimeClose AS UcEndTime,
                 h.DatasetClosed
             FROM prBatchHistory h WITH (NOLOCK)
             JOIN prBatches b WITH (NOLOCK) ON h.BatchId = b.BatchId
@@ -133,6 +135,8 @@ class MegaviewDbReader:
                 h.ExtRecipeVersion AS RecipeVersion,
                 h.LoTimeOpen AS StartTime,
                 h.LoTimeClose AS EndTime,
+                h.UcTimeOpen AS UcStartTime,
+                h.UcTimeClose AS UcEndTime,
                 h.DatasetClosed
             FROM prBatchHistory h WITH (NOLOCK)
             JOIN prBatches b WITH (NOLOCK) ON h.BatchId = b.BatchId
@@ -160,7 +164,8 @@ class MegaviewDbReader:
                     a.Description,
                     a.UserLanguageAlarmText AS AlarmText,
                     a.AlarmStatusId,
-                    a.ActLoTimeShow AS AlarmTime
+                    a.ActLoTimeShow AS AlarmTime,
+                    a.ActUcTimeShow AS UcAlarmTime
                 FROM prAlarms a WITH (NOLOCK)
                 WHERE a.ActLoTimeShow >= %s
                 ORDER BY a.ActLoTimeShow ASC
@@ -177,7 +182,8 @@ class MegaviewDbReader:
                     a.Description,
                     a.UserLanguageAlarmText AS AlarmText,
                     a.AlarmStatusId,
-                    a.ActLoTimeShow AS AlarmTime
+                    a.ActLoTimeShow AS AlarmTime,
+                    a.ActUcTimeShow AS UcAlarmTime
                 FROM prAlarms a WITH (NOLOCK)
                 ORDER BY a.ActLoTimeShow ASC
             """
@@ -199,6 +205,7 @@ class MegaviewDbReader:
                 s.Id,
                 s.AuditCode,
                 s.LoTimeStamp AS Timestamp,
+                s.UcTimeStamp AS UcTimestamp,
                 s.ComputerNode,
                 s.Operator_LoginName AS OperatorLogin,
                 s.Operator_FullName AS OperatorName,
@@ -295,6 +302,70 @@ class MegaviewDbReader:
         except Exception as e:
             logger.warning(f"Could not read wkStatus: {e}")
             return {}
+
+    def list_partition_dbs(self) -> List[str]:
+        """List online monthly MegaviewProductionYYYYMM partition databases."""
+        query = """
+            SELECT name
+            FROM sys.databases WITH (NOLOCK)
+            WHERE name LIKE 'MegaviewProduction20%' AND state_desc = 'ONLINE'
+            ORDER BY name ASC
+        """
+        with self.prod_conn.cursor() as cur:
+            cur.execute(query)
+            return [row["name"] for row in cur.fetchall()]
+
+    def fetch_historical_tags(self) -> Dict[int, str]:
+        """Fetch HistoricalDataId -> tag name mapping from prHistoricalDatas."""
+        query = """
+            SELECT HistoricalDataId, UserLanguageElement, Element
+            FROM prHistoricalDatas WITH (NOLOCK)
+        """
+        with self.prod_conn.cursor() as cur:
+            cur.execute(query)
+            tags: Dict[int, str] = {}
+            for row in cur.fetchall():
+                name = str(row.get("UserLanguageElement") or row.get("Element") or "").strip()
+                if name:
+                    tags[int(row["HistoricalDataId"])] = name
+            return tags
+
+    def fetch_batch_telemetry(
+        self,
+        partition_db: str,
+        batch_history_ids: List[int],
+    ) -> List[Dict[str, Any]]:
+        """
+        Fetch process telemetry samples and values for the given BatchHistoryIds
+        from a monthly partition database (e.g. MegaviewProduction202612).
+        """
+        if not batch_history_ids:
+            return []
+        placeholders = ", ".join(["%s"] * len(batch_history_ids))
+        query = f"""
+            SELECT
+                x.BatchHistoryId,
+                s.HistoricalDataSampleId,
+                s.UcTimeStamp,
+                s.LoTimeStamp,
+                si.StepName,
+                si.StepNumber,
+                si.StepCounter,
+                v.HistoricalDataId,
+                v.DataValue
+            FROM [{partition_db}].dbo.prBatchHistory_x_HistoricalDataSamples x WITH (NOLOCK)
+            JOIN [{partition_db}].dbo.prHistoricalDataSamples s WITH (NOLOCK)
+              ON x.HistoricalDataSampleId = s.HistoricalDataSampleId
+            LEFT JOIN [{partition_db}].dbo.prStepInfo si WITH (NOLOCK)
+              ON x.StepInfoId = si.StepInfoId
+            JOIN [{partition_db}].dbo.prHistoricalDataValues v WITH (NOLOCK)
+              ON s.HistoricalDataSampleId = v.HistoricalDataSampleId
+            WHERE x.BatchHistoryId IN ({placeholders})
+            ORDER BY s.UcTimeStamp ASC, s.HistoricalDataSampleId ASC
+        """
+        with self.prod_conn.cursor() as cur:
+            cur.execute(query, tuple(batch_history_ids))
+            return cur.fetchall()
 
     def close(self):
         """Close all open database connections."""

@@ -16,8 +16,9 @@
     "query_timeout_seconds": 60
   },
   "equipment": {
-    "code": "FBP-02",
-    "name": "FBP-02 Fluid Bed Processor",
+    "code": "FBP-01",
+    "name": "FBP-01 Fluid Bed Processor (PR/FBP/331)",
+    "asset_id": "PR/FBP/331",
     "model": "ACG Megaview Fluid Bed",
     "equipment_type": "FBP",
     "stage_order": 2,

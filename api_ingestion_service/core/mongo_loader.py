@@ -349,6 +349,56 @@ class MongoIngestionLoader:
 
         return False
 
+    def get_ingested_batch_keys(
+        self,
+        asset_code: str,
+        equipment_type: str = "",
+    ) -> set[tuple[str, str, str]]:
+        """Return (equipmentCode, batchNo, lotNo) tuples already ingested for this equipment."""
+        ingested: set[tuple[str, str, str]] = set()
+        if self.db is None:
+            return ingested
+
+        try:
+            reg_cursor = self.db.iiot_ingested_events_registry.find(
+                {"_id": {"$regex": f"^batch_stage:{asset_code}:"}},
+                {"batchNo": 1, "lotNo": 1, "assetCode": 1},
+            )
+            for doc in reg_cursor:
+                bno = str(doc.get("batchNo") or "").strip()
+                lno = str(doc.get("lotNo") or "NA").strip() or "NA"
+                eq = str(doc.get("assetCode") or asset_code).strip()
+                if bno:
+                    ingested.add((eq, bno, lno))
+        except Exception:
+            pass
+
+        try:
+            stage_match: Dict[str, Any] = {
+                "$or": [
+                    {"equipmentCode": asset_code},
+                    {"equipmentId": asset_code},
+                ],
+                "executionStatus": "COMPLETED",
+                "recordCount": {"$gt": 0},
+            }
+            if equipment_type:
+                stage_match["$or"].append({"equipmentType": equipment_type})
+
+            summary_cursor = self.db.iiot_batch_summary.find(
+                {"stages": {"$elemMatch": stage_match}},
+                {"batchNo": 1, "lotNo": 1},
+            )
+            for doc in summary_cursor:
+                bno = str(doc.get("batchNo") or "").strip()
+                lno = str(doc.get("lotNo") or "NA").strip() or "NA"
+                if bno:
+                    ingested.add((asset_code, bno, lno))
+        except Exception:
+            pass
+
+        return ingested
+
     def mark_batch_stage_ingested(
         self,
         batch_no: str,
@@ -505,27 +555,16 @@ class MongoIngestionLoader:
             state_after = cleaned["state_after"]
             status = cleaned["status"]
 
-            # Try to pair with active alarm if resolved
-            if state_after == 1 and res_time:
+            # If resolved, enrich duration from any matching open alarm before inserting
+            # (MongoDB time-series collections do not support single-document update_one)
+            if state_after == 1 and res_time and not duration:
                 open_alarm = col.find_one({
                     "meta.equipment_code": asset_code,
                     "alarm_name": alarm_name,
                     "state_after": {"$ne": 1},
                 })
                 if open_alarm:
-                    col.update_one(
-                        {"_id": open_alarm["_id"]},
-                        {
-                            "$set": {
-                                "resolved_time": res_time,
-                                "duration": duration or open_alarm.get("duration") or "-",
-                                "state_after": 1,
-                                "status": "RESOLVED",
-                                "updated_at": datetime.now(timezone.utc),
-                            }
-                        },
-                    )
-                    continue
+                    duration = open_alarm.get("duration") or "-"
 
             dedup_key = f"alarm:{asset_code}:{alarm_name}:{occ_time.isoformat()}:{state_after}"
             try:
@@ -760,6 +799,8 @@ class MongoIngestionLoader:
         batch_size: Optional[str] = None,
         recipe_name: Optional[str] = None,
         recipe_code: Optional[str] = None,
+        stage_start_at: Optional[datetime] = None,
+        stage_end_at: Optional[datetime] = None,
     ) -> None:
         if self.db is None or not batch_no or not product_code:
             return
@@ -815,8 +856,10 @@ class MongoIngestionLoader:
             stages = list(existing.get("stages") or [])
 
         observed_times = [d.get("observedAt") for d in op_event_docs if d.get("observedAt") is not None]
-        stage_start = min(observed_times) if observed_times else None
-        stage_end = max(observed_times) if observed_times else None
+        obs_start = min(observed_times) if observed_times else None
+        obs_end = max(observed_times) if observed_times else None
+        stage_start = stage_start_at or obs_start
+        stage_end = stage_end_at or obs_end
         latest_doc = max(op_event_docs, key=lambda d: d.get("observedAt") or datetime.min) if op_event_docs else {}
         operator_name = operator_name or (latest_doc.get("meta") or {}).get("operatorName") or ""
 
@@ -827,9 +870,13 @@ class MongoIngestionLoader:
                 stg["equipmentId"] = asset_code
                 stg["assetId"] = asset_code
                 stg["executionStatus"] = "COMPLETED" if "COMPLET" in stage_status.upper() or stage_status == "COMPLETED" else "IN_PROGRESS"
-                if stage_start and (stg.get("stageStartAt") is None or stage_start < stg.get("stageStartAt")):
+                if stage_start_at is not None:
+                    stg["stageStartAt"] = stage_start_at
+                elif stage_start and (stg.get("stageStartAt") is None or stage_start < stg.get("stageStartAt")):
                     stg["stageStartAt"] = stage_start
-                if stage_end and (stg.get("stageEndAt") is None or stage_end > stg.get("stageEndAt")):
+                if stage_end_at is not None:
+                    stg["stageEndAt"] = stage_end_at
+                elif stage_end and (stg.get("stageEndAt") is None or stage_end > stg.get("stageEndAt")):
                     stg["stageEndAt"] = stage_end
                 if operator_name:
                     stg["operatorName"] = operator_name

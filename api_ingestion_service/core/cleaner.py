@@ -7,9 +7,10 @@ multi-format datetime parsing, numeric coercion, and schema normalization.
 from __future__ import annotations
 
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional, Tuple, Union
 
+IST_TZ = timezone(timedelta(hours=5, minutes=30))
 TAG_REGEX = re.compile(r"<[^>]+>")
 
 
@@ -93,17 +94,18 @@ def parse_datetime(value: Any) -> Optional[datetime]:
     for fmt in date_formats:
         try:
             parsed = datetime.strptime(text, fmt)
-            if parsed.tzinfo is not None:
-                parsed = parsed.astimezone(timezone.utc).replace(tzinfo=None)
-            return parsed
+            if parsed.tzinfo is None:
+                # Plant API returns naive local IST timestamps; convert to naive UTC for MongoDB.
+                parsed = parsed.replace(tzinfo=IST_TZ)
+            return parsed.astimezone(timezone.utc).replace(tzinfo=None)
         except ValueError:
             continue
 
     try:
         parsed = datetime.fromisoformat(text)
-        if parsed.tzinfo is not None:
-            parsed = parsed.astimezone(timezone.utc).replace(tzinfo=None)
-        return parsed
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=IST_TZ)
+        return parsed.astimezone(timezone.utc).replace(tzinfo=None)
     except ValueError:
         pass
 

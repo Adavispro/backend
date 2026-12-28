@@ -29,7 +29,7 @@ if env_file.exists():
     load_dotenv(env_file)
 
 from core.db_reader import MegaviewDbReader
-from core.mongo_loader import MongoSqlLoader
+from core.mongo_loader import MongoSqlLoader, _to_utc, parse_recipe_header_metadata, parse_recipe_operations
 
 # Configure logging
 LOG_DIR = BASE_DIR / "logs"
@@ -171,7 +171,33 @@ def run_sync(
     recipe_limit = 5000 if sync_all else 100
     alarm_limit = 2000 if sync_all else config["ingestion"].get("alarm_chunk_size", 500)
 
-    # 1. Fetch & Sync Batches (new batches + previously open/in-progress batches)
+    # 1. Fetch & Sync Recipes first so recipeOperations can be attached to batches
+    recipe_watermark = 0 if (full_sync or sync_all) else state.get("last_recipe_id", 0)
+    logger.info(f"--> Extracting XML recipes (after XmlRecipeId: {recipe_watermark}, limit: {recipe_limit})...")
+    recipes = reader.fetch_recipes(watermark_id=recipe_watermark, limit=recipe_limit)
+    logger.info(f"    Extracted {len(recipes)} recipes from SQL Server.")
+    if loader and not dry_run and recipes:
+        synced_recipes = loader.sync_recipes(recipes)
+        state["last_recipe_id"] = max(r["XmlRecipeId"] for r in recipes)
+        logger.info(f"    Successfully synced {synced_recipes} recipes to MongoDB.")
+
+    # Build recipeOperations & recipe metadata lookup from all recipes in SQL Server
+    all_recipes = recipes if (full_sync or sync_all) else reader.fetch_recipes(watermark_id=0, limit=5000)
+    recipe_ops_map: Dict[Any, Any] = {}
+    recipe_meta_map: Dict[Any, Dict[str, str]] = {}
+    for r in all_recipes:
+        r_name = str(r.get("RecipeName") or "").strip()
+        r_ver = str(r.get("RecipeVersion") or "").strip()
+        ops = parse_recipe_operations(r.get("RecipeSteps"))
+        if r_name and ops:
+            recipe_ops_map[(r_name, r_ver)] = ops
+            recipe_ops_map.setdefault((r_name, ""), ops)
+        meta = parse_recipe_header_metadata(r.get("RecipeHeader"))
+        if r_name and meta:
+            recipe_meta_map[(r_name, r_ver)] = meta
+            recipe_meta_map.setdefault((r_name, ""), meta)
+
+    # 2. Fetch & Sync Batches (new batches + previously open/in-progress batches)
     batch_watermark = 0 if (full_sync or sync_all) else state.get("last_batch_history_id", 0)
     open_ids = [] if (full_sync or sync_all) else list(state.get("open_batch_history_ids") or [])
 
@@ -197,7 +223,7 @@ def run_sync(
         )
         still_open_ids = [b["BatchHistoryId"] for b in batches if not b.get("DatasetClosed")]
         if loader and not dry_run:
-            synced_batches = loader.sync_batches(batches)
+            synced_batches = loader.sync_batches(batches, recipe_ops_map=recipe_ops_map, recipe_meta_map=recipe_meta_map)
             state["last_batch_history_id"] = max_batch_id
             state["open_batch_history_ids"] = still_open_ids
             state["total_batches_synced"] = state.get("total_batches_synced", 0) + synced_batches
@@ -207,7 +233,45 @@ def run_sync(
         else:
             logger.info(f"    [Dry-run] Sample batch: {batches[-1]['BatchNumber']} ({batches[-1]['RecipeName']})")
 
-    # 2. Fetch & Sync Alarms (watermarked by ActLoTimeShow)
+    # Build batch time windows & metadata map for telemetry/alarm/audit correlation
+    window_batches = batches if (full_sync or sync_all) else reader.fetch_batches(watermark_history_id=0, limit=10000)
+    batch_windows = []
+    batch_meta_map: Dict[int, Dict[str, Any]] = {}
+    for b in window_batches:
+        uc_s = _to_utc(b.get("UcStartTime")) or _to_utc(b.get("StartTime"))
+        uc_e = _to_utc(b.get("UcEndTime")) or _to_utc(b.get("EndTime"))
+        bno = str(b["BatchNumber"]).strip()
+        if uc_s:
+            batch_windows.append((uc_s, uc_e, bno))
+        batch_meta_map[int(b["BatchHistoryId"])] = {
+            "batchNo": bno,
+            "lotNo": str(b.get("SubBatchNumber") or "NA").strip(),
+            "status": "COMPLETED" if b.get("DatasetClosed") else "IN_PROGRESS",
+            "ucStart": uc_s,
+        }
+
+    # 3. Fetch & Sync Process Telemetry from Monthly Partition DBs
+    synced_telemetry = 0
+    if batches and loader and not dry_run:
+        partition_dbs = reader.list_partition_dbs()
+        tag_map = reader.fetch_historical_tags()
+        for pdb in partition_dbs:
+            ym = pdb.replace("MegaviewProduction", "")
+            pdb_batch_ids = [
+                int(b["BatchHistoryId"])
+                for b in batches
+                if (batch_meta_map[int(b["BatchHistoryId"])]["ucStart"] or datetime.min.replace(tzinfo=timezone.utc)).strftime("%Y%m") == ym
+            ]
+            if not pdb_batch_ids:
+                continue
+            logger.info(f"--> Extracting telemetry from {pdb} for {len(pdb_batch_ids)} batches...")
+            for i in range(0, len(pdb_batch_ids), 50):
+                chunk_ids = pdb_batch_ids[i:i + 50]
+                sample_rows = reader.fetch_batch_telemetry(pdb, chunk_ids)
+                synced_telemetry += loader.sync_telemetry(batch_meta_map, sample_rows, tag_map)
+        logger.info(f"    Successfully synced {synced_telemetry} telemetry samples to MongoDB.")
+
+    # 4. Fetch & Sync Alarms (watermarked by ActLoTimeShow)
     alarm_watermark = None
     if not (full_sync or sync_all) and state.get("last_alarm_time"):
         try:
@@ -219,14 +283,14 @@ def run_sync(
     alarms = reader.fetch_alarms(watermark_time=alarm_watermark, limit=alarm_limit)
     logger.info(f"    Extracted {len(alarms)} alarms from SQL Server.")
     if loader and not dry_run and alarms:
-        synced_alarms = loader.sync_alarms(alarms)
+        synced_alarms = loader.sync_alarms(alarms, batch_windows=batch_windows)
         alarm_times = [a["AlarmTime"] for a in alarms if a.get("AlarmTime") is not None]
         if alarm_times:
             state["last_alarm_time"] = max(alarm_times).isoformat()
         state["total_alarms_synced"] = state.get("total_alarms_synced", 0) + synced_alarms
         logger.info(f"    Successfully synced {synced_alarms} alarms to MongoDB.")
 
-    # 3. Fetch & Sync Audit Trail
+    # 5. Fetch & Sync Audit Trail
     # If sync_all, dynamically extract the most recent 25,000 audit events
     if sync_all:
         max_audit = reader.fetch_max_audit_id()
@@ -242,20 +306,10 @@ def run_sync(
     if audits:
         max_audit_id = max(a["Id"] for a in audits)
         if loader and not dry_run:
-            synced_audits = loader.sync_audit_events(audits)
+            synced_audits = loader.sync_audit_events(audits, batch_windows=batch_windows)
             state["last_audit_scada_id"] = max_audit_id
             state["total_audits_synced"] = state.get("total_audits_synced", 0) + synced_audits
             logger.info(f"    Successfully synced {synced_audits} audit records to MongoDB.")
-
-    # 4. Fetch & Sync Recipes (watermarked by XmlRecipeId)
-    recipe_watermark = 0 if (full_sync or sync_all) else state.get("last_recipe_id", 0)
-    logger.info(f"--> Extracting XML recipes (after XmlRecipeId: {recipe_watermark}, limit: {recipe_limit})...")
-    recipes = reader.fetch_recipes(watermark_id=recipe_watermark, limit=recipe_limit)
-    logger.info(f"    Extracted {len(recipes)} recipes from SQL Server.")
-    if loader and not dry_run and recipes:
-        synced_recipes = loader.sync_recipes(recipes)
-        state["last_recipe_id"] = max(r["XmlRecipeId"] for r in recipes)
-        logger.info(f"    Successfully synced {synced_recipes} recipes to MongoDB.")
 
     # 5. Update Live Status
     latest_batch = batches[-1] if batches else None
@@ -269,6 +323,7 @@ def run_sync(
     summary = {
         "status": "COMPLETED",
         "batches_extracted": len(batches),
+        "telemetry_samples_synced": synced_telemetry,
         "alarms_extracted": len(alarms),
         "audits_extracted": len(audits),
         "recipes_extracted": len(recipes),

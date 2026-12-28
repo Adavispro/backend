@@ -222,7 +222,7 @@ public class BatchPdfGeneratorService {
         auditList.removeIf(this::isPrintRelatedDoc);
 
         List<Document> cppSamples = fetchCppTelemetrySamples(resolvedEq, batchNo, resolvedLot);
-        List<Document> alarms = fetchEquipmentAlarms(resolvedEq, summary);
+        List<Document> alarms = fetchEquipmentAlarms(resolvedEq, summary, cppSamples);
         List<Document> plcEvents = fetchEquipmentPlcEvents(resolvedEq, summary);
 
         Document enrichedSummary = enrichFbdSummary(summary, resolvedEq);
@@ -317,7 +317,7 @@ public class BatchPdfGeneratorService {
 
         // 5. Fetch Telemetry Samples, Alarms and PLC Events for Equipment
         List<Document> cppSamples = fetchCppTelemetrySamples(resolvedEq, batchNo, resolvedLot);
-        List<Document> alarms = fetchEquipmentAlarms(resolvedEq, summary);
+        List<Document> alarms = fetchEquipmentAlarms(resolvedEq, summary, cppSamples);
         List<Document> plcEvents = fetchEquipmentPlcEvents(resolvedEq, summary);
 
         if (resolvedEq != null && (resolvedEq.equalsIgnoreCase("G5FBD") || resolvedEq.equalsIgnoreCase("FBDC0220") || resolvedEq.equalsIgnoreCase("MB004"))) {
@@ -689,7 +689,16 @@ public class BatchPdfGeneratorService {
         String noHyphen = prefix + equipmentCode.trim().replace("-", "");
         if (mongoTemplate.collectionExists(noHyphen)) return noHyphen;
         if (isFbpCode(equipmentCode) || isFbdCode(equipmentCode)) {
-            for (String alias : List.of("FBP-02", "FBP02", "CN015179")) {
+            String upper = equipmentCode.trim().toUpperCase();
+            List<String> aliases;
+            if (upper.contains("01") || upper.equals("CN015226") || upper.endsWith("-1") || upper.endsWith("_1")) {
+                aliases = List.of("FBP_01", "FBP-01", "FBP01", "CN015226");
+            } else if (upper.contains("02") || upper.equals("CN015179") || upper.endsWith("-2") || upper.endsWith("_2")) {
+                aliases = List.of("FBP_02", "FBP-02", "FBP02", "CN015179");
+            } else {
+                aliases = List.of("FBP_01", "FBP-01", "FBP01", "CN015226", "FBP_02", "FBP-02", "FBP02", "CN015179");
+            }
+            for (String alias : aliases) {
                 String candidate = prefix + alias;
                 if (mongoTemplate.collectionExists(candidate)) return candidate;
             }
@@ -747,11 +756,28 @@ public class BatchPdfGeneratorService {
                 Document recipeDoc = null;
                 String recipeName = safeString(enriched, "recipeName");
                 if (!"-".equals(recipeName) && !"Not available".equals(recipeName)) {
-                    Query rcpQ = new Query(new Criteria().orOperator(
-                            Criteria.where("recipe_name").is(recipeName),
-                            Criteria.where("recipeName").is(recipeName)
-                    )).limit(1);
-                    recipeDoc = mongoTemplate.findOne(rcpQ, Document.class, "iiot_batch_recipes");
+                    if (equipmentCode != null && !equipmentCode.isBlank()) {
+                        List<String> eqAliases = List.of(equipmentCode.trim(), equipmentCode.trim().replace("-", ""));
+                        Query eqRcpQ = new Query(new Criteria().andOperator(
+                                new Criteria().orOperator(
+                                        Criteria.where("recipe_name").is(recipeName),
+                                        Criteria.where("recipeName").is(recipeName)
+                                ),
+                                new Criteria().orOperator(
+                                        Criteria.where("equipmentCode").in(eqAliases),
+                                        Criteria.where("equipmentId").in(eqAliases),
+                                        Criteria.where("equipment_id").in(eqAliases)
+                                )
+                        )).limit(1);
+                        recipeDoc = mongoTemplate.findOne(eqRcpQ, Document.class, "iiot_batch_recipes");
+                    }
+                    if (recipeDoc == null) {
+                        Query rcpQ = new Query(new Criteria().orOperator(
+                                Criteria.where("recipe_name").is(recipeName),
+                                Criteria.where("recipeName").is(recipeName)
+                        )).limit(1);
+                        recipeDoc = mongoTemplate.findOne(rcpQ, Document.class, "iiot_batch_recipes");
+                    }
                 }
                 if (recipeDoc == null) {
                     String bNo = safeString(enriched, "batchNo");
@@ -766,6 +792,7 @@ public class BatchPdfGeneratorService {
                 }
                 if (recipeDoc != null) {
                     enriched.put("recipeDetails", recipeDoc);
+                    populateRecipeAuditMetadata(enriched, recipeDoc);
                 }
             }
         } catch (Exception ex) {
@@ -792,6 +819,64 @@ public class BatchPdfGeneratorService {
             log.debug("Optional iiot_equipment_master lookup skipped: {}", ex.getMessage());
         }
         return enriched;
+    }
+
+    private void populateRecipeAuditMetadata(Document enriched, Document recipeDoc) {
+        if (enriched == null || recipeDoc == null) return;
+        String curCreated = safeString(enriched, "recipeCreated", safeString(enriched, "recipeCreatedBy", "-"));
+        String curAuth = safeString(enriched, "recipeAuthorized", safeString(enriched, "recipeAuthorizedBy", "-"));
+
+        String rcpCreated = safeString(recipeDoc, "recipeCreated", safeString(recipeDoc, "recipe_created", safeString(recipeDoc, "createdBy", "-")));
+        String rcpAuth = safeString(recipeDoc, "recipeAuthorized", safeString(recipeDoc, "recipe_authorized", safeString(recipeDoc, "authorizedBy", "-")));
+
+        Object headerObj = recipeDoc.get("recipe_header");
+        if (headerObj instanceof String headerXml && !headerXml.isBlank()) {
+            if ("-".equals(rcpCreated)) {
+                String directCreated = extractXmlTagValue(headerXml, "RecipeCreated");
+                if (!directCreated.isBlank() && !"/".equals(directCreated)) {
+                    rcpCreated = directCreated;
+                } else {
+                    String cUser = extractXmlTagValue(headerXml, "CreateUser", "CreatedBy", "Creator", "CreateUserName");
+                    String cDate = extractXmlTagValue(headerXml, "CreateDate", "CreatedDate", "CreationDate", "LoCreateTime");
+                    if (!cUser.isBlank() && !cDate.isBlank()) rcpCreated = cDate + " by " + cUser;
+                    else if (!cUser.isBlank()) rcpCreated = cUser;
+                    else if (!cDate.isBlank()) rcpCreated = cDate;
+                }
+            }
+            if ("-".equals(rcpAuth)) {
+                String directAuth = extractXmlTagValue(headerXml, "RecipeAuthorised", "RecipeAuthorized");
+                if (!directAuth.isBlank() && !"/".equals(directAuth)) {
+                    rcpAuth = directAuth;
+                } else {
+                    String aUser = extractXmlTagValue(headerXml, "AuthUser", "AuthorizedBy", "Authorizer", "ReleaseUser", "ReleasedBy", "ApproveUser");
+                    String aDate = extractXmlTagValue(headerXml, "AuthDate", "AuthorizedDate", "AuthorizationDate", "ReleaseDate", "ReleasedDate", "LoAuthTime");
+                    if (!aUser.isBlank() && !aDate.isBlank()) rcpAuth = aDate + " by " + aUser;
+                    else if (!aUser.isBlank()) rcpAuth = aUser;
+                    else if (!aDate.isBlank()) rcpAuth = aDate;
+                }
+            }
+        }
+
+        if ("-".equals(curCreated) && !"-".equals(rcpCreated) && !rcpCreated.isBlank()) {
+            enriched.put("recipeCreated", rcpCreated);
+        }
+        if ("-".equals(curAuth) && !"-".equals(rcpAuth) && !rcpAuth.isBlank()) {
+            enriched.put("recipeAuthorized", rcpAuth);
+        }
+    }
+
+    private String extractXmlTagValue(String xml, String... tagNames) {
+        if (xml == null || xml.isBlank() || tagNames == null) return "";
+        for (String tag : tagNames) {
+            java.util.regex.Matcher m = java.util.regex.Pattern
+                    .compile("<" + tag + "\\b[^>]*>([^<]+)</" + tag + ">", java.util.regex.Pattern.CASE_INSENSITIVE)
+                    .matcher(xml);
+            if (m.find()) {
+                String val = m.group(1).trim();
+                if (!val.isBlank()) return val;
+            }
+        }
+        return "";
     }
 
     private List<Document> fetchCppTelemetrySamples(String equipmentCode, String batchNo, String lotNo) {
@@ -834,6 +919,10 @@ public class BatchPdfGeneratorService {
     }
 
     private List<Document> fetchEquipmentAlarms(String equipmentCode, Document summary) {
+        return fetchEquipmentAlarms(equipmentCode, summary, null);
+    }
+
+    private List<Document> fetchEquipmentAlarms(String equipmentCode, Document summary, List<Document> cppSamples) {
         String col = resolveTsCollection("iiot_ts_alarm_", equipmentCode);
         String batchNo = summary != null ? safeString(summary, "batchNo") : "-";
         if (col != null) {
@@ -846,19 +935,51 @@ public class BatchPdfGeneratorService {
             }
             Object startObj = summary != null ? summary.get("batchStartAt") : null;
             Object endObj = summary != null ? summary.get("batchEndAt") : null;
-            if (startObj instanceof Date startDt && endObj instanceof Date endDt) {
+            Date startDt = startObj instanceof Date d ? d : null;
+            Date endDt = endObj instanceof Date d ? d : null;
+            if ((startDt == null || endDt == null || startDt.after(endDt)) && cppSamples != null && !cppSamples.isEmpty()) {
+                Date minObs = null;
+                Date maxObs = null;
+                for (Document sample : cppSamples) {
+                    Object obs = sample.get("observedAt");
+                    if (obs instanceof Date obsDt) {
+                        if (minObs == null || obsDt.before(minObs)) minObs = obsDt;
+                        if (maxObs == null || obsDt.after(maxObs)) maxObs = obsDt;
+                    }
+                }
+                if (minObs != null && maxObs != null) {
+                    startDt = minObs;
+                    endDt = maxObs;
+                }
+            }
+            if (startDt != null && endDt != null && !startDt.after(endDt)) {
                 DateTimeFormatter tsFmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss").withZone(PLANT_ZONE);
                 String startStr = tsFmt.format(startDt.toInstant());
                 String endStr = tsFmt.format(endDt.toInstant()) + ".999";
-                orCriteria.add(Criteria.where("occurredTime").gte(startStr).lte(endStr));
-                orCriteria.add(Criteria.where("occurred_time").gte(startStr).lte(endStr));
-                orCriteria.add(Criteria.where("occurredTime").gte(startDt).lte(endDt));
-                orCriteria.add(Criteria.where("timestamp").gte(startDt).lte(endDt));
+                Criteria timeWindow = new Criteria().orOperator(
+                        Criteria.where("occurredTime").gte(startStr).lte(endStr),
+                        Criteria.where("occurred_time").gte(startStr).lte(endStr),
+                        Criteria.where("timestamp").gte(startStr).lte(endStr),
+                        Criteria.where("occurredTime").gte(startDt).lte(endDt),
+                        Criteria.where("timestamp").gte(startDt).lte(endDt),
+                        Criteria.where("event_time").gte(startDt).lte(endDt)
+                );
+                // Only fall back to time-window matching for unlabelled/IDLE alarms so other batches' alarms never leak in
+                if (!orCriteria.isEmpty()) {
+                    Criteria unlabelledBatch = new Criteria().orOperator(
+                            Criteria.where("batchNo").is(null),
+                            Criteria.where("batchNo").is(""),
+                            Criteria.where("batchNo").is("IDLE")
+                    );
+                    orCriteria.add(new Criteria().andOperator(unlabelledBatch, timeWindow));
+                } else {
+                    orCriteria.add(timeWindow);
+                }
             }
             if (!orCriteria.isEmpty()) {
                 q.addCriteria(new Criteria().orOperator(orCriteria.toArray(new Criteria[0])));
             }
-            q.with(Sort.by(Sort.Direction.ASC, "occurredTime", "occurred_time", "timestamp", "dt", "event_time")).limit(500);
+            q.with(Sort.by(Sort.Direction.ASC, "occurredTime", "occurred_time", "timestamp", "dt", "event_time")).limit(2000);
             List<Document> raw = mongoTemplate.find(q, Document.class, col);
             Map<String, Document> dedup = new LinkedHashMap<>();
             for (Document d : raw) {
